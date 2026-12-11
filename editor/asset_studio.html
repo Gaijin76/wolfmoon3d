@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Wolfmoon3D — Asset Studio (Ambermoon &amp; VSWAP)</title>
+<style>
+  :root {
+    --bg: #0f141d; --panel: #161d29; --panel2: #1d2636; --border: #2a364b;
+    --text: #e2e8f0; --muted: #94a3b8; --accent: #3b82f6; --ok: #16a34a; --warn: #d97706;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, sans-serif; }
+  .app { display: grid; grid-template-rows: 48px 1fr 28px; height: 100vh; }
+  header {
+    display: flex; align-items: center; gap: 8px; padding: 0 12px;
+    background: var(--panel); border-bottom: 1px solid var(--border); overflow-x: auto;
+  }
+  .brand { font-weight: 700; color: #93c5fd; margin-right: 6px; white-space: nowrap; }
+  button, select, input[type="text"], input[type="number"] {
+    background: var(--panel2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 5px; padding: 4px 8px; font-size: 12px;
+  }
+  button { cursor: pointer; }
+  button:hover { border-color: #4b6186; }
+  button.primary { background: #1d4ed8; border-color: #3b82f6; font-weight: 600; }
+  button.ok { background: #15803d; border-color: #22c55e; font-weight: 600; }
+  button.warn { background: #9a3412; border-color: #ea580c; }
+  button.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+  .sep { width: 1px; height: 24px; background: var(--border); margin: 0 2px; }
+  .main { display: grid; grid-template-columns: 330px 1fr 370px; overflow: hidden; }
+  .pane { display: flex; flex-direction: column; overflow: hidden; border-right: 1px solid var(--border); background: var(--panel); }
+  .pane:last-child { border-right: none; }
+  .pane-head { padding: 8px 10px; background: #121822; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+  .pane-title { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #cbd5e1; display: flex; justify-content: space-between; align-items: center; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .scroll { flex: 1; overflow-y: auto; padding: 8px; }
+  .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 6px; }
+  .cat-card {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 5px;
+    padding: 4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  }
+  .cat-card:hover { border-color: var(--accent); }
+  .cat-card img { width: 64px; height: 48px; object-fit: contain; image-rendering: pixelated; background: #0a0d14; }
+  .cat-card .lbl { font-size: 10px; color: var(--muted); text-align: center; word-break: break-all; }
+  .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 7px; }
+  .slot-card {
+    background: var(--panel2); border: 2px solid var(--border); border-radius: 6px;
+    padding: 5px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; position: relative;
+  }
+  .slot-card.selected { border-color: #60a5fa; background: #1e2d45; }
+  .slot-card canvas { width: 64px; height: 64px; image-rendering: pixelated; background: #0a0d14; border: 1px solid #2b3547; }
+  .slot-num { position: absolute; top: 3px; left: 4px; font-size: 10px; font-weight: 700; background: rgba(15,20,29,.85); padding: 0 3px; border-radius: 3px; color: #93c5fd; }
+  .badge { font-size: 9px; font-weight: 700; padding: 1px 4px; border-radius: 3px; text-transform: uppercase; }
+  .b-base { background: #7c2d12; color: #fed7aa; }
+  .b-generic { background: #1e3a8a; color: #bfdbfe; }
+  .b-upper { background: #4c1d95; color: #ddd6fe; }
+  .b-floor { background: #14532d; color: #bbf7d0; }
+  .b-door { background: #713f12; color: #fef08a; }
+  .slot-name { font-size: 10px; color: #cbd5e1; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+  .insp-sec { padding: 8px 10px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+  .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .row label { font-size: 11px; color: var(--muted); }
+  .crop-wrap { position: relative; display: inline-block; background: #090c12; border: 1px solid var(--border); align-self: center; cursor: crosshair; }
+  .crop-wrap canvas { display: block; image-rendering: pixelated; }
+  .previews { display: flex; gap: 10px; align-items: flex-start; justify-content: space-around; }
+  .prev-box { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; color: var(--muted); }
+  .prev-box canvas { image-rendering: pixelated; border: 1px solid var(--border); background: #090c12; }
+  .pal-grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 1px; background: #000; padding: 2px; border: 1px solid var(--border); }
+  .pal-cell { height: 14px; }
+  footer { display: flex; align-items: center; justify-content: space-between; padding: 0 12px; background: #121822; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+  .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+  .center-zoom {
+    position: absolute; inset: 0; z-index: 25; background: rgba(15, 20, 29, 0.97);
+    display: none; flex-direction: column; overflow: hidden;
+  }
+  .center-zoom.open { display: flex; }
+  .center-zoom-head {
+    padding: 8px 12px; background: #121822; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .center-zoom-body {
+    flex: 1; overflow: auto; padding: 14px; display: flex; flex-wrap: wrap;
+    gap: 18px; align-items: flex-start; justify-content: center; align-content: flex-start;
+  }
+  .cz-card {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  }
+  .cz-card canvas { image-rendering: pixelated; border: 1px solid #334155; background: #070a10; }
+  .cz-lbl { font-size: 12px; font-weight: 600; color: #cbd5e1; }
+  .mask-ed-body {
+    flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column;
+    align-items: center; gap: 10px;
+  }
+  .mask-toolbar {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center;
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+    width: 100%; max-width: 720px;
+  }
+  #maskEdCanvas {
+    width: 512px; height: 512px; image-rendering: pixelated; cursor: crosshair;
+    border: 2px solid #3b82f6;
+    background: repeating-conic-gradient(#1b2434 0% 25%, #0d131d 0% 50%) 50% / 16px 16px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a href="wolfmoon_editor.html" style="text-decoration:none;"><button type="button">← Map Editor</button></a>
+    <span class="brand">Wolfmoon3D Asset Studio</span>
+    <span id="hdrCounts" style="font-size:12px;color:#94a3b8;">Caricamento catalogo...</span>
+    <div class="sep"></div>
+    <label style="font-size:11px;display:flex;align-items:center;gap:4px;">Pack:
+      <select id="selPack" style="max-width:190px;"></select>
+    </label>
+    <button type="button" id="btnLoadPack" title="Carica il Pack selezionato">Carica</button>
+    <button type="button" id="btnSavePack" title="Salva il progetto corrente come nuovo Pack separato">Salva Pack…</button>
+    <div class="sep"></div>
+    <label style="font-size:11px;display:flex;align-items:center;gap:4px;" title="Se spuntato, riserva i 12 colori UI legacy di Wolf3D"><input type="checkbox" id="chkMenuCols"> Preserva Menu Wolf (12)</label>
+    <span style="font-size:10px;padding:2px 6px;border-radius:4px;background:#0e2a1b;border:1px solid #00ff80;color:#80ffc0;" title="Colore simbolico per ombre fisse disegnate a mano sugli sprite: trasparente con opt_shadows ON, marrone scuro (idx 254) con opt_shadows OFF">Ombra sprite: #00FF80</span>
+    <label style="font-size:11px;display:flex;align-items:center;gap:4px;">Ombra N/E: <input type="number" id="inpDarkFactor" value="0.80" min="0.5" max="1.0" step="0.02" style="width:56px;"></label>
+    <div class="sep"></div>
+    <button id="btnSaveProj" class="primary">Salva Progetto</button>
+    <button id="btnBuildExport" class="ok">Esporta VSWAP + Palette + Metadati</button>
+    <button id="btnResetProj" class="warn">Reset Default</button>
+  </header>
+
+  <div class="main">
+    <!-- LEFT: Source Catalog -->
+    <section class="pane">
+      <div class="pane-head">
+        <div class="pane-title">
+          <span>Sorgenti Estratte</span>
+          <label style="font-size:10px;font-weight:400;text-transform:none;"><input type="checkbox" id="chkReplaceMode"> Sostituisci slot sel.</label>
+        </div>
+        <div class="tabs" id="catTabs">
+          <button class="active" data-cat="amb_walls">Amb Muri</button>
+          <button data-cat="amb_floors">Amb Pavim.</button>
+          <button data-cat="amb_objs">Amb Oggetti</button>
+          <button data-cat="wolf_walls">Wolf Muri</button>
+          <button data-cat="wolf_sprites">Wolf Sprite</button>
+          <button data-cat="custom">Custom (Cartelle)</button>
+        </div>
+        <div id="customFilterBar" style="display:none;flex-direction:column;gap:4px;">
+          <div style="display:flex;gap:4px;align-items:center;">
+            <select id="customCatFilter" style="flex:1;" title="Categoria cartella in custom_assets/">
+              <option value="all">Tutte le categorie</option>
+              <option value="walls">walls/ (Muri)</option>
+              <option value="doors">doors/ (Porte)</option>
+              <option value="floors">floors/ (Pavim.)</option>
+              <option value="entities">entities/ (Entita/Mostri)</option>
+              <option value="other">Altre cartelle</option>
+            </select>
+            <select id="customSubFilter" style="flex:1;" title="Sottocartella (es. blakestone, mostri...)">
+              <option value="__all__">Tutte le sottocartelle</option>
+            </select>
+            <button type="button" id="btnRefreshCustom" title="Scansiona di nuovo custom_assets/">↻</button>
+          </div>
+          <div id="customHint" style="font-size:10px;color:#94a3b8;word-break:break-all;"></div>
+        </div>
+        <input type="text" id="catSearch" placeholder="Filtra per ID/nome/cartella (es. 2W12, mostri, guard)...">
+      </div>
+      <div class="scroll">
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- CENTER: Active Pack Slots -->
+    <section class="pane" style="position:relative;">
+      <div class="pane-head">
+        <div class="pane-title">
+          <span>Pack Destinazione (Max 1023 Muri+Porte)</span>
+          <span id="packHint" style="font-size:11px;font-weight:400;color:#93c5fd;"></span>
+        </div>
+        <div class="row" style="justify-content:space-between;">
+          <div class="tabs" id="packTabs">
+            <button class="active" data-ptab="walls">Muri &amp; Pavimenti</button>
+            <button data-ptab="doors">Porte (4 finali)</button>
+            <button data-ptab="sprites">Sprite &amp; Oggetti</button>
+            <button data-ptab="palette">Palette 256</button>
+          </div>
+          <select id="wallCatFilter">
+            <option value="all">Tutte le categorie</option>
+            <option value="base">Solo Base (dettaglio)</option>
+            <option value="generic">Solo Generiche</option>
+            <option value="upper">Solo Upper/Finestre</option>
+            <option value="floor">Solo Pavimenti</option>
+          </select>
+        </div>
+      </div>
+      <div class="scroll" id="packScroll">
+        <div class="slot-grid" id="slotGrid"></div>
+        <div id="paletteView" style="display:none;">
+          <p style="color:var(--muted);margin-top:0;">Palette 256 colori generata all'ultimo Export (<code>wolfmoon_pal.json</code> / <code>WMPAL.WL6</code> / <code>GAMEPAL.CPP</code>):</p>
+          <div class="pal-grid" id="palGrid"></div>
+        </div>
+      </div>
+
+      <!-- Magnified live crop/tiling preview overlay in center area -->
+      <div class="center-zoom" id="centerZoomPreview">
+        <div class="center-zoom-head">
+          <span id="czTitle" style="font-weight:700;color:#93c5fd;">Anteprima Ingrandita</span>
+          <div class="row" style="gap:8px;">
+            <label style="font-size:11px;display:flex;align-items:center;gap:4px;"><input type="checkbox" id="chkCzGrid" checked> Griglia 64px</label>
+            <label style="font-size:11px;">Zoom:
+              <select id="selCzZoom">
+                <option value="2">2×</option>
+                <option value="3" selected>3×</option>
+                <option value="4">4×</option>
+              </select>
+            </label>
+            <button type="button" id="btnCloseCz" class="primary">✕ Torna alla griglia (Esc)</button>
+          </div>
+        </div>
+        <div class="center-zoom-body">
+          <div class="cz-card">
+            <span class="cz-lbl">Piastrellata 3×3 (Tiling)</span>
+            <canvas id="czTile3x3" width="192" height="192"></canvas>
+          </div>
+          <div class="cz-card">
+            <span class="cz-lbl">Muro 2 Piani (Base + Upper)</span>
+            <canvas id="cz2Story" width="64" height="128"></canvas>
+          </div>
+          <div class="cz-card">
+            <span class="cz-lbl">Singola 1×1 (64×64)</span>
+            <canvas id="cz1x1" width="64" height="64"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 64x64 Pixel Mask Editor (Brush / Magic Wand for Erase & Fake Shadow) -->
+      <div class="center-zoom" id="maskEditorOverlay">
+        <div class="center-zoom-head">
+          <span id="maskEdTitle" style="font-weight:700;color:#80ffc0;">Editor Maschera Sprite 64×64 (Pennello &amp; Bacchetta Magica)</span>
+          <div class="row" style="gap:6px;">
+            <span id="maskStats" style="font-size:11px;color:#94a3b8;">Ombra: 0 px · Cancellati: 0 px</span>
+            <button type="button" id="btnMaskUndo">↶ Annulla</button>
+            <button type="button" id="btnMaskClear" class="warn">Azzera Maschera</button>
+            <button type="button" id="btnCloseMaskEd" class="primary">✓ Fatto (Esc)</button>
+          </div>
+        </div>
+        <div class="mask-ed-body">
+          <div class="mask-toolbar">
+            <label style="font-size:11px;">Strumento:
+              <select id="selMaskTool">
+                <option value="wand">Bacchetta Magica (Contigua)</option>
+                <option value="color">Seleziona Simili (Tutto lo sprite)</option>
+                <option value="brush">Pennello</option>
+              </select>
+            </label>
+            <label style="font-size:11px;">Azione:
+              <select id="selMaskAction">
+                <option value="s">Assegna Ombra Fake (#00FF80)</option>
+                <option value="e">Cancella (Rendi Trasparente)</option>
+                <option value=".">Ripristina Pixel Originale</option>
+              </select>
+            </label>
+            <label style="font-size:11px;">Tolleranza:
+              <input type="range" id="rngMaskTol" min="0" max="90" value="24" style="width:90px;vertical-align:middle;">
+              <span id="lblMaskTol" style="display:inline-block;width:22px;text-align:right;">24</span>
+            </label>
+            <label style="font-size:11px;">Pennello:
+              <select id="selMaskBrushSize">
+                <option value="1">1 px</option>
+                <option value="2" selected>2 px</option>
+                <option value="3">3 px</option>
+                <option value="5">5 px</option>
+              </select>
+            </label>
+            <label style="font-size:11px;display:flex;align-items:center;gap:4px;"><input type="checkbox" id="chkMaskGrid" checked> Griglia</label>
+            <label style="font-size:11px;display:flex;align-items:center;gap:4px;"><input type="checkbox" id="chkMaskPreviewDark"> Simula Ombra</label>
+          </div>
+          <canvas id="maskEdCanvas" width="512" height="512"></canvas>
+          <div style="font-size:11px;color:#94a3b8;text-align:center;max-width:680px;">
+            <b>Suggerimento:</b> usa <b>Bacchetta Magica</b> o <b>Seleziona Simili</b> per prendere i grigi dell'ombra Wolf / il marrone Ambermoon e trasformarli in <b>Ombra Fake (#00FF80)</b> (il motore scurirà automaticamente il pavimento quando le ombre dinamiche sono disattivate), oppure scegli <b>Cancella</b> per rimuovere la finta luce dai lampadari.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Inspector / Cropper / Upper-Wall Pairing -->
+    <section class="pane">
+      <div class="pane-head">
+        <div class="pane-title">
+          <span id="inspTitle">Ispettore Slot</span>
+          <div class="row" style="gap:4px;">
+            <button id="btnMoveUp" title="Sposta su">↑</button>
+            <button id="btnMoveDn" title="Sposta giu">↓</button>
+            <button id="btnDupSlot" title="Duplica slot">Duplica</button>
+            <button id="btnDelSlot" class="warn" title="Rimuovi slot">Elimina</button>
+          </div>
+        </div>
+      </div>
+      <div class="scroll" id="inspBody" style="padding:0;">
+        <div class="insp-sec">
+          <div class="row">
+            <label>Nome:</label>
+            <input type="text" id="inspName" style="flex:1;">
+          </div>
+          <div class="row" id="rowWallMeta">
+            <label>Ruolo:</label>
+            <select id="inspCategory" style="flex:1;">
+              <option value="generic">Generica (ripetibile)</option>
+              <option value="base">Base (dettaglio pavimento)</option>
+              <option value="upper">Superiore (finestra / arco)</option>
+              <option value="floor">Pavimento / Soffitto</option>
+            </select>
+          </div>
+          <div class="row" id="rowResize">
+            <label>Filtro Resize:</label>
+            <select id="inspResize" style="flex:1;">
+              <option value="nearest">Nearest (Crisp pixel art)</option>
+              <option value="box">Smooth (Box / Bilineare)</option>
+            </select>
+          </div>
+          <div class="row" id="rowUpper">
+            <label>Texture Sopra (&gt;64u):</label>
+            <select id="inspUpper" style="flex:1;"></select>
+          </div>
+          <div class="row" id="rowPalOv">
+            <label>Palette Amb:</label>
+            <select id="inspPalOv" style="flex:1;"></select>
+          </div>
+          <div class="row" id="rowChromaKey" style="display:none;">
+            <label>Sfondo Trasp.:</label>
+            <select id="inspChromaKey" style="flex:1;">
+              <option value="">Alpha PNG nativo</option>
+              <option value="corner">Colore angolo crop (Auto)</option>
+              <option value="#ff00ff">Magenta (#FF00FF)</option>
+              <option value="#980088">Porpora Blake/Wolf (#980088)</option>
+              <option value="#00ffff">Ciano (#00FFFF)</option>
+              <option value="#000000">Nero (#000000)</option>
+            </select>
+          </div>
+          <div id="rowSpriteAnim" style="display:none;flex-direction:column;gap:4px;padding-top:4px;border-top:1px dashed var(--border);">
+            <div class="row" style="justify-content:space-between;">
+              <label>Anim. Frame:<input type="number" id="inspAnimFrames" min="1" max="32" value="1" style="width:46px;"></label>
+              <label>Tics:<input type="number" id="inspAnimTics" min="1" max="60" value="6" style="width:46px;" title="Tick a 70Hz per frame (es. 6 = ~11.6 fps)"></label>
+              <label title="Primo slot dei frame (vuoto = slot corrente)">Seq:<input type="number" id="inspAnimStart" min="0" placeholder="auto" style="width:52px;"></label>
+            </div>
+            <div class="row" style="gap:10px;">
+              <label style="display:flex;align-items:center;gap:4px;"><input type="checkbox" id="chkAnimPingPong"> Ping-Pong</label>
+              <label style="display:flex;align-items:center;gap:4px;"><input type="checkbox" id="chkSprBlock"> Solido</label>
+              <label style="display:flex;align-items:center;gap:4px;"><input type="checkbox" id="chkSprLight"> Luce / Torcia</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="insp-sec">
+          <div class="pane-title" style="font-size:11px;">Ritaglio Sorgente (trascina sul riquadro)</div>
+          <div class="crop-wrap" id="cropWrap">
+            <canvas id="srcCanvas" width="320" height="200"></canvas>
+          </div>
+          <div class="row" style="justify-content:space-between;">
+            <label>X:<input type="number" id="cX" style="width:50px;" min="0"></label>
+            <label>Y:<input type="number" id="cY" style="width:50px;" min="0"></label>
+            <label>W:<input type="number" id="cW" style="width:50px;" min="1"></label>
+            <label>H:<input type="number" id="cH" style="width:50px;" min="1"></label>
+          </div>
+          <div class="preset-grid" id="cropPresets">
+            <button type="button" data-p="center64">Centro 64×64</button>
+            <button type="button" data-p="center80">Centro 80×80</button>
+            <button type="button" data-p="full">Intera</button>
+            <button type="button" data-p="left80">Metà SX (64×80)</button>
+            <button type="button" data-p="right80">Metà DX (64×80)</button>
+            <button type="button" id="btnSplitLR">Split SX + DX (2 slot)</button>
+          </div>
+          <div id="rowAmbFrames" style="display:none;flex-direction:column;gap:4px;margin-top:4px;padding-top:6px;border-top:1px dashed var(--border);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11px;color:#93c5fd;font-weight:600;" id="lblAmbFrames">Frame Animazione:</span>
+              <button type="button" id="btnExplodeFrames" style="font-size:10px;padding:2px 6px;">Esplodi Tutti i Frame</button>
+            </div>
+            <div id="ambFrameBtns" style="display:flex;gap:4px;flex-wrap:wrap;"></div>
+          </div>
+        </div>
+
+        <div class="insp-sec" id="rowCanvasPlace">
+          <div class="pane-title" style="font-size:11px;">Posizione su Canvas 64×64 (trascina anteprima 1×1)</div>
+          <div class="row" style="justify-content:space-between;">
+            <label>X:<input type="number" id="dX" style="width:48px;" min="-64" max="64"></label>
+            <label>Y:<input type="number" id="dY" style="width:48px;" min="-64" max="64"></label>
+            <label>W:<input type="number" id="dW" style="width:48px;" min="1" max="64"></label>
+            <label>H:<input type="number" id="dH" style="width:48px;" min="1" max="64"></label>
+          </div>
+          <div class="preset-grid" id="destPresets" style="grid-template-columns:repeat(3,1fr);">
+            <button type="button" data-dp="fitProp" title="Scala mantenendo proporzioni dentro 64×64 (es. 64×80 → 51×64)">Fit Prop.</button>
+            <button type="button" data-dp="center1x">Centra 1:1</button>
+            <button type="button" data-dp="floor1x">Pavim. ↓</button>
+            <button type="button" data-dp="ceil1x">Soffitto ↑</button>
+            <button type="button" data-dp="fill64">Riempi 64</button>
+          </div>
+        </div>
+
+        <div class="insp-sec">
+          <div class="pane-title" style="font-size:11px;">
+            <span>Maschera Pixel (Trasparenza / Ombra)</span>
+            <button type="button" id="btnOpenMaskEd" class="primary" style="padding:2px 8px;font-size:10px;">Pennello &amp; Bacchetta</button>
+          </div>
+          <div id="inspMaskInfo" style="font-size:10px;color:#94a3b8;">Nessuna modifica pixel attiva.</div>
+        </div>
+
+        <div class="insp-sec">
+          <div class="pane-title" style="font-size:11px;">
+            <span>Anteprima Finale</span>
+            <button type="button" id="btnOpenCz" style="padding:2px 6px;font-size:10px;">Ingrandisci al centro</button>
+          </div>
+          <div class="previews">
+            <div class="prev-box">
+              <canvas id="prev1x1" width="64" height="64" title="Trascina col mouse per riposizionare sul canvas 64x64" style="width:96px;height:96px;cursor:move;background:repeating-conic-gradient(#1b2434 0% 25%, #0d131d 0% 50%) 50% / 12px 12px;"></canvas>
+              <span>Canvas 64×64</span>
+            </div>
+            <div class="prev-box">
+              <canvas id="prev2x2" width="128" height="128" style="width:96px;height:96px;"></canvas>
+              <span>Piastrellata 2×2</span>
+            </div>
+            <div class="prev-box">
+              <canvas id="prev2Story" width="64" height="128" style="width:64px;height:128px;"></canvas>
+              <span>Base + Upper</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <span id="statusText">Pronto.</span>
+    <span>Engine: max 1023 slot muri/pavimenti/porte (<code>MAXWALLTILES=1024</code>) · Export scrive <code>VSWAP.WL6</code>, <code>WMPAL.WL6</code>, <code>WMUPTEX.WL6</code>, <code>GAMEPAL.CPP</code></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const state = {
+    catalog: null,
+    project: null,
+    catTab: 'amb_walls',
+    packTab: 'walls',
+    selIdx: 0,
+    imgCache: new Map(), // "id|pal" -> HTMLImageElement
+    srcImg: null,
+    drag: null,
+    destDrag: null,
+    customRefreshGen: 0,
+  };
+
+  const IMG_CACHE_VER = '3';
+  const $ = (id) => document.getElementById(id);
+  const setStatus = (msg) => { $('statusText').textContent = msg; };
+
+  function loadImg(assetId, palOv) {
+    const isCustom = assetId.startsWith('CUSTOM:');
+    const key = assetId + '|' + (palOv || '') + '|' + IMG_CACHE_VER + (isCustom ? '|' + state.customRefreshGen : '');
+    if (state.imgCache.has(key)) return Promise.resolve(state.imgCache.get(key));
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => { state.imgCache.set(key, img); resolve(img); };
+      img.onerror = reject;
+      let url = `/api/assets/image?id=${encodeURIComponent(assetId)}&v=${IMG_CACHE_VER}`;
+      if (palOv) url += `&pal=${palOv}`;
+      if (isCustom) url += `&_t=${state.customRefreshGen}`;
+      img.src = url;
+    });
+  }
+
+  function applyChromaKeyOnCanvas(img, cx, cy, cw, ch, keySpec) {
+    const tmp = document.createElement('canvas');
+    tmp.width = cw;
+    tmp.height = ch;
+    const tctx = tmp.getContext('2d');
+    tctx.drawImage(img, cx, cy, cw, ch, 0, 0, cw, ch);
+    const idata = tctx.getImageData(0, 0, cw, ch);
+    const d = idata.data;
+    let kr = -1, kg = -1, kb = -1;
+    if (keySpec === 'corner') {
+      if (d[3] >= 128) { kr = d[0]; kg = d[1]; kb = d[2]; }
+    } else if (typeof keySpec === 'string' && keySpec.startsWith('#') && keySpec.length === 7) {
+      kr = parseInt(keySpec.slice(1, 3), 16);
+      kg = parseInt(keySpec.slice(3, 5), 16);
+      kb = parseInt(keySpec.slice(5, 7), 16);
+    }
+    if (kr >= 0) {
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] >= 128 && Math.abs(d[i] - kr) <= 4 && Math.abs(d[i + 1] - kg) <= 4 && Math.abs(d[i + 2] - kb) <= 4) {
+          d[i] = 0; d[i + 1] = 0; d[i + 2] = 0; d[i + 3] = 0;
+        }
+      }
+      tctx.putImageData(idata, 0, 0);
+    }
+    return tmp;
+  }
+
+  function decodePixelMask64(rleStr) {
+    const arr = new Uint8Array(4096); // 0=keep, 1='e' erase, 2='s' shadow
+    if (!rleStr || typeof rleStr !== 'string') return arr;
+    let idx = 0, num = 0;
+    for (let i = 0; i < rleStr.length && idx < 4096; i++) {
+      const ch = rleStr[i];
+      if (ch >= '0' && ch <= '9') {
+        num = num * 10 + (ch.charCodeAt(0) - 48);
+      } else {
+        const cnt = num > 0 ? num : 1;
+        num = 0;
+        const val = (ch === 'e') ? 1 : (ch === 's' ? 2 : 0);
+        const end = Math.min(4096, idx + cnt);
+        if (val !== 0) {
+          for (; idx < end; idx++) arr[idx] = val;
+        } else {
+          idx = end;
+        }
+      }
+    }
+    return arr;
+  }
+
+  function encodePixelMask64(arr) {
+    let any = false;
+    for (let i = 0; i < 4096; i++) { if (arr[i] !== 0) { any = true; break; } }
+    if (!any) return '';
+    let out = '';
+    let i = 0;
+    while (i < 4096) {
+      const v = arr[i];
+      let j = i + 1;
+      while (j < 4096 && arr[j] === v) j++;
+      const cnt = j - i;
+      const ch = v === 1 ? 'e' : (v === 2 ? 's' : '.');
+      out += (cnt > 1 ? String(cnt) : '') + ch;
+      i = j;
+    }
+    return out;
+  }
+
+  function countPixelMaskStats(rleStr) {
+    if (!rleStr) return { shadow: 0, erase: 0 };
+    const arr = decodePixelMask64(rleStr);
+    let shadow = 0, erase = 0;
+    for (let i = 0; i < 4096; i++) {
+      if (arr[i] === 2) shadow++;
+      else if (arr[i] === 1) erase++;
+    }
+    return { shadow, erase };
+  }
+
+  function buildComposite64Canvas(img, crop, resize, chromaKey = '', destRect = null, pixelMask = '', simulateShadowDark = false) {
+    const out = document.createElement('canvas');
+    out.width = 64;
+    out.height = 64;
+    const ctx = out.getContext('2d');
+    ctx.imageSmoothingEnabled = (resize === 'box');
+    const [cx, cy, cw, ch] = crop || [0, 0, img.width, img.height];
+    const [dx, dy, dw, dh] = destRect || [0, 0, 64, 64];
+    if (chromaKey) {
+      const keyed = applyChromaKeyOnCanvas(img, cx, cy, cw, ch, chromaKey);
+      ctx.drawImage(keyed, 0, 0, cw, ch, dx, dy, dw, dh);
+    } else {
+      ctx.drawImage(img, cx, cy, cw, ch, dx, dy, dw, dh);
+    }
+    if (pixelMask) {
+      const m = decodePixelMask64(pixelMask);
+      const idata = ctx.getImageData(0, 0, 64, 64);
+      const d = idata.data;
+      for (let i = 0; i < 4096; i++) {
+        if (m[i] === 1) {
+          d[i * 4] = 0; d[i * 4 + 1] = 0; d[i * 4 + 2] = 0; d[i * 4 + 3] = 0;
+        } else if (m[i] === 2) {
+          if (simulateShadowDark) {
+            d[i * 4] = 16; d[i * 4 + 1] = 16; d[i * 4 + 2] = 16; d[i * 4 + 3] = 180;
+          } else {
+            d[i * 4] = 0; d[i * 4 + 1] = 255; d[i * 4 + 2] = 128; d[i * 4 + 3] = 255;
+          }
+        }
+      }
+      ctx.putImageData(idata, 0, 0);
+    }
+    return out;
+  }
+
+  function renderCroppedToCanvas(img, crop, resize, outCanvas, ox = 0, oy = 0, chromaKey = '', destRect = null, pixelMask = '') {
+    const ctx = outCanvas.getContext('2d');
+    if (pixelMask) {
+      const c64 = buildComposite64Canvas(img, crop, resize, chromaKey, destRect, pixelMask, false);
+      ctx.drawImage(c64, ox, oy);
+      return;
+    }
+    ctx.imageSmoothingEnabled = (resize === 'box');
+    const [cx, cy, cw, ch] = crop || [0, 0, img.width, img.height];
+    const [dx, dy, dw, dh] = destRect || [0, 0, 64, 64];
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(ox, oy, 64, 64);
+    ctx.clip();
+    if (chromaKey) {
+      const keyed = applyChromaKeyOnCanvas(img, cx, cy, cw, ch, chromaKey);
+      ctx.drawImage(keyed, 0, 0, cw, ch, ox + dx, oy + dy, dw, dh);
+    } else {
+      ctx.drawImage(img, cx, cy, cw, ch, ox + dx, oy + dy, dw, dh);
+    }
+    ctx.restore();
+  }
+
+  function currentList() {
+    if (!state.project) return [];
+    if (state.packTab === 'walls') return state.project.walls;
+    if (state.packTab === 'doors') return state.project.doors;
+    if (state.packTab === 'sprites') return state.project.sprites;
+    return [];
+  }
+
+  function updateHeaderCounts() {
+    if (!state.project) return;
+    const nw = state.project.walls.length;
+    const nd = state.project.doors.length;
+    const ns = state.project.sprites.length;
+    $('hdrCounts').textContent = `Muri/Pav: ${nw} + Porte: ${nd} (${nw + nd}/1023) | Sprite: ${ns}`;
+    $('packHint').textContent = state.packTab === 'walls'
+      ? `Slot 1..${nw} (Porte automatiche: ${nw + 1}..${nw + nd})`
+      : (state.packTab === 'doors' ? `Slot finali ${nw + 1}..${nw + nd}` : `${ns} sprite compilati`);
+  }
+
+  function populateCustomFilters() {
+    const all = (state.catalog && state.catalog.customAssets) || [];
+    const catFilter = $('customCatFilter').value;
+    const subSel = $('customSubFilter');
+    const prevVal = subSel.value || '__all__';
+    const subs = new Set();
+    let hasRoot = false;
+    for (const c of all) {
+      if (catFilter !== 'all' && c.catDir !== catFilter) continue;
+      if (!c.subfolder) hasRoot = true;
+      else subs.add(c.subfolder);
+    }
+    subSel.innerHTML = '<option value="__all__">Tutte le sottocartelle</option>';
+    if (hasRoot) {
+      const ro = document.createElement('option');
+      ro.value = '';
+      ro.textContent = '(radice categoria)';
+      subSel.appendChild(ro);
+    }
+    Array.from(subs).sort((a, b) => a.localeCompare(b)).forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s;
+      opt.textContent = s;
+      subSel.appendChild(opt);
+    });
+    const valid = Array.from(subSel.options).some(o => o.value === prevVal);
+    subSel.value = valid ? prevVal : '__all__';
+  }
+
+  function renderCatalog() {
+    if (!state.catalog) return;
+    const isCustomTab = state.catTab === 'custom';
+    $('customFilterBar').style.display = isCustomTab ? 'flex' : 'none';
+    const q = $('catSearch').value.trim().toLowerCase();
+    const grid = $('catalogGrid');
+    grid.innerHTML = '';
+    let list = [];
+    if (state.catTab === 'amb_walls') list = state.catalog.amberWalls.map(w => ({ id: w.id, label: w.label, defPal: w.defaultPal, w: w.w, h: w.h }));
+    else if (state.catTab === 'amb_floors') list = state.catalog.amberFloors.map(f => ({ id: f.id, label: f.label, defPal: f.defaultPal, w: f.w, h: f.h }));
+    else if (state.catTab === 'amb_objs') list = state.catalog.amberObjects.map(o => ({ id: o.id, label: o.label, defPal: o.defaultPal, w: o.w, h: o.h, frameW: o.frameW || o.w, frameH: o.frameH || o.h, nframes: o.nframes || 1 }));
+    else if (state.catTab === 'wolf_walls') list = state.catalog.wolfWalls.map(w => ({ id: w.id, label: `Wolf #${w.tile}`, defPal: null, w: 64, h: 64 }));
+    else if (state.catTab === 'wolf_sprites') list = state.catalog.wolfSprites.map(s => ({ id: s.id, label: `Spr #${s.sprIdx}`, defPal: null, w: 64, h: 64 }));
+    else if (isCustomTab) {
+      const catFilter = $('customCatFilter').value;
+      const subFilter = $('customSubFilter').value;
+      const customAll = state.catalog.customAssets || [];
+      list = customAll
+        .filter(c => (catFilter === 'all' || c.catDir === catFilter) && (subFilter === '__all__' || c.subfolder === subFilter))
+        .map(c => ({
+          id: c.id,
+          label: c.subfolder ? `${c.subfolder}/${c.name}` : c.name,
+          name: c.name,
+          customCat: c.catDir,
+          subfolder: c.subfolder,
+          defPal: null,
+          w: c.w,
+          h: c.h,
+        }));
+      $('customHint').textContent = `${state.catalog.customRoot || 'custom_assets'} — ${list.length} PNG trovati`;
+    }
+
+    if (q) list = list.filter(x => x.id.toLowerCase().includes(q) || x.label.toLowerCase().includes(q));
+    if (isCustomTab && list.length === 0) {
+      const empty = document.createElement('div');
+      empty.style.cssText = 'grid-column:1/-1;color:#94a3b8;font-size:12px;line-height:1.5;padding:8px;background:#121822;border:1px dashed #2a364b;border-radius:6px;';
+      empty.innerHTML = 'Nessun PNG trovato per questo filtro.<br>Copia i file <code>.png</code> (es. da Blake Stone / ShadowCaster / Corridor 7) dentro:<br><code>editor/custom_assets/walls/&lt;gioco&gt;/</code><br><code>editor/custom_assets/doors/&lt;gioco&gt;/</code><br><code>editor/custom_assets/floors/&lt;gioco&gt;/</code><br><code>editor/custom_assets/entities/mostri/</code><br>e poi premi <b>↻</b>.';
+      grid.appendChild(empty);
+      return;
+    }
+
+    const maxShow = 450;
+    for (const item of list.slice(0, maxShow)) {
+      const card = document.createElement('div');
+      card.className = 'cat-card';
+      card.title = `${item.id} (${item.w}x${item.h})`;
+      const img = document.createElement('img');
+      img.loading = 'lazy';
+      img.src = `/api/assets/image?id=${encodeURIComponent(item.id)}&v=${IMG_CACHE_VER}` + (item.id.startsWith('CUSTOM:') ? `&_t=${state.customRefreshGen}` : '');
+      const lbl = document.createElement('div');
+      lbl.className = 'lbl';
+      lbl.textContent = item.label;
+      card.append(img, lbl);
+      card.onclick = () => onCatalogClick(item);
+      grid.appendChild(card);
+    }
+  }
+
+  function onCatalogClick(item) {
+    if (!state.project) return;
+    const replace = $('chkReplaceMode').checked;
+    const list = currentList();
+    const defCrop = (item.w === 128 && item.h === 80)
+      ? [24, 0, 80, 80]
+      : ((item.nframes && item.nframes > 1 && item.frameW && item.frameH)
+          ? [0, 0, item.frameW, item.frameH]
+          : ((item.w > 192 || item.h > 192) ? [0, 0, Math.min(64, item.w), Math.min(64, item.h)] : [0, 0, item.w, item.h]));
+    const cleanName = item.name || item.label;
+    const isSpriteTarget = (state.packTab === 'sprites' || state.catTab === 'amb_objs' || state.catTab === 'wolf_sprites' || item.customCat === 'entities');
+    // For smaller sprites (e.g. 32x32 Ambermoon objects or custom small PNGs), keep 1:1 pixel size centered on 64x64 instead of stretching!
+    const smallDefDest = (!item.id.startsWith('WOLF_') && (defCrop[2] < 64 || defCrop[3] < 64) && defCrop[2] <= 64 && defCrop[3] <= 64)
+      ? [Math.floor((64 - defCrop[2]) / 2), Math.floor((64 - defCrop[3]) / 2), defCrop[2], defCrop[3]]
+      : null;
+    if (replace && list[state.selIdx]) {
+      const cur = list[state.selIdx];
+      cur.source = item.id;
+      cur.name = cleanName;
+      cur.crop = defCrop.slice();
+      cur.palOverride = null;
+      delete cur.pixelMask;
+      if (!item.id.startsWith('CUSTOM:')) delete cur.chromaKey;
+      if (state.packTab === 'sprites' && smallDefDest) cur.destRect = smallDefDest.slice();
+      else delete cur.destRect;
+    } else if (state.packTab === 'doors') {
+      const cur = state.project.doors[state.selIdx];
+      if (cur) {
+        cur.source = item.id;
+        cur.name = cleanName;
+        cur.crop = defCrop.slice();
+        cur.palOverride = null;
+        delete cur.destRect;
+        delete cur.pixelMask;
+        if (!item.id.startsWith('CUSTOM:')) delete cur.chromaKey;
+      }
+    } else if (isSpriteTarget) {
+      state.packTab = 'sprites';
+      syncPackTabsUI();
+      const spObj = {
+        slot: state.project.sprites.length,
+        source: item.id,
+        name: cleanName,
+        crop: defCrop.slice(),
+        resize: 'nearest',
+        palOverride: null,
+      };
+      if (smallDefDest) spObj.destRect = smallDefDest.slice();
+      state.project.sprites.push(spObj);
+      state.selIdx = state.project.sprites.length - 1;
+    } else {
+      if (state.project.walls.length + state.project.doors.length >= 1023) {
+        alert('Limite 1023 slot raggiunto!');
+        return;
+      }
+      const cat = (state.catTab === 'amb_floors' || item.customCat === 'floors') ? 'floor' : 'generic';
+      state.project.walls.push({
+        slot: state.project.walls.length + 1,
+        source: item.id,
+        name: cleanName,
+        category: cat,
+        upperSlot: 0,
+        crop: defCrop.slice(),
+        resize: 'nearest',
+        palOverride: null,
+      });
+      state.selIdx = state.project.walls.length - 1;
+    }
+    updateHeaderCounts();
+    renderPackGrid();
+    renderInspector();
+  }
+
+  function badgeClass(cat) {
+    if (cat === 'base') return 'b-base';
+    if (cat === 'upper') return 'b-upper';
+    if (cat === 'floor') return 'b-floor';
+    if (cat === 'door') return 'b-door';
+    return 'b-generic';
+  }
+
+  function renderPackGrid() {
+    const isPal = state.packTab === 'palette';
+    $('slotGrid').style.display = isPal ? 'none' : 'grid';
+    $('paletteView').style.display = isPal ? 'block' : 'none';
+    if (isPal) return;
+
+    const list = currentList();
+    const filter = $('wallCatFilter').value;
+    const grid = $('slotGrid');
+    grid.innerHTML = '';
+
+    list.forEach((item, idx) => {
+      if (state.packTab === 'walls' && filter !== 'all' && item.category !== filter) return;
+      const card = document.createElement('div');
+      card.className = 'slot-card' + (idx === state.selIdx ? ' selected' : '');
+      const num = document.createElement('span');
+      num.className = 'slot-num';
+      const slotNum = state.packTab === 'doors' ? (state.project.walls.length + idx + 1) : (state.packTab === 'walls' ? idx + 1 : idx);
+      num.textContent = `#${slotNum}`;
+      const cv = document.createElement('canvas');
+      cv.width = 64; cv.height = 64;
+      loadImg(item.source, item.palOverride).then(img => renderCroppedToCanvas(img, item.crop, item.resize, cv, 0, 0, item.chromaKey || '', item.destRect || null, item.pixelMask || ''));
+
+      const nm = document.createElement('div');
+      nm.className = 'slot-name';
+      nm.textContent = item.name || item.source;
+      card.append(num, cv, nm);
+
+      if (state.packTab === 'walls') {
+        const b = document.createElement('span');
+        b.className = 'badge ' + badgeClass(item.category);
+        b.textContent = item.category + (item.upperSlot > 0 ? ` → #${item.upperSlot}` : '');
+        card.appendChild(b);
+      } else if (state.packTab === 'sprites' && ((item.animFrames || 1) > 1 || item.isLight || item.blocking)) {
+        const b = document.createElement('span');
+        b.className = 'badge ' + ((item.animFrames || 1) > 1 ? 'b-door' : 'b-base');
+        const pts = [];
+        if ((item.animFrames || 1) > 1) pts.push(`⚡${item.animFrames}f`);
+        if (item.isLight) pts.push('☀');
+        if (item.blocking) pts.push('■');
+        b.textContent = pts.join(' ');
+        card.appendChild(b);
+      }
+      card.onclick = () => { state.selIdx = idx; renderPackGrid(); renderInspector(); };
+      grid.appendChild(card);
+    });
+  }
+
+  function populateUpperDropdown(selectedUpper) {
+    const sel = $('inspUpper');
+    sel.innerHTML = '<option value="0">(Uguale alla base / Ripeti)</option>';
+    state.project.walls.forEach((w, i) => {
+      const slot = i + 1;
+      const opt = document.createElement('option');
+      opt.value = String(slot);
+      opt.textContent = `#${slot} [${w.category}] ${w.name}`;
+      if (slot === selectedUpper) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+
+  function populatePalDropdown(selectedPal) {
+    const sel = $('inspPalOv');
+    sel.innerHTML = '<option value="">Default del Lab</option>';
+    if (state.catalog && state.catalog.amberPalettes) {
+      state.catalog.amberPalettes.forEach((_, i) => {
+        const opt = document.createElement('option');
+        opt.value = String(i + 1);
+        opt.textContent = `Palette #${i + 1}`;
+        if (selectedPal === i + 1) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+  }
+
+  async function renderInspector() {
+    const list = currentList();
+    const item = list[state.selIdx];
+    if (!item) {
+      $('inspTitle').textContent = 'Nessuno slot selezionato';
+      return;
+    }
+    const isWall = state.packTab === 'walls';
+    const isSprite = state.packTab === 'sprites';
+    const isWolf = item.source.startsWith('WOLF_');
+    const isCustom = item.source.startsWith('CUSTOM:');
+    $('rowWallMeta').style.display = isWall ? 'flex' : 'none';
+    $('rowUpper').style.display = isWall ? 'flex' : 'none';
+    $('rowPalOv').style.display = (isWolf || isCustom) ? 'none' : 'flex';
+    $('rowChromaKey').style.display = isCustom ? 'flex' : 'none';
+    $('rowSpriteAnim').style.display = isSprite ? 'flex' : 'none';
+
+    const dispNum = state.packTab === 'doors' ? (state.project.walls.length + state.selIdx + 1) : (state.packTab === 'walls' ? state.selIdx + 1 : state.selIdx);
+    $('inspTitle').textContent = `Slot #${dispNum} — ${item.source}`;
+    $('inspName').value = item.name || '';
+    $('inspResize').value = item.resize || 'nearest';
+    if (isWall) {
+      $('inspCategory').value = item.category || 'generic';
+      populateUpperDropdown(item.upperSlot || 0);
+    }
+    if (isSprite) {
+      $('inspAnimFrames').value = item.animFrames || 1;
+      $('inspAnimTics').value = item.animTics || 6;
+      $('inspAnimStart').value = (item.animStart !== undefined && item.animStart !== null) ? item.animStart : '';
+      $('chkAnimPingPong').checked = Boolean(item.animPingPong);
+      $('chkSprBlock').checked = Boolean(item.blocking);
+      $('chkSprLight').checked = Boolean(item.isLight);
+    }
+    $('inspChromaKey').value = item.chromaKey || '';
+    const dr = item.destRect || [0, 0, 64, 64];
+    $('dX').value = dr[0];
+    $('dY').value = dr[1];
+    $('dW').value = dr[2];
+    $('dH').value = dr[3];
+    populatePalDropdown(item.palOverride || null);
+    updateMaskInfoUI(item);
+
+    const img = await loadImg(item.source, item.palOverride);
+    state.srcImg = img;
+    if (!item.crop) item.crop = [0, 0, img.width, img.height];
+    $('cX').value = item.crop[0];
+    $('cY').value = item.crop[1];
+    $('cW').value = item.crop[2];
+    $('cH').value = item.crop[3];
+    populateAmbFramesUI(item, img);
+
+    drawCropCanvas(img, item.crop);
+    await drawPreviews(img, item);
+    restartSpriteAnimLoop();
+  }
+
+  function updateMaskInfoUI(item) {
+    const st = countPixelMaskStats(item && item.pixelMask);
+    $('inspMaskInfo').textContent = (st.shadow || st.erase)
+      ? `Ombra fake: ${st.shadow} px · Cancellati: ${st.erase} px`
+      : 'Nessuna modifica pixel attiva.';
+  }
+
+  function populateAmbFramesUI(item, img) {
+    const row = $('rowAmbFrames');
+    const btns = $('ambFrameBtns');
+    btns.innerHTML = '';
+    const ambObj = (state.catalog && state.catalog.amberObjects || []).find(o => o.id === item.source);
+    if (!ambObj || !ambObj.nframes || ambObj.nframes <= 1) {
+      row.style.display = 'none';
+      return;
+    }
+    row.style.display = 'flex';
+    const nf = ambObj.nframes;
+    const fw = ambObj.frameW || (img && img.width > ambObj.w ? Math.floor(img.width / nf) : ambObj.w);
+    const fh = ambObj.frameH || ambObj.h;
+    const sheetReady = Boolean(img && img.width >= fw * nf && ambObj.frameW);
+    if (!sheetReady) {
+      $('lblAmbFrames').innerHTML = `<span style="color:#f59e0b;">Animazione ${nf} frame (${fw}×${fh}) — RIAVVIA ./editor/start_editor.sh per caricare tutti i frame!</span>`;
+      $('btnExplodeFrames').disabled = true;
+      $('btnExplodeFrames').title = 'Riavvia il server dell\'editor per caricare tutti i frame dallo sheet';
+      return;
+    }
+    $('btnExplodeFrames').disabled = false;
+    $('btnExplodeFrames').title = '';
+    $('lblAmbFrames').textContent = `Frame Animazione (${nf}× ${fw}×${fh}):`;
+    const curFrame = Math.round((item.crop ? item.crop[0] : 0) / fw);
+    for (let f = 0; f < nf; f++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = `F${f}`;
+      b.style.padding = '2px 7px';
+      if (f === curFrame) b.className = 'active';
+      b.onclick = () => {
+        $('cX').value = f * fw;
+        $('cY').value = 0;
+        $('cW').value = fw;
+        $('cH').value = fh;
+        applyCropFromInputs(false, false);
+        populateAmbFramesUI(item, img);
+      };
+      btns.appendChild(b);
+    }
+    $('btnExplodeFrames').onclick = () => {
+      const list = currentList();
+      if (!confirm(`Creare ${nf} slot consecutivi (F0..F${nf - 1}) da "${ambObj.id}"?`)) return;
+      const inserted = [];
+      for (let f = 0; f < nf; f++) {
+        const clone = JSON.parse(JSON.stringify(item));
+        clone.crop = [f * fw, 0, fw, fh];
+        clone.name = `${ambObj.id} F${f}`;
+        delete clone.pixelMask;
+        delete clone.animFrames;
+        delete clone.animTics;
+        delete clone.animStart;
+        delete clone.animPingPong;
+        if (f === 0) {
+          clone.animFrames = nf;
+          clone.animTics = item.animTics || 6;
+        }
+        inserted.push(clone);
+      }
+      list.splice(state.selIdx, 1, ...inserted);
+      updateHeaderCounts();
+      renderPackGrid();
+      renderInspector();
+    };
+  }
+
+  // Live animation preview loop for multi-frame animated sprite slots in #prev1x1
+  let animTimer = null;
+  let animStep = 0;
+  function restartSpriteAnimLoop() {
+    if (animTimer) { clearInterval(animTimer); animTimer = null; }
+    if (state.packTab !== 'sprites') return;
+    const item = currentList()[state.selIdx];
+    if (!item || (item.animFrames || 1) <= 1) return;
+    const nf = Math.max(2, item.animFrames || 1);
+    const tics = Math.max(1, item.animTics || 6);
+    const seqStart = (item.animStart !== undefined && item.animStart !== null) ? item.animStart : state.selIdx;
+    const ms = Math.max(40, Math.round(tics * (1000 / 70)));
+    animStep = 0;
+    animTimer = setInterval(async () => {
+      if (state.packTab !== 'sprites' || state.destDrag || maskEd.open) return;
+      const curItem = currentList()[state.selIdx];
+      if (!curItem || (curItem.animFrames || 1) <= 1) return;
+      animStep++;
+      let idx = 0;
+      if (curItem.animPingPong && nf >= 2) {
+        const cyc = (nf - 1) * 2;
+        const m = animStep % cyc;
+        idx = m >= nf ? cyc - m : m;
+      } else {
+        idx = animStep % nf;
+      }
+      const sp = state.project.sprites[seqStart + idx];
+      if (!sp) return;
+      try {
+        const img = await loadImg(sp.source, sp.palOverride);
+        const p1 = $('prev1x1');
+        p1.getContext('2d').clearRect(0, 0, 64, 64);
+        renderCroppedToCanvas(img, sp.crop, sp.resize, p1, 0, 0, sp.chromaKey || '', sp.destRect || null, sp.pixelMask || '');
+      } catch (_) {}
+    }, ms);
+  }
+
+  function drawCropCanvas(img, crop) {
+    const maxDim = Math.max(img.width, img.height);
+    const scale = maxDim <= 160 ? Math.max(2, Math.min(4, Math.floor(320 / maxDim))) : Math.max(0.25, Math.min(2, 320 / maxDim));
+    const cv = $('srcCanvas');
+    cv.width = Math.max(1, Math.round(img.width * scale));
+    cv.height = Math.max(1, Math.round(img.height * scale));
+    cv.dataset.scale = String(scale);
+    const ctx = cv.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    ctx.drawImage(img, 0, 0, cv.width, cv.height);
+
+    const [cx, cy, cw, ch] = crop;
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+    ctx.fillRect(0, 0, cv.width, cy * scale);
+    ctx.fillRect(0, (cy + ch) * scale, cv.width, cv.height - (cy + ch) * scale);
+    ctx.fillRect(0, cy * scale, cx * scale, ch * scale);
+    ctx.fillRect((cx + cw) * scale, cy * scale, cv.width - (cx + cw) * scale, ch * scale);
+
+    ctx.strokeStyle = '#38bdf8';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(cx * scale + 1, cy * scale + 1, Math.max(1, cw * scale - 2), Math.max(1, ch * scale - 2));
+  }
+
+  async function drawPreviews(img, item) {
+    const p1 = $('prev1x1');
+    p1.getContext('2d').clearRect(0, 0, 64, 64);
+    renderCroppedToCanvas(img, item.crop, item.resize, p1, 0, 0, item.chromaKey || '', item.destRect || null, item.pixelMask || '');
+
+    const p2 = $('prev2x2');
+    const c2 = p2.getContext('2d');
+    c2.clearRect(0, 0, 128, 128);
+    c2.drawImage(p1, 0, 0);
+    c2.drawImage(p1, 64, 0);
+    c2.drawImage(p1, 0, 64);
+    c2.drawImage(p1, 64, 64);
+
+    const ps = $('prev2Story');
+    const cs = ps.getContext('2d');
+    cs.clearRect(0, 0, 64, 128);
+    cs.drawImage(p1, 0, 64); // bottom floor [0..64]
+    let upCanvas = p1;
+    if (state.packTab === 'walls' && item.upperSlot > 0 && state.project.walls[item.upperSlot - 1]) {
+      const up = state.project.walls[item.upperSlot - 1];
+      const uimg = await loadImg(up.source, up.palOverride);
+      const tmp = document.createElement('canvas');
+      tmp.width = 64; tmp.height = 64;
+      renderCroppedToCanvas(uimg, up.crop, up.resize, tmp, 0, 0, up.chromaKey || '', up.destRect || null, up.pixelMask || '');
+      upCanvas = tmp;
+    }
+    cs.drawImage(upCanvas, 0, 0);
+
+    drawCenterZoomCanvases(p1, upCanvas, item);
+  }
+
+  function drawCenterZoomCanvases(p1, upCanvas, item) {
+    const zoom = parseInt($('selCzZoom').value || '3', 10);
+    const showGrid = $('chkCzGrid').checked;
+    const c = item.crop || [0, 0, 64, 64];
+    const dispNum = state.packTab === 'doors'
+      ? (state.project.walls.length + state.selIdx + 1)
+      : (state.packTab === 'walls' ? state.selIdx + 1 : state.selIdx);
+    $('czTitle').textContent = `Anteprima Ingrandita — Slot #${dispNum} (${item.name || item.source}) · Crop [${c[0]}, ${c[1]}, ${c[2]}×${c[3]}] → 64×64 (${item.resize || 'nearest'})`;
+
+    // 1x1 zoomed
+    const c1 = $('cz1x1');
+    const s1 = Math.min(4, zoom + 1);
+    c1.style.width = `${64 * s1}px`;
+    c1.style.height = `${64 * s1}px`;
+    const g1 = c1.getContext('2d');
+    g1.imageSmoothingEnabled = false;
+    g1.clearRect(0, 0, 64, 64);
+    g1.drawImage(p1, 0, 0);
+
+    // 3x3 tiled zoomed (use zoom=2/3 -> max ~384px so it fits comfortably)
+    const tZoom = Math.max(1.5, zoom === 4 ? 2.5 : (zoom === 3 ? 2 : 1.5));
+    const c3 = $('czTile3x3');
+    c3.style.width = `${Math.round(192 * tZoom)}px`;
+    c3.style.height = `${Math.round(192 * tZoom)}px`;
+    const g3 = c3.getContext('2d');
+    g3.imageSmoothingEnabled = false;
+    g3.clearRect(0, 0, 192, 192);
+    for (let ty = 0; ty < 3; ty++) {
+      for (let tx = 0; tx < 3; tx++) {
+        g3.drawImage(p1, tx * 64, ty * 64);
+      }
+    }
+    if (showGrid) {
+      g3.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+      g3.lineWidth = 1;
+      g3.setLineDash([3, 3]);
+      for (const p of [64, 128]) {
+        g3.beginPath(); g3.moveTo(p + 0.5, 0); g3.lineTo(p + 0.5, 192); g3.stroke();
+        g3.beginPath(); g3.moveTo(0, p + 0.5); g3.lineTo(192, p + 0.5); g3.stroke();
+      }
+      g3.setLineDash([]);
+    }
+
+    // 2-story vertical zoomed (3x3 tile width? No, 2 columns x 2 rows = 128x128 so horizontal + vertical seams are both visible!)
+    const s2 = zoom;
+    const c2 = $('cz2Story');
+    c2.width = 128; c2.height = 128;
+    c2.style.width = `${128 * (s2 === 4 ? 3 : (s2 === 3 ? 2.5 : 2))}px`;
+    c2.style.height = `${128 * (s2 === 4 ? 3 : (s2 === 3 ? 2.5 : 2))}px`;
+    const g2 = c2.getContext('2d');
+    g2.imageSmoothingEnabled = false;
+    g2.clearRect(0, 0, 128, 128);
+    g2.drawImage(upCanvas, 0, 0);
+    g2.drawImage(upCanvas, 64, 0);
+    g2.drawImage(p1, 0, 64);
+    g2.drawImage(p1, 64, 64);
+    if (showGrid) {
+      g2.strokeStyle = 'rgba(250, 204, 21, 0.65)';
+      g2.lineWidth = 1;
+      g2.setLineDash([3, 3]);
+      g2.beginPath(); g2.moveTo(0, 64.5); g2.lineTo(128, 64.5); g2.stroke();
+      g2.beginPath(); g2.moveTo(64.5, 0); g2.lineTo(64.5, 128); g2.stroke();
+      g2.setLineDash([]);
+    }
+  }
+
+  function openCenterZoom() {
+    $('centerZoomPreview').classList.add('open');
+  }
+  function closeCenterZoom() {
+    $('centerZoomPreview').classList.remove('open');
+    $('maskEditorOverlay').classList.remove('open');
+  }
+
+  // Interactive 64x64 Pixel Mask Editor (Brush / Magic Wand / Global Color Select)
+  const maskEd = {
+    open: false,
+    baseData: null, // Uint8ClampedArray(64*64*4)
+    maskArr: new Uint8Array(4096),
+    undoStack: [],
+    brushing: false,
+    lastPt: null,
+  };
+
+  function redrawMaskEdCanvas() {
+    if (!maskEd.baseData) return;
+    const cv = $('maskEdCanvas');
+    const ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, 512, 512);
+    const simDark = $('chkMaskPreviewDark').checked;
+    const tmp = document.createElement('canvas');
+    tmp.width = 64; tmp.height = 64;
+    const tctx = tmp.getContext('2d');
+    const imgData = tctx.createImageData(64, 64);
+    const d = imgData.data;
+    let scnt = 0, ecnt = 0;
+    for (let i = 0; i < 4096; i++) {
+      const m = maskEd.maskArr[i];
+      const bi = i * 4;
+      if (m === 1) {
+        ecnt++;
+        d[bi] = 0; d[bi + 1] = 0; d[bi + 2] = 0; d[bi + 3] = 0;
+      } else if (m === 2) {
+        scnt++;
+        if (simDark) {
+          d[bi] = 16; d[bi + 1] = 16; d[bi + 2] = 16; d[bi + 3] = 180;
+        } else {
+          d[bi] = 0; d[bi + 1] = 255; d[bi + 2] = 128; d[bi + 3] = 255;
+        }
+      } else {
+        d[bi] = maskEd.baseData[bi];
+        d[bi + 1] = maskEd.baseData[bi + 1];
+        d[bi + 2] = maskEd.baseData[bi + 2];
+        d[bi + 3] = maskEd.baseData[bi + 3];
+      }
+    }
+    tctx.putImageData(imgData, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(tmp, 0, 0, 512, 512);
+    if ($('chkMaskGrid').checked) {
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+      ctx.lineWidth = 1;
+      for (let p = 8; p < 512; p += 8) {
+        ctx.beginPath(); ctx.moveTo(p + 0.5, 0); ctx.lineTo(p + 0.5, 512); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, p + 0.5); ctx.lineTo(512, p + 0.5); ctx.stroke();
+      }
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+      ctx.beginPath(); ctx.moveTo(256.5, 0); ctx.lineTo(256.5, 512); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, 256.5); ctx.lineTo(512, 256.5); ctx.stroke();
+    }
+    $('maskStats').textContent = `Ombra: ${scnt} px · Cancellati: ${ecnt} px`;
+  }
+
+  function commitMaskEdToSlot() {
+    const item = currentList()[state.selIdx];
+    if (!item) return;
+    const rle = encodePixelMask64(maskEd.maskArr);
+    if (rle) item.pixelMask = rle;
+    else delete item.pixelMask;
+    updateMaskInfoUI(item);
+    redrawMaskEdCanvas();
+    if (state.srcImg) drawPreviews(state.srcImg, item);
+    refreshSelectedSlotThumb();
+  }
+
+  function pushMaskUndo() {
+    maskEd.undoStack.push(new Uint8Array(maskEd.maskArr));
+    if (maskEd.undoStack.length > 30) maskEd.undoStack.shift();
+  }
+
+  function openMaskEditor() {
+    const item = currentList()[state.selIdx];
+    if (!item || !state.srcImg) return;
+    closeCenterZoom();
+    const base64 = buildComposite64Canvas(state.srcImg, item.crop, item.resize, item.chromaKey || '', item.destRect || null, '', false);
+    maskEd.baseData = base64.getContext('2d').getImageData(0, 0, 64, 64).data;
+    maskEd.maskArr = decodePixelMask64(item.pixelMask || '');
+    maskEd.undoStack = [];
+    maskEd.open = true;
+    $('maskEdTitle').textContent = `Editor Maschera 64×64 — ${item.name || item.source}`;
+    $('maskEditorOverlay').classList.add('open');
+    redrawMaskEdCanvas();
+  }
+
+  function applyMaskBrushAt(x0, y0, x1, y1, radius, actVal) {
+    const steps = Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1);
+    const lo = -Math.floor((radius - 1) / 2);
+    const hi = lo + radius - 1;
+    for (let s = 0; s <= steps; s++) {
+      const cx = Math.round(x0 + ((x1 - x0) * s) / steps);
+      const cy = Math.round(y0 + ((y1 - y0) * s) / steps);
+      for (let dy = lo; dy <= hi; dy++) {
+        for (let dx = lo; dx <= hi; dx++) {
+          const px = cx + dx, py = cy + dy;
+          if (px >= 0 && px < 64 && py >= 0 && py < 64) {
+            maskEd.maskArr[py * 64 + px] = actVal;
+          }
+        }
+      }
+    }
+  }
+
+  function applyMaskWandOrColor(sx, sy, isContiguous, tol, actVal) {
+    const si = sy * 64 + sx;
+    const baseA = maskEd.baseData[si * 4 + 3];
+    const r0 = maskEd.baseData[si * 4];
+    const g0 = maskEd.baseData[si * 4 + 1];
+    const b0 = maskEd.baseData[si * 4 + 2];
+    const wantTransparentSeed = (baseA < 128);
+    const matches = (idx) => {
+      const a = maskEd.baseData[idx * 4 + 3];
+      if (wantTransparentSeed) return a < 128;
+      if (a < 128) return false;
+      const dr = Math.abs(maskEd.baseData[idx * 4] - r0);
+      const dg = Math.abs(maskEd.baseData[idx * 4 + 1] - g0);
+      const db = Math.abs(maskEd.baseData[idx * 4 + 2] - b0);
+      return dr <= tol && dg <= tol && db <= tol;
+    };
+    if (!isContiguous) {
+      if (wantTransparentSeed && actVal !== 0) return; // avoid flooding whole empty background on global select
+      for (let i = 0; i < 4096; i++) {
+        if (matches(i)) maskEd.maskArr[i] = actVal;
+      }
+      return;
+    }
+    const vis = new Uint8Array(4096);
+    const q = [si];
+    vis[si] = 1;
+    let head = 0;
+    while (head < q.length) {
+      const cur = q[head++];
+      maskEd.maskArr[cur] = actVal;
+      const x = cur & 63, y = cur >> 6;
+      const nbrs = [];
+      if (x > 0) nbrs.push(cur - 1);
+      if (x < 63) nbrs.push(cur + 1);
+      if (y > 0) nbrs.push(cur - 64);
+      if (y < 63) nbrs.push(cur + 64);
+      for (const n of nbrs) {
+        if (!vis[n] && matches(n)) {
+          vis[n] = 1;
+          q.push(n);
+        }
+      }
+    }
+  }
+
+  function refreshSelectedSlotThumb() {
+    const cards = $('slotGrid').children;
+    const item = currentList()[state.selIdx];
+    if (!item || !state.srcImg) return;
+    for (const card of cards) {
+      if (card.classList.contains('selected')) {
+        const cv = card.querySelector('canvas');
+        if (cv) {
+          cv.getContext('2d').clearRect(0, 0, 64, 64);
+          renderCroppedToCanvas(state.srcImg, item.crop, item.resize, cv, 0, 0, item.chromaKey || '', item.destRect || null, item.pixelMask || '');
+        }
+        break;
+      }
+    }
+  }
+
+  function applyCropFromInputs(skipGridRebuild = false, openZoom = true) {
+    const item = currentList()[state.selIdx];
+    if (!item || !state.srcImg) return;
+    const x = Math.max(0, Math.min(state.srcImg.width - 1, parseInt($('cX').value || '0', 10)));
+    const y = Math.max(0, Math.min(state.srcImg.height - 1, parseInt($('cY').value || '0', 10)));
+    const w = Math.max(1, Math.min(state.srcImg.width - x, parseInt($('cW').value || '64', 10)));
+    const h = Math.max(1, Math.min(state.srcImg.height - y, parseInt($('cH').value || '64', 10)));
+    item.crop = [x, y, w, h];
+    if (openZoom) openCenterZoom();
+    drawCropCanvas(state.srcImg, item.crop);
+    drawPreviews(state.srcImg, item);
+    if (skipGridRebuild) refreshSelectedSlotThumb();
+    else renderPackGrid();
+  }
+
+  // Interactive mouse drag on source canvas:
+  // - Drag inside current crop box (without Shift) -> move crop window keeping WxH
+  // - Drag outside crop box (or with Shift) -> draw new crop rectangle
+  const srcCv = $('srcCanvas');
+  srcCv.addEventListener('mousedown', (e) => {
+    const item = currentList()[state.selIdx];
+    if (!item || !state.srcImg) return;
+    const rect = srcCv.getBoundingClientRect();
+    const sc = parseFloat(srcCv.dataset.scale || '2');
+    const px = Math.floor((e.clientX - rect.left) / sc);
+    const py = Math.floor((e.clientY - rect.top) / sc);
+    const [cx, cy, cw, ch] = item.crop || [0, 0, state.srcImg.width, state.srcImg.height];
+    const inside = !e.shiftKey && px >= cx && px < cx + cw && py >= cy && py < cy + ch;
+    state.drag = inside
+      ? { mode: 'move', x0: px, y0: py, origX: cx, origY: cy, cw, ch }
+      : { mode: 'draw', x0: px, y0: py };
+    openCenterZoom();
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!state.drag || !state.srcImg) return;
+    const rect = srcCv.getBoundingClientRect();
+    const sc = parseFloat(srcCv.dataset.scale || '2');
+    const px = Math.max(0, Math.min(state.srcImg.width, Math.floor((e.clientX - rect.left) / sc)));
+    const py = Math.max(0, Math.min(state.srcImg.height, Math.floor((e.clientY - rect.top) / sc)));
+    if (state.drag.mode === 'move') {
+      const nx = Math.max(0, Math.min(state.srcImg.width - state.drag.cw, state.drag.origX + (px - state.drag.x0)));
+      const ny = Math.max(0, Math.min(state.srcImg.height - state.drag.ch, state.drag.origY + (py - state.drag.y0)));
+      $('cX').value = nx; $('cY').value = ny; $('cW').value = state.drag.cw; $('cH').value = state.drag.ch;
+    } else {
+      const x = Math.min(state.drag.x0, px);
+      const y = Math.min(state.drag.y0, py);
+      const w = Math.max(4, Math.abs(px - state.drag.x0));
+      const h = Math.max(4, Math.abs(py - state.drag.y0));
+      $('cX').value = x; $('cY').value = y; $('cW').value = Math.min(state.srcImg.width - x, w); $('cH').value = Math.min(state.srcImg.height - y, h);
+    }
+    applyCropFromInputs(true, true);
+  });
+  window.addEventListener('mouseup', () => {
+    if (state.drag) {
+      state.drag = null;
+      refreshSelectedSlotThumb();
+    }
+    if (state.destDrag) {
+      state.destDrag = null;
+      refreshSelectedSlotThumb();
+    }
+  });
+
+  function applyDestFromInputs(skipGridRebuild = false) {
+    const item = currentList()[state.selIdx];
+    if (!item || !state.srcImg) return;
+    const dx = Math.max(-64, Math.min(64, parseInt($('dX').value || '0', 10)));
+    const dy = Math.max(-64, Math.min(64, parseInt($('dY').value || '0', 10)));
+    const dw = Math.max(1, Math.min(64, parseInt($('dW').value || '64', 10)));
+    const dh = Math.max(1, Math.min(64, parseInt($('dH').value || '64', 10)));
+    if (dx === 0 && dy === 0 && dw === 64 && dh === 64) delete item.destRect;
+    else item.destRect = [dx, dy, dw, dh];
+    drawPreviews(state.srcImg, item);
+    if (skipGridRebuild) refreshSelectedSlotThumb();
+    else renderPackGrid();
+  }
+
+  // Drag directly inside 64x64 preview canvas to reposition smaller sprites visually
+  const prev1Cv = $('prev1x1');
+  prev1Cv.addEventListener('mousedown', (e) => {
+    const item = currentList()[state.selIdx];
+    if (!item || !state.srcImg) return;
+    const rect = prev1Cv.getBoundingClientRect();
+    const px = Math.floor((e.clientX - rect.left) * 64 / rect.width);
+    const py = Math.floor((e.clientY - rect.top) * 64 / rect.height);
+    const dr = item.destRect || [0, 0, 64, 64];
+    state.destDrag = { x0: px, y0: py, origX: dr[0], origY: dr[1], dw: dr[2], dh: dr[3] };
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!state.destDrag || !state.srcImg) return;
+    const rect = prev1Cv.getBoundingClientRect();
+    const px = Math.floor((e.clientX - rect.left) * 64 / rect.width);
+    const py = Math.floor((e.clientY - rect.top) * 64 / rect.height);
+    const nx = Math.max(-64, Math.min(64, state.destDrag.origX + (px - state.destDrag.x0)));
+    const ny = Math.max(-64, Math.min(64, state.destDrag.origY + (py - state.destDrag.y0)));
+    $('dX').value = nx;
+    $('dY').value = ny;
+    $('dW').value = state.destDrag.dw;
+    $('dH').value = state.destDrag.dh;
+    applyDestFromInputs(true);
+  });
+
+  function syncPackTabsUI() {
+    document.querySelectorAll('#packTabs button').forEach(b => b.classList.toggle('active', b.dataset.ptab === state.packTab));
+    $('wallCatFilter').style.display = state.packTab === 'walls' ? 'inline-block' : 'none';
+  }
+
+  // Wire controls
+  document.querySelectorAll('#catTabs button').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#catTabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.catTab = btn.dataset.cat;
+      renderCatalog();
+    };
+  });
+  document.querySelectorAll('#packTabs button').forEach(btn => {
+    btn.onclick = () => {
+      closeCenterZoom();
+      state.packTab = btn.dataset.ptab;
+      state.selIdx = 0;
+      syncPackTabsUI();
+      updateHeaderCounts();
+      renderPackGrid();
+      renderInspector();
+    };
+  });
+  $('catSearch').oninput = renderCatalog;
+  $('customCatFilter').onchange = () => { populateCustomFilters(); renderCatalog(); };
+  $('customSubFilter').onchange = renderCatalog;
+  $('btnRefreshCustom').onclick = async () => {
+    setStatus('Scansione cartella custom_assets/...');
+    state.customRefreshGen++;
+    for (const k of Array.from(state.imgCache.keys())) {
+      if (k.startsWith('CUSTOM:')) state.imgCache.delete(k);
+    }
+    const data = await fetch('/api/assets/catalog').then(r => r.json());
+    if (data.ok) {
+      state.catalog = data;
+      populateCustomFilters();
+      renderCatalog();
+      setStatus(`Aggiornato: ${(data.customAssets || []).length} asset custom indicizzati.`);
+    }
+  };
+  $('wallCatFilter').onchange = renderPackGrid;
+
+  $('btnOpenCz').onclick = () => { openCenterZoom(); renderInspector(); };
+  $('btnCloseCz').onclick = closeCenterZoom;
+  $('chkCzGrid').onchange = () => { if (state.srcImg) renderInspector(); };
+  $('selCzZoom').onchange = () => { if (state.srcImg) renderInspector(); };
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeCenterZoom();
+  });
+
+  $('btnOpenMaskEd').onclick = openMaskEditor;
+  $('btnCloseMaskEd').onclick = () => { $('maskEditorOverlay').classList.remove('open'); maskEd.open = false; };
+  $('rngMaskTol').oninput = () => { $('lblMaskTol').textContent = $('rngMaskTol').value; };
+  $('chkMaskGrid').onchange = redrawMaskEdCanvas;
+  $('chkMaskPreviewDark').onchange = redrawMaskEdCanvas;
+  $('btnMaskUndo').onclick = () => {
+    const prev = maskEd.undoStack.pop();
+    if (!prev) return;
+    maskEd.maskArr = prev;
+    commitMaskEdToSlot();
+  };
+  $('btnMaskClear').onclick = () => {
+    pushMaskUndo();
+    maskEd.maskArr.fill(0);
+    commitMaskEdToSlot();
+  };
+
+  const maskCv = $('maskEdCanvas');
+  function maskCanvasCoords(e) {
+    const rect = maskCv.getBoundingClientRect();
+    const x = Math.max(0, Math.min(63, Math.floor((e.clientX - rect.left) * 64 / rect.width)));
+    const y = Math.max(0, Math.min(63, Math.floor((e.clientY - rect.top) * 64 / rect.height)));
+    return [x, y];
+  }
+  maskCv.addEventListener('mousedown', (e) => {
+    if (!maskEd.baseData) return;
+    const [x, y] = maskCanvasCoords(e);
+    const tool = $('selMaskTool').value;
+    const actStr = $('selMaskAction').value;
+    const actVal = actStr === 'e' ? 1 : (actStr === 's' ? 2 : 0);
+    pushMaskUndo();
+    if (tool === 'wand' || tool === 'color') {
+      const tol = parseInt($('rngMaskTol').value || '24', 10);
+      applyMaskWandOrColor(x, y, tool === 'wand', tol, actVal);
+      commitMaskEdToSlot();
+    } else {
+      const bsz = parseInt($('selMaskBrushSize').value || '2', 10);
+      maskEd.brushing = true;
+      maskEd.lastPt = [x, y];
+      applyMaskBrushAt(x, y, x, y, bsz, actVal);
+      commitMaskEdToSlot();
+    }
+  });
+  window.addEventListener('mousemove', (e) => {
+    if (!maskEd.brushing) return;
+    const [x, y] = maskCanvasCoords(e);
+    const bsz = parseInt($('selMaskBrushSize').value || '2', 10);
+    const actStr = $('selMaskAction').value;
+    const actVal = actStr === 'e' ? 1 : (actStr === 's' ? 2 : 0);
+    applyMaskBrushAt(maskEd.lastPt[0], maskEd.lastPt[1], x, y, bsz, actVal);
+    maskEd.lastPt = [x, y];
+    commitMaskEdToSlot();
+  });
+  window.addEventListener('mouseup', () => { maskEd.brushing = false; maskEd.lastPt = null; });
+
+  ['cX', 'cY', 'cW', 'cH'].forEach(id => {
+    $(id).oninput = () => applyCropFromInputs(true, true);
+    $(id).onchange = () => applyCropFromInputs(false, true);
+  });
+  ['dX', 'dY', 'dW', 'dH'].forEach(id => {
+    $(id).oninput = () => applyDestFromInputs(true);
+    $(id).onchange = () => applyDestFromInputs(false);
+  });
+  document.querySelectorAll('#destPresets button[data-dp]').forEach(btn => {
+    btn.onclick = () => {
+      const item = currentList()[state.selIdx];
+      if (!item || !state.srcImg) return;
+      const crop = item.crop || [0, 0, state.srcImg.width, state.srcImg.height];
+      const cw = Math.max(1, crop[2]);
+      const ch = Math.max(1, crop[3]);
+      const curW = Math.max(1, Math.min(64, parseInt($('dW').value || '64', 10)));
+      const curH = Math.max(1, Math.min(64, parseInt($('dH').value || '64', 10)));
+      const cw1 = Math.min(64, cw);
+      const ch1 = Math.min(64, ch);
+      const mode = btn.dataset.dp;
+      let dr = [0, 0, 64, 64];
+      if (mode === 'fitProp') {
+        const sc = Math.min(64 / cw, 64 / ch);
+        const dw = Math.max(1, Math.min(64, Math.round(cw * sc)));
+        const dh = Math.max(1, Math.min(64, Math.round(ch * sc)));
+        dr = [Math.floor((64 - dw) / 2), Math.floor((64 - dh) / 2), dw, dh];
+      } else if (mode === 'center1x') {
+        dr = [Math.floor((64 - cw1) / 2), Math.floor((64 - ch1) / 2), cw1, ch1];
+      } else if (mode === 'floor1x') {
+        // Use current proportional size if already shrunk inside 64x64, otherwise fit proportional onto floor
+        const sc = (cw > 64 || ch > 64) ? Math.min(64 / cw, 64 / ch) : 1;
+        const dw = (curW < 64 || curH < 64) ? curW : Math.max(1, Math.round(cw * sc));
+        const dh = (curW < 64 || curH < 64) ? curH : Math.max(1, Math.round(ch * sc));
+        dr = [Math.floor((64 - dw) / 2), Math.max(0, 64 - dh), dw, dh];
+      } else if (mode === 'ceil1x') {
+        const sc = (cw > 64 || ch > 64) ? Math.min(64 / cw, 64 / ch) : 1;
+        const dw = (curW < 64 || curH < 64) ? curW : Math.max(1, Math.round(cw * sc));
+        const dh = (curW < 64 || curH < 64) ? curH : Math.max(1, Math.round(ch * sc));
+        dr = [Math.floor((64 - dw) / 2), 0, dw, dh];
+      }
+      $('dX').value = dr[0]; $('dY').value = dr[1]; $('dW').value = dr[2]; $('dH').value = dr[3];
+      applyDestFromInputs(false);
+    };
+  });
+  $('inspName').oninput = () => {
+    const item = currentList()[state.selIdx];
+    if (item) { item.name = $('inspName').value; renderPackGrid(); }
+  };
+  $('inspCategory').onchange = () => {
+    const item = currentList()[state.selIdx];
+    if (item) { item.category = $('inspCategory').value; renderPackGrid(); }
+  };
+  $('inspResize').onchange = () => {
+    const item = currentList()[state.selIdx];
+    if (item) { item.resize = $('inspResize').value; openCenterZoom(); renderInspector(); renderPackGrid(); }
+  };
+  $('inspUpper').onchange = () => {
+    const item = currentList()[state.selIdx];
+    if (item) { item.upperSlot = parseInt($('inspUpper').value || '0', 10); openCenterZoom(); renderInspector(); renderPackGrid(); }
+  };
+  $('inspPalOv').onchange = () => {
+    const item = currentList()[state.selIdx];
+    if (item) {
+      const v = $('inspPalOv').value;
+      item.palOverride = v ? parseInt(v, 10) : null;
+      openCenterZoom(); renderInspector(); renderPackGrid();
+    }
+  };
+  $('inspChromaKey').onchange = () => {
+    const item = currentList()[state.selIdx];
+    if (item) {
+      const v = $('inspChromaKey').value;
+      if (v) item.chromaKey = v;
+      else delete item.chromaKey;
+      renderInspector(); renderPackGrid();
+    }
+  };
+  function syncAnimInputs() {
+    if (state.packTab !== 'sprites') return;
+    const item = currentList()[state.selIdx];
+    if (!item) return;
+    const nf = Math.max(1, Math.min(32, parseInt($('inspAnimFrames').value || '1', 10)));
+    const tics = Math.max(1, Math.min(60, parseInt($('inspAnimTics').value || '6', 10)));
+    const stRaw = $('inspAnimStart').value.trim();
+    if (nf > 1) { item.animFrames = nf; item.animTics = tics; }
+    else { delete item.animFrames; delete item.animTics; }
+    if (stRaw !== '') item.animStart = Math.max(0, parseInt(stRaw, 10));
+    else delete item.animStart;
+    if ($('chkAnimPingPong').checked) item.animPingPong = true; else delete item.animPingPong;
+    if ($('chkSprBlock').checked) item.blocking = true; else delete item.blocking;
+    if ($('chkSprLight').checked) item.isLight = true; else delete item.isLight;
+    renderPackGrid();
+    restartSpriteAnimLoop();
+  }
+  ['inspAnimFrames', 'inspAnimTics', 'inspAnimStart'].forEach(id => { $(id).onchange = syncAnimInputs; });
+  ['chkAnimPingPong', 'chkSprBlock', 'chkSprLight'].forEach(id => { $(id).onchange = syncAnimInputs; });
+
+  document.querySelectorAll('#cropPresets button[data-p]').forEach(btn => {
+    btn.onclick = () => {
+      if (!state.srcImg) return;
+      const w = state.srcImg.width, h = state.srcImg.height;
+      const p = btn.dataset.p;
+      let c = [0, 0, w, h];
+      if (p === 'center64') c = [Math.max(0, (w - 64) >> 1), Math.max(0, (h - 64) >> 1), Math.min(64, w), Math.min(64, h)];
+      else if (p === 'center80') c = [Math.max(0, (w - 80) >> 1), Math.max(0, (h - 80) >> 1), Math.min(80, w), Math.min(80, h)];
+      else if (p === 'left80') c = [0, 0, Math.min(64, w), h];
+      else if (p === 'right80') c = [Math.max(0, w - 64), 0, Math.min(64, w), h];
+      $('cX').value = c[0]; $('cY').value = c[1]; $('cW').value = c[2]; $('cH').value = c[3];
+      applyCropFromInputs(false, true);
+    };
+  });
+
+  $('btnSplitLR').onclick = () => {
+    if (state.packTab !== 'walls') return;
+    const item = state.project.walls[state.selIdx];
+    if (!item || !state.srcImg) return;
+    const w = state.srcImg.width, h = state.srcImg.height;
+    const hw = Math.floor(w / 2);
+    item.crop = [0, 0, hw, h];
+    item.name = (item.name || item.source) + ' [SX]';
+    const copy = JSON.parse(JSON.stringify(item));
+    copy.name = copy.name.replace(' [SX]', ' [DX]');
+    copy.crop = [hw, 0, w - hw, h];
+    state.project.walls.splice(state.selIdx + 1, 0, copy);
+    updateHeaderCounts();
+    renderPackGrid();
+    renderInspector();
+  };
+
+  $('btnMoveUp').onclick = () => {
+    const list = currentList();
+    if (state.selIdx <= 0) return;
+    [list[state.selIdx - 1], list[state.selIdx]] = [list[state.selIdx], list[state.selIdx - 1]];
+    state.selIdx--;
+    renderPackGrid(); renderInspector();
+  };
+  $('btnMoveDn').onclick = () => {
+    const list = currentList();
+    if (state.selIdx >= list.length - 1) return;
+    [list[state.selIdx + 1], list[state.selIdx]] = [list[state.selIdx], list[state.selIdx + 1]];
+    state.selIdx++;
+    renderPackGrid(); renderInspector();
+  };
+  $('btnDupSlot').onclick = () => {
+    const list = currentList();
+    const item = list[state.selIdx];
+    if (!item) return;
+    const copy = JSON.parse(JSON.stringify(item));
+    copy.name = (copy.name || copy.source) + ' (copia)';
+    list.splice(state.selIdx + 1, 0, copy);
+    state.selIdx++;
+    updateHeaderCounts(); renderPackGrid(); renderInspector();
+  };
+  $('btnDelSlot').onclick = () => {
+    const list = currentList();
+    if (state.packTab === 'doors' || list.length <= 1) return;
+    list.splice(state.selIdx, 1);
+    if (state.selIdx >= list.length) state.selIdx = list.length - 1;
+    updateHeaderCounts(); renderPackGrid(); renderInspector();
+  };
+
+  function syncProjectMeta() {
+    if (!state.project) return;
+    state.project.preserveMenuColors = $('chkMenuCols').checked;
+    state.project.darkSideFactor = parseFloat($('inpDarkFactor').value || '0.80');
+  }
+
+  $('btnSaveProj').onclick = async () => {
+    syncProjectMeta();
+    setStatus('Salvataggio progetto...');
+    const res = await fetch('/api/assets/project', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ project: state.project }),
+    }).then(r => r.json());
+    setStatus(res.ok ? `Progetto salvato in ${res.path}` : `Errore: ${res.error}`);
+  };
+
+  $('btnBuildExport').onclick = async () => {
+    syncProjectMeta();
+    setStatus('Quantizzazione palette 256 colori & esportazione VSWAP.WL6 + WMPAL.WL6 + WMUPTEX.WL6...');
+    const res = await fetch('/api/assets/build', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ project: state.project }),
+    }).then(r => r.json());
+    if (!res.ok) {
+      setStatus(`Errore export: ${res.error}`);
+      alert(res.error);
+      return;
+    }
+    const s = res.stats;
+    setStatus(`Esportato! ${s.numWallTiles} muri/porte (${s.numSprites} sprite, ${s.numSounds} suoni) -> VSWAP.WL6 (${(s.vswapBytes / 1048576).toFixed(2)} MB) + WMPAL.WL6 + WMUPTEX.WL6 + GAMEPAL.CPP`);
+    await loadPalettePreview();
+  };
+
+  function populatePacksDropdown(packs) {
+    const sel = $('selPack');
+    sel.innerHTML = '';
+    (packs || []).forEach(pk => {
+      const opt = document.createElement('option');
+      opt.value = pk.id;
+      opt.textContent = `${pk.name} (${pk.walls}m/${pk.sprites}s)`;
+      sel.appendChild(opt);
+    });
+  }
+
+  $('btnLoadPack').onclick = async () => {
+    const packId = $('selPack').value;
+    if (!packId) return;
+    if (!confirm(`Caricare il Pack "${packId}"? Le modifiche non salvate al progetto corrente verranno sostituite.`)) return;
+    setStatus(`Caricamento Pack "${packId}"...`);
+    const res = await fetch('/api/assets/project', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'load_pack', pack: packId }),
+    }).then(r => r.json());
+    if (!res.ok) { alert(res.error || 'Errore caricamento pack'); return; }
+    state.project = res.project;
+    state.selIdx = 0;
+    $('chkMenuCols').checked = Boolean(state.project.preserveMenuColors);
+    $('inpDarkFactor').value = (state.project.darkSideFactor || 0.80).toFixed(2);
+    updateHeaderCounts();
+    renderPackGrid();
+    renderInspector();
+    setStatus(`Pack "${packId}" caricato.`);
+  };
+
+  $('btnSavePack').onclick = async () => {
+    syncProjectMeta();
+    const raw = prompt('Nome file per questo Pack (es. blakestone, shadowcaster, misto):', 'custom_pack');
+    if (!raw) return;
+    const title = prompt('Etichetta descrittiva nel menu (opzionale):', raw) || raw;
+    const res = await fetch('/api/assets/project', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'save_pack', pack: raw, title, project: state.project }),
+    }).then(r => r.json());
+    if (!res.ok) { alert(res.error || 'Errore salvataggio pack'); return; }
+    populatePacksDropdown(res.packs);
+    $('selPack').value = res.pack;
+    setStatus(`Pack salvato come tools/packs/${res.pack}.json`);
+  };
+
+  $('btnResetProj').onclick = async () => {
+    if (!confirm('Ripristinare il progetto asset di default (solo Wolfenstein 3D base)?')) return;
+    await fetch('/api/assets/project', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ project: null }),
+    });
+    // Reload catalog cleanly
+    location.reload();
+  };
+
+  async function loadPalettePreview() {
+    const res = await fetch('/api/assets/meta').then(r => r.json());
+    const pal = res.palette && res.palette.rgb255;
+    if (!pal) return;
+    const grid = $('palGrid');
+    grid.innerHTML = '';
+    pal.forEach((rgb, i) => {
+      const cell = document.createElement('div');
+      cell.className = 'pal-cell';
+      cell.style.background = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+      cell.title = `#${i} (0x${i.toString(16).padStart(2, '0')}): rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+      grid.appendChild(cell);
+    });
+  }
+
+  async function init() {
+    setStatus('Caricamento catalogo Ambermoon + Wolf3D...');
+    const data = await fetch('/api/assets/catalog').then(r => r.json());
+    if (!data.ok) { setStatus('Errore caricamento catalogo'); return; }
+    state.catalog = data;
+    state.project = data.project;
+    $('chkMenuCols').checked = Boolean(state.project.preserveMenuColors);
+    $('inpDarkFactor').value = (state.project.darkSideFactor || 0.80).toFixed(2);
+    populatePacksDropdown(data.packs || []);
+    populateCustomFilters();
+    updateHeaderCounts();
+    renderCatalog();
+    renderPackGrid();
+    renderInspector();
+    await loadPalettePreview();
+    const nCust = (data.customAssets || []).length;
+    setStatus(`Pronto: ${data.amberWalls.length} muri Ambermoon, ${data.amberFloors.length} pavimenti, ${data.amberObjects.length} oggetti 3D, ${nCust} asset custom.`);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

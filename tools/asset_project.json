@@ -1,0 +1,10899 @@
+{
+  "version": 1,
+  "preserveMenuColors": false,
+  "darkSideFactor": 0.8,
+  "walls": [
+    {
+      "slot": 1,
+      "source": "WOLF_W1",
+      "name": "Wolf Wall 1",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 2,
+      "source": "WOLF_W2",
+      "name": "Wolf Wall 2",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 3,
+      "source": "WOLF_W3",
+      "name": "Wolf Wall 3",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 4,
+      "source": "WOLF_W4",
+      "name": "Wolf Wall 4",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 5,
+      "source": "WOLF_W5",
+      "name": "Wolf Wall 5",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 5,
+      "source": "WOLF_W5",
+      "name": "Wolf Wall 5 (copia)",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        11,
+        13,
+        42,
+        51
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 6,
+      "source": "WOLF_W6",
+      "name": "Wolf Wall 6",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 7,
+      "source": "WOLF_W7",
+      "name": "Wolf Wall 7",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 7,
+      "source": "WOLF_W7",
+      "name": "Wolf Wall 7 (copia)",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        11,
+        13,
+        42,
+        51
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 8,
+      "source": "WOLF_W8",
+      "name": "Wolf Wall 8",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 9,
+      "source": "WOLF_W9",
+      "name": "Wolf Wall 9",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 10,
+      "source": "WOLF_W10",
+      "name": "Wolf Wall 10",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 11,
+      "source": "WOLF_W11",
+      "name": "Wolf Wall 11",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 12,
+      "source": "WOLF_W12",
+      "name": "Wolf Wall 12",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 13,
+      "source": "WOLF_W13",
+      "name": "Wolf Wall 13",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 14,
+      "source": "WOLF_W14",
+      "name": "Wolf Wall 14",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 15,
+      "source": "WOLF_W15",
+      "name": "Wolf Wall 15",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 16,
+      "source": "WOLF_W16",
+      "name": "Wolf Wall 16",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 17,
+      "source": "WOLF_W17",
+      "name": "Wolf Wall 17",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 18,
+      "source": "WOLF_W18",
+      "name": "Wolf Wall 18",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 19,
+      "source": "WOLF_W19",
+      "name": "Wolf Wall 19",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 20,
+      "source": "WOLF_W20",
+      "name": "Wolf Wall 20",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 21,
+      "source": "WOLF_W21",
+      "name": "Wolf Wall 21",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 22,
+      "source": "WOLF_W22",
+      "name": "Wolf Wall 22",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 23,
+      "source": "WOLF_W23",
+      "name": "Wolf Wall 23",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 24,
+      "source": "WOLF_W24",
+      "name": "Wolf Wall 24",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 25,
+      "source": "WOLF_W25",
+      "name": "Wolf Wall 25",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 26,
+      "source": "WOLF_W26",
+      "name": "Wolf Wall 26",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 27,
+      "source": "WOLF_W27",
+      "name": "Wolf Wall 27",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 28,
+      "source": "WOLF_W28",
+      "name": "Wolf Wall 28",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 29,
+      "source": "WOLF_W29",
+      "name": "Wolf Wall 29",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 30,
+      "source": "WOLF_W30",
+      "name": "Wolf Wall 30",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 31,
+      "source": "WOLF_W31",
+      "name": "Wolf Wall 31",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 32,
+      "source": "WOLF_W32",
+      "name": "Wolf Wall 32",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 33,
+      "source": "WOLF_W33",
+      "name": "Wolf Wall 33",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 34,
+      "source": "WOLF_W34",
+      "name": "Wolf Wall 34",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 35,
+      "source": "WOLF_W35",
+      "name": "Wolf Wall 35",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 37,
+      "source": "WOLF_W37",
+      "name": "Wolf Wall 37",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 38,
+      "source": "WOLF_W38",
+      "name": "Wolf Wall 38",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 39,
+      "source": "WOLF_W39",
+      "name": "Wolf Wall 39",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 40,
+      "source": "WOLF_W40",
+      "name": "Wolf Wall 40",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 41,
+      "source": "WOLF_W41",
+      "name": "Wolf Wall 41",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 42,
+      "source": "WOLF_W42",
+      "name": "Wolf Wall 42",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 43,
+      "source": "WOLF_W43",
+      "name": "Wolf Wall 43",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 44,
+      "source": "WOLF_W44",
+      "name": "Wolf Wall 44",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 45,
+      "source": "WOLF_W45",
+      "name": "Wolf Wall 45",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 46,
+      "source": "WOLF_W46",
+      "name": "Wolf Wall 46",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 47,
+      "source": "WOLF_W47",
+      "name": "Wolf Wall 47",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 48,
+      "source": "WOLF_W48",
+      "name": "Wolf Wall 48",
+      "category": "generic",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 52,
+      "source": "F7",
+      "name": "Floor 7",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 53,
+      "source": "F8",
+      "name": "Floor 8",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 54,
+      "source": "F9",
+      "name": "Floor 9",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 55,
+      "source": "F10",
+      "name": "Floor 10",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 56,
+      "source": "F11",
+      "name": "Floor 11",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 57,
+      "source": "F12",
+      "name": "Floor 12",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 58,
+      "source": "F13",
+      "name": "Floor 13",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 59,
+      "source": "F14",
+      "name": "Floor 14",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 60,
+      "source": "F15",
+      "name": "Floor 15",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 61,
+      "source": "F16",
+      "name": "Floor 16",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 62,
+      "source": "F17",
+      "name": "Floor 17",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 63,
+      "source": "F18",
+      "name": "Floor 18",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 64,
+      "source": "F1",
+      "name": "Floor 1",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 65,
+      "source": "F2",
+      "name": "Floor 2",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 66,
+      "source": "F3",
+      "name": "Floor 3",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 67,
+      "source": "F4",
+      "name": "Floor 4",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 68,
+      "source": "F5",
+      "name": "Floor 5",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 69,
+      "source": "F6",
+      "name": "Floor 6",
+      "category": "floor",
+      "upperSlot": 0,
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    }
+  ],
+  "doors": [
+    {
+      "source": "WOLF_W50",
+      "name": "Door 1",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "source": "WOLF_W51",
+      "name": "Door 2",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "source": "WOLF_W52",
+      "name": "Door 3",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "source": "WOLF_W53",
+      "name": "Door 4",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    }
+  ],
+  "sprites": [
+    {
+      "slot": 0,
+      "source": "WOLF_S0",
+      "name": "Wolf Sprite 0",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 2,
+      "source": "WOLF_S2",
+      "name": "Wolf Sprite 2",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 3,
+      "source": "WOLF_S3",
+      "name": "Wolf Sprite 3",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 4,
+      "source": "WOLF_S4",
+      "name": "Wolf Sprite 4",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 5,
+      "source": "WOLF_S5",
+      "name": "Wolf Sprite 5",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 6,
+      "source": "WOLF_S6",
+      "name": "Wolf Sprite 6",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 7,
+      "source": "WOLF_S7",
+      "name": "Wolf Sprite 7",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 8,
+      "source": "WOLF_S8",
+      "name": "Wolf Sprite 8",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 9,
+      "source": "WOLF_S9",
+      "name": "Wolf Sprite 9",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 10,
+      "source": "WOLF_S10",
+      "name": "Wolf Sprite 10",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 11,
+      "source": "WOLF_S11",
+      "name": "Wolf Sprite 11",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 12,
+      "source": "WOLF_S12",
+      "name": "Wolf Sprite 12",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 13,
+      "source": "WOLF_S13",
+      "name": "Wolf Sprite 13",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 14,
+      "source": "WOLF_S14",
+      "name": "Wolf Sprite 14",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 15,
+      "source": "WOLF_S15",
+      "name": "Wolf Sprite 15",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 16,
+      "source": "WOLF_S16",
+      "name": "Wolf Sprite 16",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 17,
+      "source": "WOLF_S17",
+      "name": "Wolf Sprite 17",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 18,
+      "source": "WOLF_S18",
+      "name": "Wolf Sprite 18",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 19,
+      "source": "WOLF_S19",
+      "name": "Wolf Sprite 19",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 20,
+      "source": "WOLF_S20",
+      "name": "Wolf Sprite 20",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 21,
+      "source": "WOLF_S21",
+      "name": "Wolf Sprite 21",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 22,
+      "source": "WOLF_S22",
+      "name": "Wolf Sprite 22",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 23,
+      "source": "WOLF_S23",
+      "name": "Wolf Sprite 23",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 24,
+      "source": "WOLF_S24",
+      "name": "Wolf Sprite 24",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 25,
+      "source": "WOLF_S25",
+      "name": "Wolf Sprite 25",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 26,
+      "source": "WOLF_S26",
+      "name": "Wolf Sprite 26",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 27,
+      "source": "WOLF_S27",
+      "name": "Wolf Sprite 27",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 28,
+      "source": "WOLF_S28",
+      "name": "Wolf Sprite 28",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 29,
+      "source": "WOLF_S29",
+      "name": "Wolf Sprite 29",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 30,
+      "source": "WOLF_S30",
+      "name": "Wolf Sprite 30",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 31,
+      "source": "WOLF_S31",
+      "name": "Wolf Sprite 31",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 32,
+      "source": "WOLF_S32",
+      "name": "Wolf Sprite 32",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 33,
+      "source": "WOLF_S33",
+      "name": "Wolf Sprite 33",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 34,
+      "source": "WOLF_S34",
+      "name": "Wolf Sprite 34",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 35,
+      "source": "WOLF_S35",
+      "name": "Wolf Sprite 35",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 36,
+      "source": "WOLF_S36",
+      "name": "Wolf Sprite 36",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 37,
+      "source": "WOLF_S37",
+      "name": "Wolf Sprite 37",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 38,
+      "source": "WOLF_S38",
+      "name": "Wolf Sprite 38",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 39,
+      "source": "WOLF_S39",
+      "name": "Wolf Sprite 39",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 40,
+      "source": "WOLF_S40",
+      "name": "Wolf Sprite 40",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 41,
+      "source": "WOLF_S41",
+      "name": "Wolf Sprite 41",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 42,
+      "source": "WOLF_S42",
+      "name": "Wolf Sprite 42",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 43,
+      "source": "WOLF_S43",
+      "name": "Wolf Sprite 43",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 44,
+      "source": "WOLF_S44",
+      "name": "Wolf Sprite 44",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 45,
+      "source": "WOLF_S45",
+      "name": "Wolf Sprite 45",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 46,
+      "source": "WOLF_S46",
+      "name": "Wolf Sprite 46",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 47,
+      "source": "WOLF_S47",
+      "name": "Wolf Sprite 47",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 48,
+      "source": "WOLF_S48",
+      "name": "Wolf Sprite 48",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 49,
+      "source": "WOLF_S49",
+      "name": "Wolf Sprite 49",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 50,
+      "source": "WOLF_S50",
+      "name": "Wolf Sprite 50",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 51,
+      "source": "WOLF_S51",
+      "name": "Wolf Sprite 51",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 52,
+      "source": "WOLF_S52",
+      "name": "Wolf Sprite 52",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 53,
+      "source": "WOLF_S53",
+      "name": "Wolf Sprite 53",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 54,
+      "source": "WOLF_S54",
+      "name": "Wolf Sprite 54",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 55,
+      "source": "WOLF_S55",
+      "name": "Wolf Sprite 55",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 56,
+      "source": "WOLF_S56",
+      "name": "Wolf Sprite 56",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 57,
+      "source": "WOLF_S57",
+      "name": "Wolf Sprite 57",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 58,
+      "source": "WOLF_S58",
+      "name": "Wolf Sprite 58",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 59,
+      "source": "WOLF_S59",
+      "name": "Wolf Sprite 59",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 60,
+      "source": "WOLF_S60",
+      "name": "Wolf Sprite 60",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 61,
+      "source": "WOLF_S61",
+      "name": "Wolf Sprite 61",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 62,
+      "source": "WOLF_S62",
+      "name": "Wolf Sprite 62",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 63,
+      "source": "WOLF_S63",
+      "name": "Wolf Sprite 63",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 64,
+      "source": "WOLF_S64",
+      "name": "Wolf Sprite 64",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 65,
+      "source": "WOLF_S65",
+      "name": "Wolf Sprite 65",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 66,
+      "source": "WOLF_S66",
+      "name": "Wolf Sprite 66",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 67,
+      "source": "WOLF_S67",
+      "name": "Wolf Sprite 67",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 68,
+      "source": "WOLF_S68",
+      "name": "Wolf Sprite 68",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 69,
+      "source": "WOLF_S69",
+      "name": "Wolf Sprite 69",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 70,
+      "source": "WOLF_S70",
+      "name": "Wolf Sprite 70",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 71,
+      "source": "WOLF_S71",
+      "name": "Wolf Sprite 71",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 72,
+      "source": "WOLF_S72",
+      "name": "Wolf Sprite 72",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 73,
+      "source": "WOLF_S73",
+      "name": "Wolf Sprite 73",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 74,
+      "source": "WOLF_S74",
+      "name": "Wolf Sprite 74",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 75,
+      "source": "WOLF_S75",
+      "name": "Wolf Sprite 75",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 76,
+      "source": "WOLF_S76",
+      "name": "Wolf Sprite 76",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 77,
+      "source": "WOLF_S77",
+      "name": "Wolf Sprite 77",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 78,
+      "source": "WOLF_S78",
+      "name": "Wolf Sprite 78",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 79,
+      "source": "WOLF_S79",
+      "name": "Wolf Sprite 79",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 80,
+      "source": "WOLF_S80",
+      "name": "Wolf Sprite 80",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 81,
+      "source": "WOLF_S81",
+      "name": "Wolf Sprite 81",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 82,
+      "source": "WOLF_S82",
+      "name": "Wolf Sprite 82",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 83,
+      "source": "WOLF_S83",
+      "name": "Wolf Sprite 83",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 84,
+      "source": "WOLF_S84",
+      "name": "Wolf Sprite 84",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 85,
+      "source": "WOLF_S85",
+      "name": "Wolf Sprite 85",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 86,
+      "source": "WOLF_S86",
+      "name": "Wolf Sprite 86",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 87,
+      "source": "WOLF_S87",
+      "name": "Wolf Sprite 87",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 88,
+      "source": "WOLF_S88",
+      "name": "Wolf Sprite 88",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 89,
+      "source": "WOLF_S89",
+      "name": "Wolf Sprite 89",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 90,
+      "source": "WOLF_S90",
+      "name": "Wolf Sprite 90",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 91,
+      "source": "WOLF_S91",
+      "name": "Wolf Sprite 91",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 92,
+      "source": "WOLF_S92",
+      "name": "Wolf Sprite 92",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 93,
+      "source": "WOLF_S93",
+      "name": "Wolf Sprite 93",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 94,
+      "source": "WOLF_S94",
+      "name": "Wolf Sprite 94",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 95,
+      "source": "WOLF_S95",
+      "name": "Wolf Sprite 95",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 96,
+      "source": "WOLF_S96",
+      "name": "Wolf Sprite 96",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 97,
+      "source": "WOLF_S97",
+      "name": "Wolf Sprite 97",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 98,
+      "source": "WOLF_S98",
+      "name": "Wolf Sprite 98",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 99,
+      "source": "WOLF_S99",
+      "name": "Wolf Sprite 99",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 100,
+      "source": "WOLF_S100",
+      "name": "Wolf Sprite 100",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 101,
+      "source": "WOLF_S101",
+      "name": "Wolf Sprite 101",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 102,
+      "source": "WOLF_S102",
+      "name": "Wolf Sprite 102",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 103,
+      "source": "WOLF_S103",
+      "name": "Wolf Sprite 103",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 104,
+      "source": "WOLF_S104",
+      "name": "Wolf Sprite 104",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 105,
+      "source": "WOLF_S105",
+      "name": "Wolf Sprite 105",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 106,
+      "source": "WOLF_S106",
+      "name": "Wolf Sprite 106",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 107,
+      "source": "WOLF_S107",
+      "name": "Wolf Sprite 107",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 108,
+      "source": "WOLF_S108",
+      "name": "Wolf Sprite 108",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 109,
+      "source": "WOLF_S109",
+      "name": "Wolf Sprite 109",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 110,
+      "source": "WOLF_S110",
+      "name": "Wolf Sprite 110",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 111,
+      "source": "WOLF_S111",
+      "name": "Wolf Sprite 111",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 112,
+      "source": "WOLF_S112",
+      "name": "Wolf Sprite 112",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 113,
+      "source": "WOLF_S113",
+      "name": "Wolf Sprite 113",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 114,
+      "source": "WOLF_S114",
+      "name": "Wolf Sprite 114",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 115,
+      "source": "WOLF_S115",
+      "name": "Wolf Sprite 115",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 116,
+      "source": "WOLF_S116",
+      "name": "Wolf Sprite 116",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 117,
+      "source": "WOLF_S117",
+      "name": "Wolf Sprite 117",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 118,
+      "source": "WOLF_S118",
+      "name": "Wolf Sprite 118",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 119,
+      "source": "WOLF_S119",
+      "name": "Wolf Sprite 119",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 120,
+      "source": "WOLF_S120",
+      "name": "Wolf Sprite 120",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 121,
+      "source": "WOLF_S121",
+      "name": "Wolf Sprite 121",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 122,
+      "source": "WOLF_S122",
+      "name": "Wolf Sprite 122",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 123,
+      "source": "WOLF_S123",
+      "name": "Wolf Sprite 123",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 124,
+      "source": "WOLF_S124",
+      "name": "Wolf Sprite 124",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 125,
+      "source": "WOLF_S125",
+      "name": "Wolf Sprite 125",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 126,
+      "source": "WOLF_S126",
+      "name": "Wolf Sprite 126",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 127,
+      "source": "WOLF_S127",
+      "name": "Wolf Sprite 127",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 128,
+      "source": "WOLF_S128",
+      "name": "Wolf Sprite 128",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 129,
+      "source": "WOLF_S129",
+      "name": "Wolf Sprite 129",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 130,
+      "source": "WOLF_S130",
+      "name": "Wolf Sprite 130",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 131,
+      "source": "WOLF_S131",
+      "name": "Wolf Sprite 131",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 132,
+      "source": "WOLF_S132",
+      "name": "Wolf Sprite 132",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 133,
+      "source": "WOLF_S133",
+      "name": "Wolf Sprite 133",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 134,
+      "source": "WOLF_S134",
+      "name": "Wolf Sprite 134",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 135,
+      "source": "WOLF_S135",
+      "name": "Wolf Sprite 135",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 136,
+      "source": "WOLF_S136",
+      "name": "Wolf Sprite 136",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 137,
+      "source": "WOLF_S137",
+      "name": "Wolf Sprite 137",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 138,
+      "source": "WOLF_S138",
+      "name": "Wolf Sprite 138",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 139,
+      "source": "WOLF_S139",
+      "name": "Wolf Sprite 139",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 140,
+      "source": "WOLF_S140",
+      "name": "Wolf Sprite 140",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 141,
+      "source": "WOLF_S141",
+      "name": "Wolf Sprite 141",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 142,
+      "source": "WOLF_S142",
+      "name": "Wolf Sprite 142",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 143,
+      "source": "WOLF_S143",
+      "name": "Wolf Sprite 143",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 144,
+      "source": "WOLF_S144",
+      "name": "Wolf Sprite 144",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 145,
+      "source": "WOLF_S145",
+      "name": "Wolf Sprite 145",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 146,
+      "source": "WOLF_S146",
+      "name": "Wolf Sprite 146",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 147,
+      "source": "WOLF_S147",
+      "name": "Wolf Sprite 147",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 148,
+      "source": "WOLF_S148",
+      "name": "Wolf Sprite 148",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 149,
+      "source": "WOLF_S149",
+      "name": "Wolf Sprite 149",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 150,
+      "source": "WOLF_S150",
+      "name": "Wolf Sprite 150",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 151,
+      "source": "WOLF_S151",
+      "name": "Wolf Sprite 151",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 152,
+      "source": "WOLF_S152",
+      "name": "Wolf Sprite 152",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 153,
+      "source": "WOLF_S153",
+      "name": "Wolf Sprite 153",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 154,
+      "source": "WOLF_S154",
+      "name": "Wolf Sprite 154",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 155,
+      "source": "WOLF_S155",
+      "name": "Wolf Sprite 155",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 156,
+      "source": "WOLF_S156",
+      "name": "Wolf Sprite 156",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 157,
+      "source": "WOLF_S157",
+      "name": "Wolf Sprite 157",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 158,
+      "source": "WOLF_S158",
+      "name": "Wolf Sprite 158",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 159,
+      "source": "WOLF_S159",
+      "name": "Wolf Sprite 159",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 160,
+      "source": "WOLF_S160",
+      "name": "Wolf Sprite 160",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 161,
+      "source": "WOLF_S161",
+      "name": "Wolf Sprite 161",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 162,
+      "source": "WOLF_S162",
+      "name": "Wolf Sprite 162",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 163,
+      "source": "WOLF_S163",
+      "name": "Wolf Sprite 163",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 164,
+      "source": "WOLF_S164",
+      "name": "Wolf Sprite 164",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 165,
+      "source": "WOLF_S165",
+      "name": "Wolf Sprite 165",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 166,
+      "source": "WOLF_S166",
+      "name": "Wolf Sprite 166",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 167,
+      "source": "WOLF_S167",
+      "name": "Wolf Sprite 167",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 168,
+      "source": "WOLF_S168",
+      "name": "Wolf Sprite 168",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 169,
+      "source": "WOLF_S169",
+      "name": "Wolf Sprite 169",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 170,
+      "source": "WOLF_S170",
+      "name": "Wolf Sprite 170",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 171,
+      "source": "WOLF_S171",
+      "name": "Wolf Sprite 171",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 172,
+      "source": "WOLF_S172",
+      "name": "Wolf Sprite 172",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 173,
+      "source": "WOLF_S173",
+      "name": "Wolf Sprite 173",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 174,
+      "source": "WOLF_S174",
+      "name": "Wolf Sprite 174",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 175,
+      "source": "WOLF_S175",
+      "name": "Wolf Sprite 175",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 176,
+      "source": "WOLF_S176",
+      "name": "Wolf Sprite 176",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 177,
+      "source": "WOLF_S177",
+      "name": "Wolf Sprite 177",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 178,
+      "source": "WOLF_S178",
+      "name": "Wolf Sprite 178",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 179,
+      "source": "WOLF_S179",
+      "name": "Wolf Sprite 179",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 180,
+      "source": "WOLF_S180",
+      "name": "Wolf Sprite 180",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 181,
+      "source": "WOLF_S181",
+      "name": "Wolf Sprite 181",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 182,
+      "source": "WOLF_S182",
+      "name": "Wolf Sprite 182",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 183,
+      "source": "WOLF_S183",
+      "name": "Wolf Sprite 183",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 184,
+      "source": "WOLF_S184",
+      "name": "Wolf Sprite 184",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 185,
+      "source": "WOLF_S185",
+      "name": "Wolf Sprite 185",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 186,
+      "source": "WOLF_S186",
+      "name": "Wolf Sprite 186",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 187,
+      "source": "WOLF_S187",
+      "name": "Wolf Sprite 187",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 188,
+      "source": "WOLF_S188",
+      "name": "Wolf Sprite 188",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 189,
+      "source": "WOLF_S189",
+      "name": "Wolf Sprite 189",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 190,
+      "source": "WOLF_S190",
+      "name": "Wolf Sprite 190",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 191,
+      "source": "WOLF_S191",
+      "name": "Wolf Sprite 191",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 192,
+      "source": "WOLF_S192",
+      "name": "Wolf Sprite 192",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 193,
+      "source": "WOLF_S193",
+      "name": "Wolf Sprite 193",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 194,
+      "source": "WOLF_S194",
+      "name": "Wolf Sprite 194",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 195,
+      "source": "WOLF_S195",
+      "name": "Wolf Sprite 195",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 196,
+      "source": "WOLF_S196",
+      "name": "Wolf Sprite 196",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 197,
+      "source": "WOLF_S197",
+      "name": "Wolf Sprite 197",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 198,
+      "source": "WOLF_S198",
+      "name": "Wolf Sprite 198",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 199,
+      "source": "WOLF_S199",
+      "name": "Wolf Sprite 199",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 200,
+      "source": "WOLF_S200",
+      "name": "Wolf Sprite 200",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 201,
+      "source": "WOLF_S201",
+      "name": "Wolf Sprite 201",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 202,
+      "source": "WOLF_S202",
+      "name": "Wolf Sprite 202",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 203,
+      "source": "WOLF_S203",
+      "name": "Wolf Sprite 203",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 204,
+      "source": "WOLF_S204",
+      "name": "Wolf Sprite 204",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 205,
+      "source": "WOLF_S205",
+      "name": "Wolf Sprite 205",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 206,
+      "source": "WOLF_S206",
+      "name": "Wolf Sprite 206",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 207,
+      "source": "WOLF_S207",
+      "name": "Wolf Sprite 207",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 208,
+      "source": "WOLF_S208",
+      "name": "Wolf Sprite 208",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 209,
+      "source": "WOLF_S209",
+      "name": "Wolf Sprite 209",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 210,
+      "source": "WOLF_S210",
+      "name": "Wolf Sprite 210",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 211,
+      "source": "WOLF_S211",
+      "name": "Wolf Sprite 211",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 212,
+      "source": "WOLF_S212",
+      "name": "Wolf Sprite 212",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 213,
+      "source": "WOLF_S213",
+      "name": "Wolf Sprite 213",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 214,
+      "source": "WOLF_S214",
+      "name": "Wolf Sprite 214",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 215,
+      "source": "WOLF_S215",
+      "name": "Wolf Sprite 215",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 216,
+      "source": "WOLF_S216",
+      "name": "Wolf Sprite 216",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 217,
+      "source": "WOLF_S217",
+      "name": "Wolf Sprite 217",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 218,
+      "source": "WOLF_S218",
+      "name": "Wolf Sprite 218",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 219,
+      "source": "WOLF_S219",
+      "name": "Wolf Sprite 219",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 220,
+      "source": "WOLF_S220",
+      "name": "Wolf Sprite 220",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 221,
+      "source": "WOLF_S221",
+      "name": "Wolf Sprite 221",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 222,
+      "source": "WOLF_S222",
+      "name": "Wolf Sprite 222",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 223,
+      "source": "WOLF_S223",
+      "name": "Wolf Sprite 223",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 224,
+      "source": "WOLF_S224",
+      "name": "Wolf Sprite 224",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 225,
+      "source": "WOLF_S225",
+      "name": "Wolf Sprite 225",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 226,
+      "source": "WOLF_S226",
+      "name": "Wolf Sprite 226",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 227,
+      "source": "WOLF_S227",
+      "name": "Wolf Sprite 227",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 228,
+      "source": "WOLF_S228",
+      "name": "Wolf Sprite 228",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 229,
+      "source": "WOLF_S229",
+      "name": "Wolf Sprite 229",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 230,
+      "source": "WOLF_S230",
+      "name": "Wolf Sprite 230",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 231,
+      "source": "WOLF_S231",
+      "name": "Wolf Sprite 231",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 232,
+      "source": "WOLF_S232",
+      "name": "Wolf Sprite 232",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 233,
+      "source": "WOLF_S233",
+      "name": "Wolf Sprite 233",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 234,
+      "source": "WOLF_S234",
+      "name": "Wolf Sprite 234",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 235,
+      "source": "WOLF_S235",
+      "name": "Wolf Sprite 235",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 236,
+      "source": "WOLF_S236",
+      "name": "Wolf Sprite 236",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 237,
+      "source": "WOLF_S237",
+      "name": "Wolf Sprite 237",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 238,
+      "source": "WOLF_S238",
+      "name": "Wolf Sprite 238",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 239,
+      "source": "WOLF_S239",
+      "name": "Wolf Sprite 239",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 240,
+      "source": "WOLF_S240",
+      "name": "Wolf Sprite 240",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 241,
+      "source": "WOLF_S241",
+      "name": "Wolf Sprite 241",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 242,
+      "source": "WOLF_S242",
+      "name": "Wolf Sprite 242",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 243,
+      "source": "WOLF_S243",
+      "name": "Wolf Sprite 243",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 244,
+      "source": "WOLF_S244",
+      "name": "Wolf Sprite 244",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 245,
+      "source": "WOLF_S245",
+      "name": "Wolf Sprite 245",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 246,
+      "source": "WOLF_S246",
+      "name": "Wolf Sprite 246",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 247,
+      "source": "WOLF_S247",
+      "name": "Wolf Sprite 247",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 248,
+      "source": "WOLF_S248",
+      "name": "Wolf Sprite 248",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 249,
+      "source": "WOLF_S249",
+      "name": "Wolf Sprite 249",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 250,
+      "source": "WOLF_S250",
+      "name": "Wolf Sprite 250",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 251,
+      "source": "WOLF_S251",
+      "name": "Wolf Sprite 251",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 252,
+      "source": "WOLF_S252",
+      "name": "Wolf Sprite 252",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 253,
+      "source": "WOLF_S253",
+      "name": "Wolf Sprite 253",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 254,
+      "source": "WOLF_S254",
+      "name": "Wolf Sprite 254",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 255,
+      "source": "WOLF_S255",
+      "name": "Wolf Sprite 255",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 256,
+      "source": "WOLF_S256",
+      "name": "Wolf Sprite 256",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 257,
+      "source": "WOLF_S257",
+      "name": "Wolf Sprite 257",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 258,
+      "source": "WOLF_S258",
+      "name": "Wolf Sprite 258",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 259,
+      "source": "WOLF_S259",
+      "name": "Wolf Sprite 259",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 260,
+      "source": "WOLF_S260",
+      "name": "Wolf Sprite 260",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 261,
+      "source": "WOLF_S261",
+      "name": "Wolf Sprite 261",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 262,
+      "source": "WOLF_S262",
+      "name": "Wolf Sprite 262",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 263,
+      "source": "WOLF_S263",
+      "name": "Wolf Sprite 263",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 264,
+      "source": "WOLF_S264",
+      "name": "Wolf Sprite 264",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 265,
+      "source": "WOLF_S265",
+      "name": "Wolf Sprite 265",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 266,
+      "source": "WOLF_S266",
+      "name": "Wolf Sprite 266",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 267,
+      "source": "WOLF_S267",
+      "name": "Wolf Sprite 267",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 268,
+      "source": "WOLF_S268",
+      "name": "Wolf Sprite 268",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 269,
+      "source": "WOLF_S269",
+      "name": "Wolf Sprite 269",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 270,
+      "source": "WOLF_S270",
+      "name": "Wolf Sprite 270",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 271,
+      "source": "WOLF_S271",
+      "name": "Wolf Sprite 271",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 272,
+      "source": "WOLF_S272",
+      "name": "Wolf Sprite 272",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 273,
+      "source": "WOLF_S273",
+      "name": "Wolf Sprite 273",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 274,
+      "source": "WOLF_S274",
+      "name": "Wolf Sprite 274",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 275,
+      "source": "WOLF_S275",
+      "name": "Wolf Sprite 275",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 276,
+      "source": "WOLF_S276",
+      "name": "Wolf Sprite 276",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 277,
+      "source": "WOLF_S277",
+      "name": "Wolf Sprite 277",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 278,
+      "source": "WOLF_S278",
+      "name": "Wolf Sprite 278",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 279,
+      "source": "WOLF_S279",
+      "name": "Wolf Sprite 279",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 280,
+      "source": "WOLF_S280",
+      "name": "Wolf Sprite 280",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 281,
+      "source": "WOLF_S281",
+      "name": "Wolf Sprite 281",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 282,
+      "source": "WOLF_S282",
+      "name": "Wolf Sprite 282",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 283,
+      "source": "WOLF_S283",
+      "name": "Wolf Sprite 283",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 284,
+      "source": "WOLF_S284",
+      "name": "Wolf Sprite 284",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 285,
+      "source": "WOLF_S285",
+      "name": "Wolf Sprite 285",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 286,
+      "source": "WOLF_S286",
+      "name": "Wolf Sprite 286",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 287,
+      "source": "WOLF_S287",
+      "name": "Wolf Sprite 287",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 288,
+      "source": "WOLF_S288",
+      "name": "Wolf Sprite 288",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 289,
+      "source": "WOLF_S289",
+      "name": "Wolf Sprite 289",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 290,
+      "source": "WOLF_S290",
+      "name": "Wolf Sprite 290",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 291,
+      "source": "WOLF_S291",
+      "name": "Wolf Sprite 291",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 292,
+      "source": "WOLF_S292",
+      "name": "Wolf Sprite 292",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 293,
+      "source": "WOLF_S293",
+      "name": "Wolf Sprite 293",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 294,
+      "source": "WOLF_S294",
+      "name": "Wolf Sprite 294",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 295,
+      "source": "WOLF_S295",
+      "name": "Wolf Sprite 295",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 296,
+      "source": "WOLF_S296",
+      "name": "Wolf Sprite 296",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 297,
+      "source": "WOLF_S297",
+      "name": "Wolf Sprite 297",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 298,
+      "source": "WOLF_S298",
+      "name": "Wolf Sprite 298",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 299,
+      "source": "WOLF_S299",
+      "name": "Wolf Sprite 299",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 300,
+      "source": "WOLF_S300",
+      "name": "Wolf Sprite 300",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 301,
+      "source": "WOLF_S301",
+      "name": "Wolf Sprite 301",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 302,
+      "source": "WOLF_S302",
+      "name": "Wolf Sprite 302",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 303,
+      "source": "WOLF_S303",
+      "name": "Wolf Sprite 303",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 304,
+      "source": "WOLF_S304",
+      "name": "Wolf Sprite 304",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 305,
+      "source": "WOLF_S305",
+      "name": "Wolf Sprite 305",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 306,
+      "source": "WOLF_S306",
+      "name": "Wolf Sprite 306",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 307,
+      "source": "WOLF_S307",
+      "name": "Wolf Sprite 307",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 308,
+      "source": "WOLF_S308",
+      "name": "Wolf Sprite 308",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 309,
+      "source": "WOLF_S309",
+      "name": "Wolf Sprite 309",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 310,
+      "source": "WOLF_S310",
+      "name": "Wolf Sprite 310",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 311,
+      "source": "WOLF_S311",
+      "name": "Wolf Sprite 311",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 312,
+      "source": "WOLF_S312",
+      "name": "Wolf Sprite 312",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 313,
+      "source": "WOLF_S313",
+      "name": "Wolf Sprite 313",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 314,
+      "source": "WOLF_S314",
+      "name": "Wolf Sprite 314",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 315,
+      "source": "WOLF_S315",
+      "name": "Wolf Sprite 315",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 316,
+      "source": "WOLF_S316",
+      "name": "Wolf Sprite 316",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 317,
+      "source": "WOLF_S317",
+      "name": "Wolf Sprite 317",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 318,
+      "source": "WOLF_S318",
+      "name": "Wolf Sprite 318",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 319,
+      "source": "WOLF_S319",
+      "name": "Wolf Sprite 319",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 320,
+      "source": "WOLF_S320",
+      "name": "Wolf Sprite 320",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 321,
+      "source": "WOLF_S321",
+      "name": "Wolf Sprite 321",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 322,
+      "source": "WOLF_S322",
+      "name": "Wolf Sprite 322",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 323,
+      "source": "WOLF_S323",
+      "name": "Wolf Sprite 323",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 324,
+      "source": "WOLF_S324",
+      "name": "Wolf Sprite 324",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 325,
+      "source": "WOLF_S325",
+      "name": "Wolf Sprite 325",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 326,
+      "source": "WOLF_S326",
+      "name": "Wolf Sprite 326",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 327,
+      "source": "WOLF_S327",
+      "name": "Wolf Sprite 327",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 328,
+      "source": "WOLF_S328",
+      "name": "Wolf Sprite 328",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 329,
+      "source": "WOLF_S329",
+      "name": "Wolf Sprite 329",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 330,
+      "source": "WOLF_S330",
+      "name": "Wolf Sprite 330",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 331,
+      "source": "WOLF_S331",
+      "name": "Wolf Sprite 331",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 332,
+      "source": "WOLF_S332",
+      "name": "Wolf Sprite 332",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 333,
+      "source": "WOLF_S333",
+      "name": "Wolf Sprite 333",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 334,
+      "source": "WOLF_S334",
+      "name": "Wolf Sprite 334",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 335,
+      "source": "WOLF_S335",
+      "name": "Wolf Sprite 335",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 336,
+      "source": "WOLF_S336",
+      "name": "Wolf Sprite 336",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 337,
+      "source": "WOLF_S337",
+      "name": "Wolf Sprite 337",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 338,
+      "source": "WOLF_S338",
+      "name": "Wolf Sprite 338",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 339,
+      "source": "WOLF_S339",
+      "name": "Wolf Sprite 339",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 340,
+      "source": "WOLF_S340",
+      "name": "Wolf Sprite 340",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 341,
+      "source": "WOLF_S341",
+      "name": "Wolf Sprite 341",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 342,
+      "source": "WOLF_S342",
+      "name": "Wolf Sprite 342",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 343,
+      "source": "WOLF_S343",
+      "name": "Wolf Sprite 343",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 344,
+      "source": "WOLF_S344",
+      "name": "Wolf Sprite 344",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 345,
+      "source": "WOLF_S345",
+      "name": "Wolf Sprite 345",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 346,
+      "source": "WOLF_S346",
+      "name": "Wolf Sprite 346",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 347,
+      "source": "WOLF_S347",
+      "name": "Wolf Sprite 347",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 348,
+      "source": "WOLF_S348",
+      "name": "Wolf Sprite 348",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 349,
+      "source": "WOLF_S349",
+      "name": "Wolf Sprite 349",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 350,
+      "source": "WOLF_S350",
+      "name": "Wolf Sprite 350",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 351,
+      "source": "WOLF_S351",
+      "name": "Wolf Sprite 351",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 352,
+      "source": "WOLF_S352",
+      "name": "Wolf Sprite 352",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 353,
+      "source": "WOLF_S353",
+      "name": "Wolf Sprite 353",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 354,
+      "source": "WOLF_S354",
+      "name": "Wolf Sprite 354",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 355,
+      "source": "WOLF_S355",
+      "name": "Wolf Sprite 355",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 356,
+      "source": "WOLF_S356",
+      "name": "Wolf Sprite 356",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 357,
+      "source": "WOLF_S357",
+      "name": "Wolf Sprite 357",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 358,
+      "source": "WOLF_S358",
+      "name": "Wolf Sprite 358",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 359,
+      "source": "WOLF_S359",
+      "name": "Wolf Sprite 359",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 360,
+      "source": "WOLF_S360",
+      "name": "Wolf Sprite 360",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 361,
+      "source": "WOLF_S361",
+      "name": "Wolf Sprite 361",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 362,
+      "source": "WOLF_S362",
+      "name": "Wolf Sprite 362",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 363,
+      "source": "WOLF_S363",
+      "name": "Wolf Sprite 363",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 364,
+      "source": "WOLF_S364",
+      "name": "Wolf Sprite 364",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 365,
+      "source": "WOLF_S365",
+      "name": "Wolf Sprite 365",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 366,
+      "source": "WOLF_S366",
+      "name": "Wolf Sprite 366",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 367,
+      "source": "WOLF_S367",
+      "name": "Wolf Sprite 367",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 368,
+      "source": "WOLF_S368",
+      "name": "Wolf Sprite 368",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 369,
+      "source": "WOLF_S369",
+      "name": "Wolf Sprite 369",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 370,
+      "source": "WOLF_S370",
+      "name": "Wolf Sprite 370",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 371,
+      "source": "WOLF_S371",
+      "name": "Wolf Sprite 371",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 372,
+      "source": "WOLF_S372",
+      "name": "Wolf Sprite 372",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 373,
+      "source": "WOLF_S373",
+      "name": "Wolf Sprite 373",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 374,
+      "source": "WOLF_S374",
+      "name": "Wolf Sprite 374",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 375,
+      "source": "WOLF_S375",
+      "name": "Wolf Sprite 375",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 376,
+      "source": "WOLF_S376",
+      "name": "Wolf Sprite 376",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 377,
+      "source": "WOLF_S377",
+      "name": "Wolf Sprite 377",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 378,
+      "source": "WOLF_S378",
+      "name": "Wolf Sprite 378",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 379,
+      "source": "WOLF_S379",
+      "name": "Wolf Sprite 379",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 380,
+      "source": "WOLF_S380",
+      "name": "Wolf Sprite 380",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 381,
+      "source": "WOLF_S381",
+      "name": "Wolf Sprite 381",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 382,
+      "source": "WOLF_S382",
+      "name": "Wolf Sprite 382",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 383,
+      "source": "WOLF_S383",
+      "name": "Wolf Sprite 383",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 384,
+      "source": "WOLF_S384",
+      "name": "Wolf Sprite 384",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 385,
+      "source": "WOLF_S385",
+      "name": "Wolf Sprite 385",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 386,
+      "source": "WOLF_S386",
+      "name": "Wolf Sprite 386",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 387,
+      "source": "WOLF_S387",
+      "name": "Wolf Sprite 387",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 388,
+      "source": "WOLF_S388",
+      "name": "Wolf Sprite 388",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 389,
+      "source": "WOLF_S389",
+      "name": "Wolf Sprite 389",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 390,
+      "source": "WOLF_S390",
+      "name": "Wolf Sprite 390",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 391,
+      "source": "WOLF_S391",
+      "name": "Wolf Sprite 391",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 392,
+      "source": "WOLF_S392",
+      "name": "Wolf Sprite 392",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 393,
+      "source": "WOLF_S393",
+      "name": "Wolf Sprite 393",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 394,
+      "source": "WOLF_S394",
+      "name": "Wolf Sprite 394",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 395,
+      "source": "WOLF_S395",
+      "name": "Wolf Sprite 395",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 396,
+      "source": "WOLF_S396",
+      "name": "Wolf Sprite 396",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 397,
+      "source": "WOLF_S397",
+      "name": "Wolf Sprite 397",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 398,
+      "source": "WOLF_S398",
+      "name": "Wolf Sprite 398",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 399,
+      "source": "WOLF_S399",
+      "name": "Wolf Sprite 399",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 400,
+      "source": "WOLF_S400",
+      "name": "Wolf Sprite 400",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 401,
+      "source": "WOLF_S401",
+      "name": "Wolf Sprite 401",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 402,
+      "source": "WOLF_S402",
+      "name": "Wolf Sprite 402",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 403,
+      "source": "WOLF_S403",
+      "name": "Wolf Sprite 403",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 404,
+      "source": "WOLF_S404",
+      "name": "Wolf Sprite 404",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 405,
+      "source": "WOLF_S405",
+      "name": "Wolf Sprite 405",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 406,
+      "source": "WOLF_S406",
+      "name": "Wolf Sprite 406",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 407,
+      "source": "WOLF_S407",
+      "name": "Wolf Sprite 407",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 408,
+      "source": "WOLF_S408",
+      "name": "Wolf Sprite 408",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 409,
+      "source": "WOLF_S409",
+      "name": "Wolf Sprite 409",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 410,
+      "source": "WOLF_S410",
+      "name": "Wolf Sprite 410",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 411,
+      "source": "WOLF_S411",
+      "name": "Wolf Sprite 411",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 412,
+      "source": "WOLF_S412",
+      "name": "Wolf Sprite 412",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 413,
+      "source": "WOLF_S413",
+      "name": "Wolf Sprite 413",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 414,
+      "source": "WOLF_S414",
+      "name": "Wolf Sprite 414",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 415,
+      "source": "WOLF_S415",
+      "name": "Wolf Sprite 415",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 416,
+      "source": "WOLF_S416",
+      "name": "Wolf Sprite 416",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 417,
+      "source": "WOLF_S417",
+      "name": "Wolf Sprite 417",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 418,
+      "source": "WOLF_S418",
+      "name": "Wolf Sprite 418",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 419,
+      "source": "WOLF_S419",
+      "name": "Wolf Sprite 419",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 420,
+      "source": "WOLF_S420",
+      "name": "Wolf Sprite 420",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 421,
+      "source": "WOLF_S421",
+      "name": "Wolf Sprite 421",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 422,
+      "source": "WOLF_S422",
+      "name": "Wolf Sprite 422",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 423,
+      "source": "WOLF_S423",
+      "name": "Wolf Sprite 423",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 424,
+      "source": "WOLF_S424",
+      "name": "Wolf Sprite 424",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 425,
+      "source": "WOLF_S425",
+      "name": "Wolf Sprite 425",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 426,
+      "source": "WOLF_S426",
+      "name": "Wolf Sprite 426",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 427,
+      "source": "WOLF_S427",
+      "name": "Wolf Sprite 427",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 428,
+      "source": "WOLF_S428",
+      "name": "Wolf Sprite 428",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 429,
+      "source": "WOLF_S429",
+      "name": "Wolf Sprite 429",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 430,
+      "source": "WOLF_S430",
+      "name": "Wolf Sprite 430",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 431,
+      "source": "WOLF_S431",
+      "name": "Wolf Sprite 431",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 432,
+      "source": "WOLF_S432",
+      "name": "Wolf Sprite 432",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 433,
+      "source": "WOLF_S433",
+      "name": "Wolf Sprite 433",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 434,
+      "source": "WOLF_S434",
+      "name": "Wolf Sprite 434",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 435,
+      "source": "WOLF_S435",
+      "name": "Wolf Sprite 435",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 437,
+      "source": "2O96",
+      "name": "2O96 (80x78)",
+      "crop": [
+        8,
+        7,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 438,
+      "source": "2O97",
+      "name": "2O97 (80x78)",
+      "crop": [
+        3,
+        2,
+        73,
+        73
+      ],
+      "resize": "box",
+      "palOverride": null
+    },
+    {
+      "slot": 439,
+      "source": "2O98",
+      "name": "2O98 (64x64)",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 440,
+      "source": "2O99",
+      "name": "2O99 (64x63)",
+      "crop": [
+        0,
+        0,
+        64,
+        63
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        0,
+        0,
+        64,
+        63
+      ]
+    },
+    {
+      "slot": 441,
+      "source": "2O100",
+      "name": "2O100 (16x80)",
+      "crop": [
+        0,
+        14,
+        16,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 441,
+      "source": "2O100",
+      "name": "2O100 (16x80) (copia)",
+      "crop": [
+        2,
+        0,
+        12,
+        79
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        26,
+        0,
+        12,
+        64
+      ]
+    },
+    {
+      "slot": 442,
+      "source": "2O101",
+      "name": "2O101 (16x80)",
+      "crop": [
+        0,
+        4,
+        16,
+        72
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 443,
+      "source": "2O102",
+      "name": "2O102 (16x80)",
+      "crop": [
+        0,
+        0,
+        14,
+        80
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        25,
+        0,
+        14,
+        64
+      ]
+    },
+    {
+      "slot": 444,
+      "source": "2O103",
+      "name": "2O103 (16x80)",
+      "crop": [
+        0,
+        0,
+        16,
+        80
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 445,
+      "source": "2O116",
+      "name": "2O116 (32x66)",
+      "crop": [
+        0,
+        1,
+        32,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        64
+      ]
+    },
+    {
+      "slot": 446,
+      "source": "2O115",
+      "name": "2O115 (32x48)",
+      "crop": [
+        0,
+        0,
+        32,
+        48
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        16,
+        32,
+        48
+      ]
+    },
+    {
+      "slot": 447,
+      "source": "2O117",
+      "name": "2O117 (32x80)",
+      "crop": [
+        3,
+        4,
+        26,
+        69
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        19,
+        0,
+        26,
+        64
+      ]
+    },
+    {
+      "slot": 448,
+      "source": "2O118",
+      "name": "2O118 (32x81)",
+      "crop": [
+        3,
+        13,
+        26,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        19,
+        0,
+        26,
+        64
+      ]
+    },
+    {
+      "slot": 449,
+      "source": "2O119",
+      "name": "2O119 (96x39) (copia)",
+      "crop": [
+        4,
+        14,
+        76,
+        21
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        0,
+        43,
+        64,
+        21
+      ]
+    },
+    {
+      "slot": 450,
+      "source": "2O120",
+      "name": "2O120 (32x35)",
+      "crop": [
+        0,
+        0,
+        32,
+        35
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        29,
+        32,
+        35
+      ]
+    },
+    {
+      "slot": 451,
+      "source": "2O121",
+      "name": "2O121 (48x25)",
+      "crop": [
+        0,
+        0,
+        48,
+        25
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        39,
+        48,
+        25
+      ]
+    },
+    {
+      "slot": 452,
+      "source": "2O122",
+      "name": "2O122 (128x80)",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 453,
+      "source": "2O125",
+      "name": "2O125 (48x24)",
+      "crop": [
+        0,
+        0,
+        48,
+        24
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        40,
+        48,
+        24
+      ]
+    },
+    {
+      "slot": 454,
+      "source": "2O126",
+      "name": "2O126 (64x34)",
+      "crop": [
+        0,
+        0,
+        64,
+        34
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        0,
+        30,
+        64,
+        34
+      ]
+    },
+    {
+      "slot": 455,
+      "source": "2O127",
+      "name": "2O127 (32x45)",
+      "crop": [
+        0,
+        0,
+        32,
+        45
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        19,
+        32,
+        45
+      ]
+    },
+    {
+      "slot": 456,
+      "source": "2O128",
+      "name": "2O128 (32x45)",
+      "crop": [
+        0,
+        0,
+        32,
+        45
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        19,
+        32,
+        45
+      ]
+    },
+    {
+      "slot": 457,
+      "source": "2O129",
+      "name": "2O129 (32x45)",
+      "crop": [
+        0,
+        0,
+        32,
+        42
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        19,
+        32,
+        45
+      ]
+    },
+    {
+      "slot": 458,
+      "source": "2O130",
+      "name": "2O130 (32x45)",
+      "crop": [
+        0,
+        0,
+        32,
+        45
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        19,
+        32,
+        45
+      ]
+    },
+    {
+      "slot": 459,
+      "source": "2O131",
+      "name": "2O131 (32x49)",
+      "crop": [
+        0,
+        0,
+        32,
+        49
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        15,
+        32,
+        49
+      ]
+    },
+    {
+      "slot": 460,
+      "source": "2O132",
+      "name": "2O132 (32x45)",
+      "crop": [
+        0,
+        0,
+        32,
+        45
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        19,
+        32,
+        45
+      ]
+    },
+    {
+      "slot": 461,
+      "source": "2O133",
+      "name": "2O133 (32x67)",
+      "crop": [
+        0,
+        2,
+        32,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        64
+      ]
+    },
+    {
+      "slot": 462,
+      "source": "2O134",
+      "name": "2O134 (32x49)",
+      "crop": [
+        0,
+        0,
+        32,
+        49
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        15,
+        32,
+        49
+      ]
+    },
+    {
+      "slot": 463,
+      "source": "2O139",
+      "name": "2O139 (48x32)",
+      "crop": [
+        0,
+        0,
+        48,
+        32
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        32,
+        48,
+        32
+      ]
+    },
+    {
+      "slot": 464,
+      "source": "2O140",
+      "name": "2O140 (48x32)",
+      "crop": [
+        0,
+        0,
+        48,
+        32
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        32,
+        48,
+        32
+      ]
+    },
+    {
+      "slot": 465,
+      "source": "2O141",
+      "name": "2O141 (48x29)",
+      "crop": [
+        0,
+        0,
+        48,
+        29
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        35,
+        48,
+        29
+      ]
+    },
+    {
+      "slot": 466,
+      "source": "2O142",
+      "name": "2O142 (16x86)",
+      "crop": [
+        0,
+        0,
+        16,
+        86
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 467,
+      "source": "2O143",
+      "name": "2O143 (32x74)",
+      "crop": [
+        0,
+        2,
+        32,
+        72
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        64
+      ]
+    },
+    {
+      "slot": 468,
+      "source": "2O144",
+      "name": "2O144 (16x36)",
+      "crop": [
+        0,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 469,
+      "source": "2O145",
+      "name": "2O145 (48x50)",
+      "crop": [
+        0,
+        0,
+        48,
+        50
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        14,
+        48,
+        50
+      ]
+    },
+    {
+      "slot": 470,
+      "source": "2O147",
+      "name": "2O147 (16x26)",
+      "crop": [
+        0,
+        0,
+        16,
+        26
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        38,
+        16,
+        26
+      ]
+    },
+    {
+      "slot": 470,
+      "source": "2O147",
+      "name": "2O147 (16x26) (copia)",
+      "crop": [
+        0,
+        0,
+        16,
+        26
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        26
+      ]
+    },
+    {
+      "slot": 472,
+      "source": "2O149",
+      "name": "2O149 (16x25)",
+      "crop": [
+        0,
+        0,
+        16,
+        25
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        39,
+        16,
+        25
+      ]
+    },
+    {
+      "slot": 473,
+      "source": "2O150",
+      "name": "2O150 (32x41)",
+      "crop": [
+        0,
+        0,
+        32,
+        41
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        23,
+        32,
+        41
+      ]
+    },
+    {
+      "slot": 474,
+      "source": "2O151",
+      "name": "2O151 (16x18)",
+      "crop": [
+        0,
+        0,
+        16,
+        18
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        23,
+        16,
+        18
+      ]
+    },
+    {
+      "slot": 475,
+      "source": "2O152",
+      "name": "2O152 (16x69)",
+      "crop": [
+        0,
+        0,
+        16,
+        69
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 476,
+      "source": "2O153",
+      "name": "2O153 (32x23)",
+      "crop": [
+        0,
+        0,
+        32,
+        23
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        41,
+        32,
+        23
+      ]
+    },
+    {
+      "slot": 477,
+      "source": "2O155",
+      "name": "2O155 (32x35)",
+      "crop": [
+        0,
+        0,
+        32,
+        35
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        29,
+        32,
+        35
+      ]
+    },
+    {
+      "slot": 478,
+      "source": "2O156",
+      "name": "2O156 (48x35)",
+      "crop": [
+        0,
+        0,
+        48,
+        35
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        29,
+        48,
+        35
+      ]
+    },
+    {
+      "slot": 479,
+      "source": "2O159",
+      "name": "2O159 (32x26)",
+      "crop": [
+        0,
+        0,
+        32,
+        26
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        38,
+        32,
+        26
+      ]
+    },
+    {
+      "slot": 480,
+      "source": "2O161",
+      "name": "2O161 (16x17)",
+      "crop": [
+        0,
+        0,
+        16,
+        17
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        47,
+        16,
+        17
+      ]
+    },
+    {
+      "slot": 481,
+      "source": "2O162",
+      "name": "2O162 (32x36)",
+      "crop": [
+        0,
+        0,
+        32,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        28,
+        32,
+        36
+      ]
+    },
+    {
+      "slot": 482,
+      "source": "2O163",
+      "name": "2O163 (32x22)",
+      "crop": [
+        0,
+        0,
+        32,
+        22
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        42,
+        32,
+        22
+      ]
+    },
+    {
+      "slot": 483,
+      "source": "2O164",
+      "name": "2O164 (32x28)",
+      "crop": [
+        0,
+        0,
+        32,
+        28
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        36,
+        32,
+        28
+      ]
+    },
+    {
+      "slot": 484,
+      "source": "2O165",
+      "name": "2O165 (32x28)",
+      "crop": [
+        0,
+        0,
+        32,
+        28
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        36,
+        32,
+        28
+      ]
+    },
+    {
+      "slot": 486,
+      "source": "2O169",
+      "name": "2O169 (16x28)",
+      "crop": [
+        0,
+        0,
+        16,
+        28
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        36,
+        16,
+        28
+      ]
+    },
+    {
+      "slot": 487,
+      "source": "2O170",
+      "name": "2O170 (16x28)",
+      "crop": [
+        0,
+        0,
+        16,
+        28
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        36,
+        16,
+        28
+      ]
+    },
+    {
+      "slot": 487,
+      "source": "2O172",
+      "name": "2O172 (48x41)",
+      "crop": [
+        0,
+        0,
+        48,
+        41
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        23,
+        48,
+        41
+      ]
+    },
+    {
+      "slot": 488,
+      "source": "2O174",
+      "name": "2O174 (16x19)",
+      "crop": [
+        0,
+        0,
+        16,
+        19
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        45,
+        16,
+        19
+      ]
+    },
+    {
+      "slot": 489,
+      "source": "2O178",
+      "name": "2O178 (32x22)",
+      "crop": [
+        0,
+        0,
+        32,
+        22
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        42,
+        32,
+        22
+      ]
+    },
+    {
+      "slot": 490,
+      "source": "2O179",
+      "name": "2O179 (32x18)",
+      "crop": [
+        0,
+        0,
+        32,
+        18
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        46,
+        32,
+        18
+      ]
+    },
+    {
+      "slot": 491,
+      "source": "2O180",
+      "name": "2O180 (32x80)",
+      "crop": [
+        0,
+        0,
+        32,
+        78
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        64
+      ]
+    },
+    {
+      "slot": 492,
+      "source": "2O245",
+      "name": "2O245 (32x28)",
+      "crop": [
+        0,
+        0,
+        32,
+        28
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        36,
+        32,
+        28
+      ]
+    },
+    {
+      "slot": 493,
+      "source": "2O246",
+      "name": "2O246 (16x21)",
+      "crop": [
+        0,
+        0,
+        16,
+        21
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        43,
+        16,
+        21
+      ]
+    },
+    {
+      "slot": 494,
+      "source": "2O247",
+      "name": "2O247 (16x22)",
+      "crop": [
+        0,
+        0,
+        16,
+        22
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        42,
+        16,
+        22
+      ]
+    },
+    {
+      "slot": 511,
+      "source": "3O6",
+      "name": "3O6 (32x26)",
+      "crop": [
+        0,
+        0,
+        32,
+        26
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        38,
+        32,
+        26
+      ]
+    },
+    {
+      "slot": 512,
+      "source": "3O7",
+      "name": "3O7 (32x30)",
+      "crop": [
+        0,
+        0,
+        32,
+        30
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        34,
+        32,
+        30
+      ]
+    },
+    {
+      "slot": 513,
+      "source": "3O17",
+      "name": "3O17 (16x32)",
+      "crop": [
+        0,
+        0,
+        16,
+        32
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        32,
+        16,
+        32
+      ]
+    },
+    {
+      "slot": 514,
+      "source": "3O33",
+      "name": "3O33 (48x39)",
+      "crop": [
+        0,
+        0,
+        48,
+        39
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        25,
+        48,
+        39
+      ]
+    },
+    {
+      "slot": 515,
+      "source": "3O35",
+      "name": "3O35 (32x77)",
+      "crop": [
+        0,
+        0,
+        32,
+        72
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        64
+      ]
+    },
+    {
+      "slot": 517,
+      "source": "3O63",
+      "name": "3O63 (16x22)",
+      "crop": [
+        0,
+        0,
+        16,
+        22
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        42,
+        16,
+        22
+      ]
+    },
+    {
+      "slot": 518,
+      "source": "3O64",
+      "name": "3O64 (16x18)",
+      "crop": [
+        0,
+        0,
+        16,
+        18
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        46,
+        16,
+        18
+      ]
+    },
+    {
+      "slot": 519,
+      "source": "3O68",
+      "name": "3O68 (16x16)",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "slot": 520,
+      "source": "3O78",
+      "name": "3O78 (16x16)",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "slot": 521,
+      "source": "3O79",
+      "name": "3O79 (16x16)",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "slot": 508,
+      "source": "3O192",
+      "name": "3O192 (32x20)",
+      "crop": [
+        0,
+        0,
+        32,
+        20
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        44,
+        32,
+        20
+      ]
+    },
+    {
+      "slot": 509,
+      "source": "3O193",
+      "name": "3O193 (32x15)",
+      "crop": [
+        0,
+        0,
+        32,
+        15
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        49,
+        32,
+        15
+      ]
+    },
+    {
+      "slot": 510,
+      "source": "3O194",
+      "name": "3O194 (16x13)",
+      "crop": [
+        0,
+        0,
+        16,
+        13
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        51,
+        16,
+        13
+      ]
+    },
+    {
+      "slot": 511,
+      "source": "3O195",
+      "name": "3O195 (16x11)",
+      "crop": [
+        0,
+        0,
+        16,
+        11
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        53,
+        16,
+        11
+      ]
+    },
+    {
+      "slot": 512,
+      "source": "3O196",
+      "name": "3O196 (16x11)",
+      "crop": [
+        0,
+        0,
+        16,
+        11
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        53,
+        16,
+        11
+      ]
+    },
+    {
+      "slot": 513,
+      "source": "3O197",
+      "name": "3O197 (16x11)",
+      "crop": [
+        0,
+        0,
+        16,
+        11
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        53,
+        16,
+        11
+      ]
+    },
+    {
+      "slot": 514,
+      "source": "3O198",
+      "name": "3O198 (16x14)",
+      "crop": [
+        0,
+        0,
+        16,
+        14
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        50,
+        16,
+        14
+      ]
+    },
+    {
+      "slot": 515,
+      "source": "3O199",
+      "name": "3O199 (16x7)",
+      "crop": [
+        0,
+        0,
+        16,
+        7
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        57,
+        16,
+        7
+      ]
+    },
+    {
+      "slot": 516,
+      "source": "3O200",
+      "name": "3O200 (16x7)",
+      "crop": [
+        0,
+        0,
+        16,
+        7
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        57,
+        16,
+        7
+      ]
+    },
+    {
+      "slot": 517,
+      "source": "3O202",
+      "name": "3O202 (32x37)",
+      "crop": [
+        0,
+        0,
+        32,
+        37
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        27,
+        32,
+        37
+      ]
+    },
+    {
+      "slot": 518,
+      "source": "3O203",
+      "name": "3O203 (16x72)",
+      "crop": [
+        0,
+        0,
+        16,
+        72
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 519,
+      "source": "3O206",
+      "name": "3O206 (32x42)",
+      "crop": [
+        0,
+        0,
+        32,
+        42
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        22,
+        32,
+        42
+      ]
+    },
+    {
+      "slot": 521,
+      "source": "3O208",
+      "name": "3O208 (48x50)",
+      "crop": [
+        0,
+        0,
+        48,
+        50
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        7,
+        48,
+        50
+      ]
+    },
+    {
+      "slot": 521,
+      "source": "3O209",
+      "name": "3O209 (48x48)",
+      "crop": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        8,
+        48,
+        48
+      ]
+    },
+    {
+      "slot": 522,
+      "source": "3O210",
+      "name": "3O210 (16x31)",
+      "crop": [
+        0,
+        0,
+        16,
+        29
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        25,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 523,
+      "source": "3O211",
+      "name": "3O211 (16x33)",
+      "crop": [
+        0,
+        0,
+        16,
+        30
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 524,
+      "source": "3O214",
+      "name": "3O214 (32x30)",
+      "crop": [
+        0,
+        0,
+        32,
+        30
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        34,
+        32,
+        30
+      ]
+    },
+    {
+      "slot": 525,
+      "source": "3O216",
+      "name": "3O216 (32x80)",
+      "crop": [
+        5,
+        5,
+        22,
+        69
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        21,
+        0,
+        22,
+        64
+      ]
+    },
+    {
+      "slot": 527,
+      "source": "3O220",
+      "name": "3O220 (32x32)",
+      "crop": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        16,
+        32,
+        32
+      ]
+    },
+    {
+      "slot": 527,
+      "source": "3O221",
+      "name": "3O221 (32x66)",
+      "crop": [
+        0,
+        0,
+        32,
+        66
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        64
+      ]
+    },
+    {
+      "slot": 528,
+      "source": "3O222",
+      "name": "3O222 (64x64)",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 529,
+      "source": "3O223",
+      "name": "3O223 (64x64)",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 530,
+      "source": "3O224",
+      "name": "3O224 (32x50)",
+      "crop": [
+        0,
+        0,
+        32,
+        50
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        14,
+        32,
+        50
+      ]
+    },
+    {
+      "slot": 531,
+      "source": "3O227",
+      "name": "3O227 (32x84)",
+      "crop": [
+        0,
+        2,
+        32,
+        80
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        64
+      ]
+    },
+    {
+      "slot": 532,
+      "source": "3O231",
+      "name": "3O231 (16x47)",
+      "crop": [
+        0,
+        0,
+        16,
+        47
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        17,
+        16,
+        47
+      ]
+    },
+    {
+      "slot": 533,
+      "source": "3O232",
+      "name": "3O232 (32x60)",
+      "crop": [
+        0,
+        0,
+        32,
+        60
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        4,
+        32,
+        60
+      ]
+    },
+    {
+      "slot": 534,
+      "source": "3O234",
+      "name": "3O234 (32x55)",
+      "crop": [
+        0,
+        0,
+        32,
+        55
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        9,
+        32,
+        55
+      ]
+    },
+    {
+      "slot": 535,
+      "source": "3O236",
+      "name": "3O236 (32x36)",
+      "crop": [
+        0,
+        0,
+        32,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        28,
+        32,
+        36
+      ]
+    },
+    {
+      "slot": 536,
+      "source": "3O238",
+      "name": "3O238 (16x22)",
+      "crop": [
+        0,
+        0,
+        16,
+        22
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        42,
+        16,
+        22
+      ]
+    },
+    {
+      "slot": 537,
+      "source": "3O239",
+      "name": "3O239 (16x23)",
+      "crop": [
+        0,
+        0,
+        16,
+        23
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        41,
+        16,
+        23
+      ]
+    },
+    {
+      "slot": 538,
+      "source": "3O240",
+      "name": "3O240 (16x24)",
+      "crop": [
+        0,
+        0,
+        16,
+        24
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        40,
+        16,
+        24
+      ]
+    },
+    {
+      "slot": 539,
+      "source": "3O244",
+      "name": "3O244 (16x17)",
+      "crop": [
+        0,
+        0,
+        16,
+        17
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        47,
+        16,
+        17
+      ]
+    },
+    {
+      "slot": 540,
+      "source": "3O245",
+      "name": "3O245 (32x28)",
+      "crop": [
+        0,
+        0,
+        32,
+        28
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        36,
+        32,
+        28
+      ]
+    },
+    {
+      "slot": 541,
+      "source": "3O246",
+      "name": "3O246 (16x21)",
+      "crop": [
+        0,
+        0,
+        16,
+        21
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        43,
+        16,
+        21
+      ]
+    },
+    {
+      "slot": 542,
+      "source": "3O247",
+      "name": "3O247 (16x22)",
+      "crop": [
+        0,
+        0,
+        16,
+        22
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        42,
+        16,
+        22
+      ]
+    },
+    {
+      "slot": 543,
+      "source": "3O248",
+      "name": "3O248 (16x29)",
+      "crop": [
+        0,
+        0,
+        16,
+        29
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        35,
+        16,
+        29
+      ]
+    },
+    {
+      "slot": 544,
+      "source": "3O249",
+      "name": "3O249 (48x50)",
+      "crop": [
+        0,
+        0,
+        48,
+        50
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        7,
+        48,
+        50
+      ]
+    },
+    {
+      "slot": 545,
+      "source": "3O250",
+      "name": "3O250 (48x48)",
+      "crop": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        8,
+        48,
+        48
+      ]
+    },
+    {
+      "slot": 546,
+      "source": "3O256",
+      "name": "3O256 (32x27)",
+      "crop": [
+        0,
+        0,
+        32,
+        27
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        37,
+        32,
+        27
+      ]
+    },
+    {
+      "slot": 547,
+      "source": "3O255",
+      "name": "3O255 (32x30)",
+      "crop": [
+        0,
+        0,
+        32,
+        30
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        34,
+        32,
+        30
+      ]
+    },
+    {
+      "slot": 548,
+      "source": "3O258",
+      "name": "3O258 (32x48)",
+      "crop": [
+        0,
+        0,
+        32,
+        48
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        16,
+        32,
+        48
+      ]
+    },
+    {
+      "slot": 549,
+      "source": "3O262",
+      "name": "3O262 (32x32)",
+      "crop": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "slot": 550,
+      "source": "3O263",
+      "name": "3O263 (32x32)",
+      "crop": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "slot": 551,
+      "source": "3O264",
+      "name": "3O264 (32x32)",
+      "crop": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "slot": 552,
+      "source": "3O267",
+      "name": "3O267 (32x24)",
+      "crop": [
+        0,
+        0,
+        32,
+        24
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        40,
+        32,
+        24
+      ]
+    },
+    {
+      "slot": 553,
+      "source": "3O268",
+      "name": "3O268 (32x19)",
+      "crop": [
+        0,
+        0,
+        32,
+        19
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        45,
+        32,
+        19
+      ]
+    },
+    {
+      "slot": 554,
+      "source": "3O269",
+      "name": "3O269 (32x21)",
+      "crop": [
+        0,
+        0,
+        32,
+        21
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        43,
+        32,
+        21
+      ]
+    },
+    {
+      "slot": 555,
+      "source": "3O270",
+      "name": "3O270 (16x15)",
+      "crop": [
+        0,
+        0,
+        16,
+        15
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        49,
+        16,
+        15
+      ]
+    },
+    {
+      "slot": 556,
+      "source": "3O271",
+      "name": "3O271 (16x12)",
+      "crop": [
+        0,
+        0,
+        16,
+        12
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        52,
+        16,
+        12
+      ]
+    },
+    {
+      "slot": 557,
+      "source": "3O272",
+      "name": "3O272 (16x9)",
+      "crop": [
+        0,
+        0,
+        16,
+        9
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        55,
+        16,
+        9
+      ]
+    },
+    {
+      "slot": 558,
+      "source": "3O273",
+      "name": "3O273 (16x7)",
+      "crop": [
+        0,
+        0,
+        16,
+        7
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        57,
+        16,
+        7
+      ]
+    },
+    {
+      "slot": 559,
+      "source": "3O274",
+      "name": "3O274 (16x6)",
+      "crop": [
+        0,
+        0,
+        16,
+        6
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        58,
+        16,
+        6
+      ]
+    },
+    {
+      "slot": 560,
+      "source": "3O276",
+      "name": "3O276 (48x48)",
+      "crop": [
+        0,
+        0,
+        48,
+        48
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        8,
+        48,
+        48
+      ]
+    },
+    {
+      "slot": 561,
+      "source": "3O278",
+      "name": "3O278 (32x27)",
+      "crop": [
+        0,
+        0,
+        32,
+        27
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        37,
+        32,
+        27
+      ]
+    },
+    {
+      "slot": 562,
+      "source": "3O279",
+      "name": "3O279 (32x19)",
+      "crop": [
+        0,
+        0,
+        32,
+        19
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        45,
+        32,
+        19
+      ]
+    },
+    {
+      "slot": 563,
+      "source": "3O280",
+      "name": "3O280 (32x29)",
+      "crop": [
+        0,
+        0,
+        32,
+        29
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        35,
+        32,
+        29
+      ]
+    },
+    {
+      "slot": 564,
+      "source": "3O281",
+      "name": "3O281 (16x16)",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "slot": 565,
+      "source": "3O282",
+      "name": "3O282 (16x13)",
+      "crop": [
+        0,
+        0,
+        16,
+        13
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        51,
+        16,
+        13
+      ]
+    },
+    {
+      "slot": 566,
+      "source": "3O283",
+      "name": "3O283 (16x10)",
+      "crop": [
+        0,
+        0,
+        16,
+        10
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        54,
+        16,
+        10
+      ]
+    },
+    {
+      "slot": 567,
+      "source": "3O287",
+      "name": "3O287 (16x12)",
+      "crop": [
+        0,
+        0,
+        16,
+        12
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        52,
+        16,
+        12
+      ]
+    },
+    {
+      "slot": 568,
+      "source": "3O288",
+      "name": "3O288 (16x11)",
+      "crop": [
+        0,
+        0,
+        16,
+        11
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        53,
+        16,
+        11
+      ]
+    },
+    {
+      "slot": 569,
+      "source": "3O299",
+      "name": "3O299 (32x28)",
+      "crop": [
+        0,
+        0,
+        32,
+        28
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        36,
+        32,
+        28
+      ]
+    },
+    {
+      "slot": 570,
+      "source": "3O300",
+      "name": "3O300 (32x23)",
+      "crop": [
+        0,
+        0,
+        32,
+        23
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        41,
+        32,
+        23
+      ]
+    },
+    {
+      "slot": 571,
+      "source": "3O301",
+      "name": "3O301 (32x25)",
+      "crop": [
+        0,
+        0,
+        32,
+        25
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        39,
+        32,
+        25
+      ]
+    },
+    {
+      "slot": 572,
+      "source": "3O302",
+      "name": "3O302 (16x19)",
+      "crop": [
+        0,
+        0,
+        16,
+        19
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        45,
+        16,
+        19
+      ]
+    },
+    {
+      "slot": 573,
+      "source": "3O303",
+      "name": "3O303 (16x16)",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "slot": 574,
+      "source": "3O304",
+      "name": "3O304 (16x12)",
+      "crop": [
+        0,
+        0,
+        16,
+        12
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        52,
+        16,
+        12
+      ]
+    },
+    {
+      "slot": 575,
+      "source": "3O305",
+      "name": "3O305 (16x10)",
+      "crop": [
+        0,
+        0,
+        16,
+        10
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        54,
+        16,
+        10
+      ]
+    },
+    {
+      "slot": 576,
+      "source": "3O313",
+      "name": "3O313 (16x80)",
+      "crop": [
+        0,
+        0,
+        16,
+        80
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 577,
+      "source": "3O314",
+      "name": "3O314 (16x80)",
+      "crop": [
+        0,
+        0,
+        16,
+        80
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 578,
+      "source": "3O315",
+      "name": "3O315 (80x55)",
+      "crop": [
+        0,
+        0,
+        80,
+        55
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        0,
+        9,
+        64,
+        55
+      ]
+    },
+    {
+      "slot": 579,
+      "source": "3O328",
+      "name": "3O328 (32x35)",
+      "crop": [
+        0,
+        0,
+        32,
+        35
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        29,
+        32,
+        35
+      ]
+    },
+    {
+      "slot": 580,
+      "source": "3O331",
+      "name": "3O331 (32x34)",
+      "crop": [
+        0,
+        0,
+        32,
+        34
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        30,
+        32,
+        34
+      ]
+    },
+    {
+      "slot": 581,
+      "source": "3O346",
+      "name": "3O346 (32x52)",
+      "crop": [
+        0,
+        0,
+        32,
+        52
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        52
+      ]
+    },
+    {
+      "slot": 582,
+      "source": "3O347",
+      "name": "3O347 (48x29)",
+      "crop": [
+        0,
+        0,
+        48,
+        29
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        35,
+        48,
+        29
+      ]
+    },
+    {
+      "slot": 583,
+      "source": "3O348",
+      "name": "3O348 (32x25)",
+      "crop": [
+        0,
+        0,
+        32,
+        25
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        25
+      ]
+    },
+    {
+      "slot": 584,
+      "source": "3O351",
+      "name": "3O351 (48x23)",
+      "crop": [
+        0,
+        0,
+        48,
+        23
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        41,
+        48,
+        23
+      ]
+    },
+    {
+      "slot": 585,
+      "source": "3O356",
+      "name": "3O356 (16x61)",
+      "crop": [
+        0,
+        0,
+        16,
+        61
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 586,
+      "source": "3O357",
+      "name": "3O357 (64x26)",
+      "crop": [
+        0,
+        0,
+        64,
+        26
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        0,
+        38,
+        64,
+        26
+      ]
+    },
+    {
+      "slot": 587,
+      "source": "3O358",
+      "name": "3O358 (32x58)",
+      "crop": [
+        0,
+        0,
+        32,
+        58
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        3,
+        32,
+        58
+      ]
+    },
+    {
+      "slot": 588,
+      "source": "3O359",
+      "name": "3O359 (32x58)",
+      "crop": [
+        0,
+        0,
+        32,
+        58
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        3,
+        32,
+        58
+      ]
+    },
+    {
+      "slot": 589,
+      "source": "3O377",
+      "name": "3O377 (16x36)",
+      "crop": [
+        0,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 590,
+      "source": "3O378",
+      "name": "3O378 (48x28)",
+      "crop": [
+        0,
+        0,
+        48,
+        28
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        36,
+        48,
+        28
+      ]
+    },
+    {
+      "slot": 591,
+      "source": "3O379",
+      "name": "3O379 (32x77)",
+      "crop": [
+        0,
+        0,
+        32,
+        77
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        64
+      ]
+    },
+    {
+      "slot": 592,
+      "source": "3O390",
+      "name": "3O390 (32x32)",
+      "crop": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "slot": 593,
+      "source": "3O391",
+      "name": "3O391 (32x79)",
+      "crop": [
+        0,
+        14,
+        32,
+        53
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        64
+      ]
+    },
+    {
+      "slot": 593,
+      "source": "3O391",
+      "name": "3O391 (32x79) (copia)",
+      "crop": [
+        0,
+        0,
+        32,
+        79
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        64
+      ]
+    },
+    {
+      "slot": 595,
+      "source": "2O1",
+      "name": "2O1 (80x80)",
+      "crop": [
+        0,
+        0,
+        80,
+        80
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 596,
+      "source": "2O2",
+      "name": "2O2 (80x76)",
+      "crop": [
+        0,
+        0,
+        80,
+        76
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 597,
+      "source": "2O3",
+      "name": "2O3 (48x69)",
+      "crop": [
+        0,
+        0,
+        48,
+        69
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 598,
+      "source": "2O4",
+      "name": "2O4 (32x36)",
+      "crop": [
+        0,
+        0,
+        32,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        28,
+        32,
+        36
+      ]
+    },
+    {
+      "slot": 599,
+      "source": "2O5",
+      "name": "2O5 (48x36)",
+      "crop": [
+        0,
+        0,
+        48,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        28,
+        48,
+        36
+      ]
+    },
+    {
+      "slot": 600,
+      "source": "2O6",
+      "name": "2O6 (32x26)",
+      "crop": [
+        0,
+        0,
+        32,
+        26
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        38,
+        32,
+        26
+      ]
+    },
+    {
+      "slot": 601,
+      "source": "2O7",
+      "name": "2O7 (32x30)",
+      "crop": [
+        0,
+        0,
+        32,
+        30
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        34,
+        32,
+        30
+      ]
+    },
+    {
+      "slot": 602,
+      "source": "2O8",
+      "name": "2O8 (16x12)",
+      "crop": [
+        0,
+        0,
+        16,
+        12
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        52,
+        16,
+        12
+      ]
+    },
+    {
+      "slot": 603,
+      "source": "2O9",
+      "name": "2O9 (16x11)",
+      "crop": [
+        0,
+        0,
+        16,
+        11
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        53,
+        16,
+        11
+      ]
+    },
+    {
+      "slot": 604,
+      "source": "2O10",
+      "name": "2O10 (16x42)",
+      "crop": [
+        0,
+        0,
+        16,
+        42
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        22,
+        16,
+        42
+      ]
+    },
+    {
+      "slot": 605,
+      "source": "2O11",
+      "name": "2O11 (32x32)",
+      "crop": [
+        0,
+        0,
+        32,
+        32
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        32,
+        32,
+        32
+      ]
+    },
+    {
+      "slot": 606,
+      "source": "2O12",
+      "name": "2O12 (16x8)",
+      "crop": [
+        0,
+        0,
+        16,
+        8
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        56,
+        16,
+        8
+      ]
+    },
+    {
+      "slot": 607,
+      "source": "2O13",
+      "name": "2O13 (32x65)",
+      "crop": [
+        0,
+        0,
+        32,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        64
+      ]
+    },
+    {
+      "slot": 608,
+      "source": "2O14",
+      "name": "2O14 (32x68)",
+      "crop": [
+        0,
+        2,
+        32,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        64
+      ]
+    },
+    {
+      "slot": 609,
+      "source": "2O15",
+      "name": "2O15 (64x83)",
+      "crop": [
+        8,
+        0,
+        50,
+        77
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        7,
+        0,
+        50,
+        64
+      ]
+    },
+    {
+      "slot": 610,
+      "source": "2O16",
+      "name": "2O16 (16x36)",
+      "crop": [
+        0,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 611,
+      "source": "2O17",
+      "name": "2O17 (16x32)",
+      "crop": [
+        0,
+        0,
+        16,
+        32
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        32,
+        16,
+        32
+      ]
+    },
+    {
+      "slot": 612,
+      "source": "2O18",
+      "name": "2O18 (16x41)",
+      "crop": [
+        0,
+        1,
+        16,
+        38
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 613,
+      "source": "2O19",
+      "name": "2O19 (64x80)",
+      "crop": [
+        0,
+        14,
+        49,
+        56
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        7,
+        0,
+        49,
+        64
+      ]
+    },
+    {
+      "slot": 613,
+      "source": "2O19",
+      "name": "2O19 (64x80) (copia)",
+      "crop": [
+        0,
+        0,
+        48,
+        80
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        0,
+        48,
+        64
+      ]
+    },
+    {
+      "slot": 615,
+      "source": "2O20",
+      "name": "2O20 (64x80)",
+      "crop": [
+        0,
+        14,
+        52,
+        56
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        6,
+        0,
+        52,
+        64
+      ]
+    },
+    {
+      "slot": 615,
+      "source": "2O20",
+      "name": "2O20 (64x80) (copia)",
+      "crop": [
+        0,
+        0,
+        52,
+        80
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        6,
+        0,
+        52,
+        64
+      ]
+    },
+    {
+      "slot": 617,
+      "source": "2O21",
+      "name": "2O21 (32x46)",
+      "crop": [
+        0,
+        0,
+        32,
+        46
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        46
+      ]
+    },
+    {
+      "slot": 618,
+      "source": "2O22",
+      "name": "2O22 (48x50)",
+      "crop": [
+        0,
+        0,
+        48,
+        50
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        0,
+        48,
+        50
+      ]
+    },
+    {
+      "slot": 619,
+      "source": "2O23",
+      "name": "2O23 (16x30)",
+      "crop": [
+        0,
+        0,
+        16,
+        30
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        34,
+        16,
+        30
+      ]
+    },
+    {
+      "slot": 620,
+      "source": "2O24",
+      "name": "2O24 (16x28)",
+      "crop": [
+        0,
+        0,
+        16,
+        28
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        36,
+        16,
+        28
+      ]
+    },
+    {
+      "slot": 621,
+      "source": "2O25",
+      "name": "2O25 (16x34)",
+      "crop": [
+        0,
+        0,
+        16,
+        34
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        30,
+        16,
+        34
+      ]
+    },
+    {
+      "slot": 622,
+      "source": "2O26",
+      "name": "2O26 (16x25)",
+      "crop": [
+        0,
+        0,
+        16,
+        25
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        39,
+        16,
+        25
+      ]
+    },
+    {
+      "slot": 623,
+      "source": "2O27",
+      "name": "2O27 (64x80)",
+      "crop": [
+        0,
+        11,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 623,
+      "source": "2O27",
+      "name": "2O27 (64x80) (copia) (copia)",
+      "crop": [
+        15,
+        12,
+        35,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        14,
+        0,
+        35,
+        64
+      ]
+    },
+    {
+      "slot": 623,
+      "source": "2O27",
+      "name": "2O27 (64x80) (copia) (copia) (copia)",
+      "crop": [
+        0,
+        0,
+        48,
+        80
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        0,
+        48,
+        64
+      ]
+    },
+    {
+      "slot": 623,
+      "source": "2O27",
+      "name": "2O27 (64x80) (copia) (copia) (copia)",
+      "crop": [
+        17,
+        0,
+        42,
+        80
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        11,
+        0,
+        42,
+        64
+      ]
+    },
+    {
+      "slot": 627,
+      "source": "2O28",
+      "name": "2O28 (96x80)",
+      "crop": [
+        2,
+        7,
+        46,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        18,
+        0,
+        46,
+        64
+      ]
+    },
+    {
+      "slot": 627,
+      "source": "2O28",
+      "name": "2O28 (96x80) (copia)",
+      "crop": [
+        48,
+        7,
+        46,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        0,
+        0,
+        48,
+        64
+      ]
+    },
+    {
+      "slot": 627,
+      "source": "2O28",
+      "name": "2O28 (96x80) (copia) (copia)",
+      "crop": [
+        22,
+        7,
+        51,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 630,
+      "source": "2O30",
+      "name": "2O30 (48x80)",
+      "crop": [
+        0,
+        14,
+        48,
+        60
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        0,
+        48,
+        64
+      ]
+    },
+    {
+      "slot": 630,
+      "source": "2O30",
+      "name": "2O30 (48x80) (copia)",
+      "crop": [
+        0,
+        14,
+        48,
+        53
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        0,
+        48,
+        64
+      ]
+    },
+    {
+      "slot": 630,
+      "source": "2O30",
+      "name": "2O30 (48x80) (copia) (copia)",
+      "crop": [
+        0,
+        14,
+        48,
+        43
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        0,
+        48,
+        64
+      ]
+    },
+    {
+      "slot": 633,
+      "source": "2O31",
+      "name": "2O31 (96x80)",
+      "crop": [
+        3,
+        16,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 633,
+      "source": "2O31",
+      "name": "2O31 (96x80) (copia)",
+      "crop": [
+        32,
+        16,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 633,
+      "source": "2O31",
+      "name": "2O31 (96x80) (copia) (copia)",
+      "crop": [
+        3,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 633,
+      "source": "2O31",
+      "name": "2O31 (96x80) (copia) (copia) (copia)",
+      "crop": [
+        32,
+        16,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 637,
+      "source": "2O32",
+      "name": "2O32 (80x21)",
+      "crop": [
+        0,
+        0,
+        80,
+        21
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        0,
+        43,
+        64,
+        21
+      ]
+    },
+    {
+      "slot": 639,
+      "source": "2O34",
+      "name": "2O34 (80x16)",
+      "crop": [
+        0,
+        0,
+        80,
+        16
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        0,
+        48,
+        64,
+        16
+      ]
+    },
+    {
+      "slot": 639,
+      "source": "2O36",
+      "name": "2O36 (48x23)",
+      "crop": [
+        0,
+        0,
+        48,
+        23
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        41,
+        48,
+        23
+      ]
+    },
+    {
+      "slot": 640,
+      "source": "2O58",
+      "name": "2O58 (16x51)",
+      "crop": [
+        0,
+        0,
+        16,
+        51
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        13,
+        16,
+        51
+      ]
+    },
+    {
+      "slot": 641,
+      "source": "2O59",
+      "name": "2O59 (32x21)",
+      "crop": [
+        0,
+        0,
+        32,
+        21
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        43,
+        32,
+        21
+      ]
+    },
+    {
+      "slot": 642,
+      "source": "2O60",
+      "name": "2O60 (32x26)",
+      "crop": [
+        0,
+        0,
+        32,
+        26
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        38,
+        32,
+        26
+      ]
+    },
+    {
+      "slot": 643,
+      "source": "2O61",
+      "name": "2O61 (32x20)",
+      "crop": [
+        0,
+        0,
+        32,
+        20
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        44,
+        32,
+        20
+      ]
+    },
+    {
+      "slot": 644,
+      "source": "2O62",
+      "name": "2O62 (16x19)",
+      "crop": [
+        0,
+        0,
+        16,
+        19
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        22,
+        16,
+        19
+      ]
+    },
+    {
+      "slot": 644,
+      "source": "2O62",
+      "name": "2O62 (16x19)",
+      "crop": [
+        0,
+        0,
+        16,
+        19
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        45,
+        16,
+        19
+      ]
+    },
+    {
+      "slot": 645,
+      "source": "2O66",
+      "name": "2O66 (16x16)",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "slot": 646,
+      "source": "2O67",
+      "name": "2O67 (16x16)",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "slot": 647,
+      "source": "2O69",
+      "name": "2O69 (16x16)",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "slot": 648,
+      "source": "2O81",
+      "name": "2O81 (16x16)",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "slot": 649,
+      "source": "2O80",
+      "name": "2O80 (16x16)",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "slot": 650,
+      "source": "2O78",
+      "name": "2O78 (16x16)",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "slot": 651,
+      "source": "2O82",
+      "name": "2O82 (32x21)",
+      "crop": [
+        0,
+        0,
+        32,
+        21
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        43,
+        32,
+        21
+      ]
+    },
+    {
+      "slot": 652,
+      "source": "2O83",
+      "name": "2O83 (48x31)",
+      "crop": [
+        0,
+        0,
+        48,
+        31
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        33,
+        48,
+        31
+      ]
+    },
+    {
+      "slot": 653,
+      "source": "2O84",
+      "name": "2O84 (16x16)",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "slot": 654,
+      "source": "2O85",
+      "name": "2O85 (16x16)",
+      "crop": [
+        0,
+        0,
+        16,
+        16
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        48,
+        16,
+        16
+      ]
+    },
+    {
+      "slot": 655,
+      "source": "2O108",
+      "name": "2O108 (64x64)",
+      "crop": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null
+    },
+    {
+      "slot": 656,
+      "source": "2O109",
+      "name": "2O109 (32x51)",
+      "crop": [
+        0,
+        0,
+        32,
+        51
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        13,
+        32,
+        51
+      ]
+    },
+    {
+      "slot": 657,
+      "source": "2O110",
+      "name": "2O110 (32x51)",
+      "crop": [
+        0,
+        0,
+        32,
+        51
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        13,
+        32,
+        51
+      ]
+    },
+    {
+      "slot": 658,
+      "source": "2O111",
+      "name": "2O111 (16x17)",
+      "crop": [
+        0,
+        0,
+        16,
+        17
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        47,
+        16,
+        17
+      ]
+    },
+    {
+      "slot": 659,
+      "source": "2O112",
+      "name": "2O112 (16x18)",
+      "crop": [
+        0,
+        0,
+        16,
+        18
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        46,
+        16,
+        18
+      ]
+    },
+    {
+      "slot": 660,
+      "source": "2O113",
+      "name": "2O113 (16x23)",
+      "crop": [
+        0,
+        0,
+        16,
+        23
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        41,
+        16,
+        23
+      ]
+    },
+    {
+      "slot": 661,
+      "source": "2O114",
+      "name": "2O114 (16x22)",
+      "crop": [
+        0,
+        0,
+        16,
+        22
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        42,
+        16,
+        22
+      ]
+    },
+    {
+      "slot": 660,
+      "source": "2O136",
+      "name": "2O136 (32x88)",
+      "crop": [
+        0,
+        16,
+        32,
+        64
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        64
+      ]
+    }
+  ],
+  "packTitle": "Wolfenstein 3D (Base)"
+}

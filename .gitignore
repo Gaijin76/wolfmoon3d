@@ -1,0 +1,40 @@
+# Engine C++/ASM sources live in their own independent git repository (src/.git)
+/src/
+
+# Game runtime folders, DOS extenders, saves & copyrighted assets
+game/
+game_gen_test/
+*.WL6
+*.wl6
+*.WL1
+*.wl1
+*.SOD
+*.sod
+*.SDM
+*.sdm
+SAVEGAM*.*
+CONFIG.*
+
+# Extracted third-party archives & asset dumps
+Ambermoon.net-*
+ambermoon_assets/
+tools/ambermoon_cache/
+tools/backup_maps/
+
+# Build & generator artifacts
+*.EXE
+*.exe
+*.OBJ
+*.obj
+*.o
+*.map
+*.SYM
+*.err
+*.lnk
+*.bak
+tools/dungeon_gen/w3d_gen
+tools/dungeon_gen/out_test/
+
+# Python caches
+__pycache__/
+*.pyc
