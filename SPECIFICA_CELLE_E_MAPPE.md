@@ -78,6 +78,7 @@ Valori `1..259` e `279` (senza conflitto con geometrie `260..267` e `268..278`, 
 
 ### 4.2 Raccordi, Colonne, Blocchi, Pannelli e Nuovi Raccordi `R=32` (`tilemap == 0`)
 - **`260`**: **`CELL_CONCAVE32`** — Raccordo/incavo **concavo `R=32`** centrato sul vertice d'angolo della cella aperta (complemento esatto di `CELL_QUARTERCOL` nel quadrante `[0..32]×[0..32]` di ogni angolo attivo); supporta qualsiasi combinazione dei 4 angoli `1..15` (`NW=1, NE=2, SW=4, SE=8`) dal byte alto di `Plane 0`.
+- **`262`**: **`CELL_GROIN_VAULT`** — Volta a crociera esplicita (rilevata anche automaticamente agli incroci `+` e `T` dei corridoi da 1 tile non adiacenti a colonne).
 - **`320`**: `CELL_NORMAL` — Forza cella piana senza raccordi né archetti automatici.
 - **`321 .. 335`**: `CELL_FILL90` — Raccordo concavo basso (`mask = oid - 320`, `1..15`).
 - **`336 .. 350`**: `CELL_FULL90` — Raccordo toroidale completo fino al soffitto (`mask = oid - 335`, `1..15`).
@@ -107,7 +108,7 @@ Valori `1..259` e `279` (senza conflitto con geometrie `260..267` e `268..278`, 
 ### 4.4 Muri Pieni (`tilemap != 0`, non porte)
 - **`261`**: **`CELL_BEVEL_CURVE`** — Smusso **curvo convesso `R=32`** sul muro pieno centrato in `(32,32)`: la sagoma solida è il disco centrale `R=32` unito ai quadranti *non* smussati; permette qualunque combinazione `1..15` degli angoli `NW/NE/SW/SE` via byte alto di `Plane 0` (sopprimendo eventuali raccordi curvi auto conflittuali adiacenti).
 - **`372`**: `CELL_NORMAL` — Forza muro squadrato (no smussi/colonne auto).
-- **`373`**: `CELL_PILLAR` — Forza colonna cilindrica `1×1`.
+- **`373`**: `CELL_PILLAR` — Forza colonna cilindrica `1×1` (il rilevamento automatico avviene invece solo quando tutte e 8 le celle attorno `3×3` sono aperte e complanari).
 - **`374 .. 388`**: `CELL_BEVEL90` — Smusso muro `0.25` tile (`mask = 1..15`).
 - **`389 .. 392`**: `CELL_DIAG45` — Taglio netto diagonale a 45° a tutta altezza (`NW/NE/SW/SE`).
 - **`393 .. 400 / 407 .. 410 / 457 .. 468`**: `CELL_WALL_NICHE` — Nicchia cieca metà spessore (`auto`, arco alto, arco H1 `407..410`, piatta `457..460`, mezzo arco sx/dx `461..468`).
