@@ -1952,6 +1952,15 @@ static void populate_architecture_and_entities(DungeonLevelIR *lvl, const LevelC
                     MapCellIR *lc = &lvl->cells[ly][lx];
                     if (lc->cell_type == CELL_ROOM_FLOOR && lc->room_id == r_idx && lc->p1 == 0) {
                         lc->p1 = ir_make_height_tag(0, 2, OID_CHANDELIER);
+                        if (lvl->num_lights < MAX_PREFAB_EXT) {
+                            ExtLightRec *el = &lvl->lights[lvl->num_lights++];
+                            el->x = (u8)lx;
+                            el->y = (u8)ly;
+                            el->subx = 32;
+                            el->suby = 32;
+                            el->anchor = 0;
+                            el->hcode = 8; /* wz=96 under ceiling chandelier */
+                        }
                     }
                 }
             }
@@ -1959,6 +1968,15 @@ static void populate_architecture_and_entities(DungeonLevelIR *lvl, const LevelC
             MapCellIR *lc = &lvl->cells[rn->cy][rn->cx];
             if (lc->cell_type == CELL_ROOM_FLOOR && lc->room_id == r_idx && lc->p1 == 0) {
                 lc->p1 = ir_make_height_tag(0, 2, OID_CHANDELIER);
+                if (lvl->num_lights < MAX_PREFAB_EXT) {
+                    ExtLightRec *el = &lvl->lights[lvl->num_lights++];
+                    el->x = (u8)rn->cx;
+                    el->y = (u8)rn->cy;
+                    el->subx = 32;
+                    el->suby = 32;
+                    el->anchor = 0;
+                    el->hcode = 8; /* wz=96 under ceiling chandelier */
+                }
             }
         }
 

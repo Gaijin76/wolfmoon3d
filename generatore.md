@@ -78,7 +78,7 @@ Questo documento raccoglie:
 * **Stendardi / Emblemi (`get_banner_variant`):** applicati solo su pareti piane di stanze `>= 4x4` (o fondo di nicchie in stanza), mai negli angoli a 90°, mai sopra le porte e mai sui corridoi; la fascia superiore sopra gli stendardi utilizza la texture liscia dello stesso gruppo.
 * **Luci e Pilastri in Stanza:**
   * Stanze `>= 10x10`: 4 pilastri simmetrici.
-  * Stanze `4x4..5x5`: 1 lampadario centrato (`OID_CHANDELIER`); stanze `>= 6x6`: 1 lampadario centrato per ogni blocco `3x3`. I lampadari con sprite luce a terra vengono divisi verticalmente (parte alta appesa al soffitto, parte bassa sul pavimento).
+  * Stanze `4x4..5x5`: 1 lampadario centrato (`OID_CHANDELIER`); stanze `>= 6x6`: 1 lampadario centrato per ogni blocco `3x3`. I lampadari con sprite luce a terra vengono divisi verticalmente (parte alta appesa al soffitto, parte bassa sul pavimento) ed esportano anche `ExtLightRec` (`hcode = 8`, `wz = 96`) in `WMTEX.WL6` + auto-registrazione in `WL_GAME.CPP` (`RegisterCompiledPointLight`) per generare cerchi di luce su pavimenti/volte/muri e ombre direzionali 3D.
 * **Stanze Piccole (`<= 4x4`) a Sorgente Unica & Popolamento:**
   * Stanze `2x2` o piccoli recessi serviti da una sola area ricevono automaticamente loot + scheletro/debris.
   * Nemici e loot nelle altre stanze scalano con `enemy_density` e `loot_density`, mantenendo calma la stanza di spawn iniziale.
