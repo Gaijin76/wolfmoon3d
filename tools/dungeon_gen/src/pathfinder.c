@@ -140,11 +140,26 @@ static int tile_passable_for_astar(const DungeonLevelIR *lvl, int x, int y, int 
     }
     if ((x == sx && y == sy) || (x == gx && y == gy)) return 1;
 
-    /* Never touch non-target rooms orthogonally so walls stay cleanly separated */
+    /* Never touch non-target rooms or open prefab edges orthogonally so walls stay cleanly separated */
     for (d = 0; d < 4; d++) {
         const MapCellIR *nb = &lvl->cells[y + dy[d]][x + dx[d]];
-        if (nb->cell_type == CELL_ROOM_FLOOR && nb->room_id >= 0 && nb->room_id != u_id && nb->room_id != v_id) {
-            return 0;
+        if (nb->room_id >= 0 && nb->room_id != u_id && nb->room_id != v_id) {
+            if (nb->cell_type == CELL_ROOM_FLOOR) {
+                return 0;
+            }
+            if (nb->cell_type == CELL_PREFAB) {
+                u16 bp = nb->p0 & 0xFFu;
+                u16 oid = (nb->p1 & TAG_HEIGHT_BIT) ? (u16)(nb->p1 & 0x01FFu) : 0;
+                if (oid >= OID_DIAG45_NW && oid <= OID_DIAG45_SE) {
+                    /* Allow touching ONLY the solid diagonal back, forbid touching the open triangle side */
+                    if (d == 0 && (oid == OID_DIAG45_NW || oid == OID_DIAG45_NE)) return 0;
+                    if (d == 1 && (oid == OID_DIAG45_NE || oid == OID_DIAG45_SE)) return 0;
+                    if (d == 2 && (oid == OID_DIAG45_SW || oid == OID_DIAG45_SE)) return 0;
+                    if (d == 3 && (oid == OID_DIAG45_NW || oid == OID_DIAG45_SW)) return 0;
+                } else if (bp >= AREATILE) {
+                    return 0;
+                }
+            }
         }
     }
     return 1;

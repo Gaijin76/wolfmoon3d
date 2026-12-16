@@ -213,13 +213,52 @@
   }
   .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
   .hint { font-size: 11px; color: var(--muted); line-height: 1.35; }
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(7, 10, 16, 0.78);
+    z-index: 999; display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .gen-modal {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    width: min(940px, 96vw); max-height: 90vh; display: flex; flex-direction: column;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65); overflow: hidden;
+  }
+  .gen-modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; background: #151c27; border-bottom: 1px solid var(--border);
+  }
+  .gen-modal-body {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    padding: 14px; overflow-y: auto;
+  }
+  .gen-col {
+    background: #141b26; border: 1px solid var(--border); border-radius: 6px;
+    padding: 10px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .gen-col-title {
+    font-size: 12px; font-weight: 700; color: var(--accent-hi); text-transform: uppercase;
+    letter-spacing: 0.04em; border-bottom: 1px solid var(--border); padding-bottom: 6px;
+  }
+  .gen-preview-wrap {
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .gen-preview-cv {
+    width: 192px; height: 192px; background: #0c1017; border: 1px solid var(--border);
+    border-radius: 4px; image-rendering: pixelated; flex-shrink: 0;
+  }
+  .gen-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .gen-row input[type="text"] { flex: 1; min-width: 120px; }
+  .gen-log {
+    font-size: 11px; color: var(--muted); background: #0d121a; border: 1px solid var(--border);
+    border-radius: 4px; padding: 6px; max-height: 76px; overflow-y: auto; white-space: pre-wrap;
+  }
 </style>
 </head>
 <body>
 <div class="app">
   <header>
     <span class="brand">Wolfmoon3D Map Editor</span>
-    <button id="btnOpenDir" class="primary" title="Apre una cartella sul tuo PC e consente salvataggio diretto">Apri Cartella PC</button>
+    <button id="btnOpenDir" class="primary" title="Apre una cartella Windows (per Linux/WSL usa 'Cartella WSL...' qui accanto)">Apri Cartella PC</button>
+    <button id="btnOpenWslDir" style="display:none;background:#0f766e;border-color:#14b8a6;color:#ccfbf1;font-weight:600;" title="Sfoglia qualsiasi cartella nel filesystem WSL (es. /home/gaijin/wolf4gw/...)">Cartella WSL...</button>
     <button id="btnOpenFiles" title="Seleziona MAPHEAD.WL6, GAMEMAPS.WL6 e opzionale VSWAP.WL6">Apri File .WL6</button>
     <select id="serverGameDir" style="display:none;min-width:110px;" title="Sottocartella dati di gioco rilevata dal server locale"></select>
     <button id="btnLoadGameDir" class="primary" style="display:none;" title="Carica direttamente dalla sottocartella dati del gioco">Carica Gioco</button>
@@ -230,6 +269,7 @@
     <select id="mapSelect" style="min-width:150px;"></select>
     <button id="btnNewMap" title="Crea una nuova mappa 64x64 nello slot vuoto o corrente">Nuova</button>
     <button id="btnRenameMap" title="Rinomina mappa corrente">Rinomina</button>
+    <button id="btnOpenGenMenu" style="background:#5b21b6;border-color:#7c3aed;color:#ede9fe;font-weight:600;" title="Rigenera mappe procedurali, anteprima 2D e raccolta mappe salvate a parte">Genera Mappe</button>
     <div class="sep"></div>
     <button id="btnSaveDirect" class="ok" title="Salva MAPHEAD.WL6 e GAMEMAPS.WL6 direttamente su disco">Salva su PC</button>
     <button id="btnLaunchGame" style="display:none;background:#9a3412;border-color:#ea580c;color:#ffedd5;font-weight:600;" title="Salva nella sottocartella del gioco e avvia DOSBox">Salva &amp; Avvia Gioco</button>
@@ -859,6 +899,7 @@
           <button id="btnPrefabFromSel" title="Aggiungi selezione rettangolare corrente alla maschera">Da Selezione</button>
           <button id="btnPrefabMaskClear" title="Azzera maschera prefab">Pulisci Mask</button>
           <button id="btnPrefabLoad" title="Carica prefab selezionato su mappa alle coordinate del cursore">Carica @Cursore</button>
+          <button id="btnPrefabClearEnts" title="Rimuove solo mostri e loot dentro la maschera preservando muri, altezze, porte e luci" style="grid-column: span 2;">Pulisci Mostri &amp; Loot in Mask</button>
         </div>
         <button id="btnPrefabSave" class="primary" style="width:100%; margin-top:6px;">Salva / Aggiorna Prefab (.w3p v2)</button>
         <div id="prefabStats" class="hint" style="margin-top:4px;">Maschera vuota. Usa "Auto da Stanza" o "Maschera Prefab".</div>
@@ -883,6 +924,86 @@
     <span id="statusText">Pronto. Apri la cartella "game" del tuo PC (contiene MAPHEAD.WL6, GAMEMAPS.WL6, VSWAP.WL6) oppure inizia su mappa vuota.</span>
     <span id="cursorStatus" class="mono">X: -- Y: -- | P0: -- | P1: --</span>
   </footer>
+</div>
+
+<div id="genModalBackdrop" class="modal-backdrop">
+  <div class="gen-modal" role="dialog" aria-label="Generatore e Raccolta Mappe">
+    <div class="gen-modal-head">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-weight:700;font-size:14px;color:var(--accent-hi);">Generatore &amp; Raccolta Mappe</span>
+        <span id="genModalInfo" class="hint">Genera nuovi set con w3d_gen, salva a parte le mappe migliori e componi gli slot.</span>
+      </div>
+      <button type="button" id="btnCloseGenModal" style="padding:3px 9px;font-size:13px;">×</button>
+    </div>
+    <div class="gen-modal-body">
+      <div class="gen-col">
+        <div class="gen-col-title">1. Rigenera Dungeon (w3d_gen)</div>
+        <div class="gen-row">
+          <input type="text" id="inpGenSeed" class="mono" placeholder="Seed (vuoto = casuale, es. 12345 o 0xABCD)">
+          <button type="button" id="btnGenRandom" class="primary">Rigenera (Casuale)</button>
+          <button type="button" id="btnGenWithSeed">Usa Seed</button>
+        </div>
+        <div class="gen-row">
+          <label for="selGenLevel" class="hint">Livello generato:</label>
+          <select id="selGenLevel" style="flex:1;min-width:160px;"></select>
+        </div>
+        <div class="gen-preview-wrap">
+          <canvas id="cvGenPreview" class="gen-preview-cv" width="192" height="192"></canvas>
+          <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+            <div id="lblGenLevelMeta" class="hint">Clicca "Rigenera (Casuale)" per generare un nuovo batch senza sovrascrivere il tuo lavoro.</div>
+            <button type="button" id="btnGenApplySlot" class="ok" disabled>Metti nello slot corrente</button>
+            <button type="button" id="btnGenSaveFavorite" style="background:#5b21b6;border-color:#7c3aed;color:#ede9fe;" disabled>Salva questa mappa a parte</button>
+            <button type="button" id="btnGenApplyAll" disabled>Carica TUTTO il set nell'editor</button>
+          </div>
+        </div>
+        <div id="genLogBox" class="gen-log mono">Nessuna generazione eseguita in questa sessione.</div>
+      </div>
+
+      <div class="gen-col">
+        <div class="gen-col-title">2. Mappe Salvate a Parte (tools/saved_maps)</div>
+        <div class="gen-row">
+          <input type="text" id="inpSavedMapName" placeholder="Nome mappa preferita (es. keep_bella_01)">
+          <button type="button" id="btnSaveCurrentAside" class="ok">Salva Mappa Corrente a Parte</button>
+        </div>
+        <div class="gen-row">
+          <label for="selSavedMap" class="hint">Raccolta:</label>
+          <select id="selSavedMap" style="flex:1;min-width:160px;"></select>
+          <button type="button" id="btnRefreshSavedMaps" title="Ricarica lista">↻</button>
+        </div>
+        <div class="gen-preview-wrap">
+          <canvas id="cvSavedPreview" class="gen-preview-cv" width="192" height="192"></canvas>
+          <div style="display:flex;flex-direction:column;gap:6px;flex:1;">
+            <div id="lblSavedMeta" class="hint">Seleziona una mappa salvata per vedere l'anteprima e inserirla in uno slot.</div>
+            <button type="button" id="btnLoadSavedToSlot" class="primary" disabled>Carica nello slot corrente</button>
+            <button type="button" id="btnLoadSavedToFree" disabled>Aggiungi in nuovo slot libero</button>
+            <button type="button" id="btnDeleteSavedMap" style="background:#7f1d1d;border-color:#b91c1c;color:#fee2e2;" disabled>Elimina dalla raccolta</button>
+          </div>
+        </div>
+        <div class="hint">Suggerimento: quando hai scelto tutte le mappe preferite negli slot (Mappa 0..N), premi "Salva su PC" o "Salva &amp; Avvia Gioco".</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="wslModalBackdrop" class="modal-backdrop">
+  <div class="gen-modal" style="width:min(620px,95vw);" role="dialog" aria-label="Scegli Cartella WSL">
+    <div class="gen-modal-head">
+      <span style="font-weight:700;font-size:14px;color:#5eead4;">Sfoglia Cartella Gioco su WSL (Linux)</span>
+      <button type="button" id="btnCloseWslModal" style="padding:3px 9px;font-size:13px;">×</button>
+    </div>
+    <div style="padding:12px;display:flex;flex-direction:column;gap:8px;">
+      <div class="gen-row">
+        <button type="button" id="btnWslUp">.. Su</button>
+        <input type="text" id="inpWslPath" class="mono" placeholder="/home/gaijin/wolf4gw/wolfmoon3d/game">
+        <button type="button" id="btnWslGo">Vai</button>
+      </div>
+      <div id="wslDirList" style="background:#0d121a;border:1px solid var(--border);border-radius:6px;max-height:300px;overflow-y:auto;padding:4px;"></div>
+      <div class="gen-row" style="justify-content:space-between;">
+        <span id="lblWslCurInfo" class="hint">Seleziona una cartella contenente MAPHEAD.WL6 e GAMEMAPS.WL6.</span>
+        <button type="button" id="btnWslSelectCur" class="ok">Apri Questa Cartella</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -1271,12 +1392,13 @@
     return new Uint8Array(buf);
   }
 
-  function parseWmtexBytes(wtBytes) {
+  function parseWmtexBytes(wtBytes, targetMaps) {
+    const destMaps = targetMaps || state.maps;
     if (!wtBytes || wtBytes.byteLength < 6) return;
     if (wtBytes[0] !== 0x57 || wtBytes[1] !== 0x4D || wtBytes[2] !== 0x54 || wtBytes[3] !== 0x58) return;
     const numMaps = wtBytes[4] | (wtBytes[5] << 8);
     for (let m = 0; m < Math.min(numMaps, 100); m++) {
-      const map = state.maps[m];
+      const map = destMaps[m];
       const off = 6 + m * MAP_CELLS;
       if (!map) continue;
       map.lights = [];
@@ -1303,7 +1425,7 @@
         for (let mi = 0; mi < mcnt && pos + 4 <= wtBytes.byteLength; mi++) {
           const mapIdx = view.getUint16(pos, true); pos += 2;
           const nLt = view.getUint16(pos, true); pos += 2;
-          const map = state.maps[mapIdx];
+          const map = destMaps[mapIdx];
           const recSz = (ver >= 2) ? 6 : 4;
           for (let k = 0; k < nLt && pos + recSz <= wtBytes.byteLength; k++) {
             const x = wtBytes[pos], y = wtBytes[pos + 1];
@@ -1469,7 +1591,7 @@
     return out;
   }
 
-  function parseMapFiles(mhBytes, gmBytes) {
+  function decodeMapFiles(mhBytes, gmBytes) {
     if (mhBytes.byteLength < 402) throw new Error('MAPHEAD.WL6 non valido (< 402 byte)');
     const mhView = new DataView(mhBytes.buffer, mhBytes.byteOffset, mhBytes.byteLength);
     const gmView = new DataView(gmBytes.buffer, gmBytes.byteOffset, gmBytes.byteLength);
@@ -1503,6 +1625,11 @@
       if (firstValid === -1) firstValid = m;
     }
     if (firstValid === -1) throw new Error('Nessuna mappa 64x64 trovata in GAMEMAPS.WL6');
+    return { rlewTag, loadedMaps, firstValid };
+  }
+
+  function parseMapFiles(mhBytes, gmBytes) {
+    const { rlewTag, loadedMaps, firstValid } = decodeMapFiles(mhBytes, gmBytes);
     state.rlewTag = rlewTag;
     state.maps = loadedMaps;
     state.curMapIdx = firstValid;
@@ -4698,6 +4825,18 @@
   }, { passive: false });
 
   window.addEventListener('keydown', (e) => {
+    const genBackdrop = document.getElementById('genModalBackdrop');
+    const wslBackdrop = document.getElementById('wslModalBackdrop');
+    if (e.key === 'Escape') {
+      if (wslBackdrop && wslBackdrop.style.display === 'flex') {
+        wslBackdrop.style.display = 'none';
+        return;
+      }
+      if (genBackdrop && genBackdrop.style.display === 'flex') {
+        genBackdrop.style.display = 'none';
+        return;
+      }
+    }
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
     if (e.code === 'Space') {
       if (document.activeElement && document.activeElement.tagName === 'BUTTON') {
@@ -5872,16 +6011,39 @@
     }
   }
 
+  function populateServerSubdirsSelect(subdirs, selectName) {
+    const sel = document.getElementById('serverGameDir');
+    state.serverSubdirs = subdirs || [];
+    sel.innerHTML = '';
+    for (const s of state.serverSubdirs) {
+      const opt = document.createElement('option');
+      opt.value = s.name;
+      const base = s.label || s.name;
+      opt.textContent = `${base}${s.canLaunch ? ' (Gioco)' : ' (Mappe)'}`;
+      sel.appendChild(opt);
+    }
+    if (selectName && state.serverSubdirs.some((s) => s.name === selectName)) {
+      state.serverSubdir = selectName;
+    } else if (state.serverSubdirs.length) {
+      state.serverSubdir = state.serverSubdirs[0].name;
+    }
+    sel.value = state.serverSubdir;
+    updateLaunchButtonVisibility();
+  }
+
   function updateLaunchButtonVisibility() {
     const sel = document.getElementById('serverGameDir');
     const btnLoad = document.getElementById('btnLoadGameDir');
     const btnLaunch = document.getElementById('btnLaunchGame');
+    const btnWsl = document.getElementById('btnOpenWslDir');
     if (!state.serverAvailable || !state.serverSubdirs.length) {
       if (sel) sel.style.display = 'none';
       if (btnLoad) btnLoad.style.display = 'none';
       if (btnLaunch) btnLaunch.style.display = 'none';
+      if (btnWsl) btnWsl.style.display = 'none';
       return;
     }
+    if (btnWsl) btnWsl.style.display = 'inline-block';
     sel.style.display = 'inline-block';
     btnLoad.style.display = 'inline-block';
     const subName = sel.value || state.serverSubdir || state.serverSubdirs[0].name;
@@ -5898,18 +6060,7 @@
       if (!data.ok || !Array.isArray(data.gameSubdirs) || !data.gameSubdirs.length) return;
       state.serverAvailable = true;
       state.serverProjectRoot = data.projectRoot || '';
-      state.serverSubdirs = data.gameSubdirs;
-      state.serverSubdir = data.defaultSubdir || data.gameSubdirs[0].name;
-      const sel = document.getElementById('serverGameDir');
-      sel.innerHTML = '';
-      for (const s of data.gameSubdirs) {
-        const opt = document.createElement('option');
-        opt.value = s.name;
-        opt.textContent = `${s.name}/${s.canLaunch ? ' (Gioco)' : ' (Mappe)'}`;
-        sel.appendChild(opt);
-      }
-      sel.value = state.serverSubdir;
-      updateLaunchButtonVisibility();
+      populateServerSubdirsSelect(data.gameSubdirs, data.defaultSubdir || data.gameSubdirs[0].name);
       if (!state.dirty && !state.dirHandle && !Object.keys(state.fileHandles).length) {
         await loadFromServerSubdir(state.serverSubdir, false);
       }
@@ -6022,9 +6173,55 @@
     } catch (err) { alert(err.message); }
   };
 
+  function serializeMapObject(m) {
+    return {
+      name: m.name,
+      p0: Array.from(m.p0),
+      p1: Array.from(m.p1),
+      p2: Array.from(m.p2),
+      wtex: Array.from(m.wtex || []),
+      ftex: Array.from(m.ftex || []),
+      ctex: Array.from(m.ctex || []),
+      vaultSlate: Array.from(m.vaultSlate || []),
+      lights: m.lights || [],
+      extSprites: m.extSprites || [],
+      doorTeleports: m.doorTeleports || [],
+      panelSprites: m.panelSprites || [],
+      trapSwitches: m.trapSwitches || [],
+    };
+  }
+
+  function applySerializedMapToSlot(obj, slotIdx, useUndo = true) {
+    if (!obj || !Array.isArray(obj.p0) || obj.p0.length !== MAP_CELLS || !Array.isArray(obj.p1) || obj.p1.length !== MAP_CELLS) {
+      throw new Error('Dati mappa non validi (attesi 4096 tile p0/p1)');
+    }
+    if (useUndo && state.maps[slotIdx] && slotIdx === state.curMapIdx) pushUndo();
+    const target = state.maps[slotIdx] || createBlankMap(`MAP ${slotIdx + 1}`);
+    state.maps[slotIdx] = target;
+    target.name = (obj.name || target.name).slice(0, 15);
+    target.p0.set(obj.p0);
+    target.p1.set(obj.p1);
+    if (Array.isArray(obj.p2) && obj.p2.length === MAP_CELLS) target.p2.set(obj.p2);
+    target.wtex = new Uint16Array(MAP_CELLS);
+    target.ftex = new Uint16Array(MAP_CELLS);
+    target.ctex = new Uint16Array(MAP_CELLS);
+    target.vaultSlate = new Uint8Array(MAP_CELLS);
+    if (Array.isArray(obj.wtex) && obj.wtex.length === MAP_CELLS) target.wtex.set(obj.wtex);
+    if (Array.isArray(obj.ftex) && obj.ftex.length === MAP_CELLS) target.ftex.set(obj.ftex);
+    if (Array.isArray(obj.ctex) && obj.ctex.length === MAP_CELLS) target.ctex.set(obj.ctex);
+    if (Array.isArray(obj.vaultSlate) && obj.vaultSlate.length === MAP_CELLS) target.vaultSlate.set(obj.vaultSlate);
+    target.lights = JSON.parse(JSON.stringify(Array.isArray(obj.lights) ? obj.lights : []));
+    target.extSprites = JSON.parse(JSON.stringify(Array.isArray(obj.extSprites) ? obj.extSprites : []));
+    target.doorTeleports = JSON.parse(JSON.stringify(Array.isArray(obj.doorTeleports) ? obj.doorTeleports : []));
+    target.panelSprites = JSON.parse(JSON.stringify(Array.isArray(obj.panelSprites) ? obj.panelSprites : []));
+    target.trapSwitches = JSON.parse(JSON.stringify(Array.isArray(obj.trapSwitches) ? obj.trapSwitches : []));
+    state.curMapIdx = slotIdx;
+    state.dirty = true;
+    syncAllUI();
+  }
+
   document.getElementById('btnExportJson').onclick = () => {
-    const m = curMap();
-    const json = JSON.stringify({ name: m.name, p0: Array.from(m.p0), p1: Array.from(m.p1), p2: Array.from(m.p2), wtex: Array.from(m.wtex || []), vaultSlate: Array.from(m.vaultSlate || []), lights: m.lights || [], extSprites: m.extSprites || [], doorTeleports: m.doorTeleports || [], panelSprites: m.panelSprites || [], trapSwitches: m.trapSwitches || [] });
+    const json = JSON.stringify(serializeMapObject(curMap()));
     downloadBlob(`map_${state.curMapIdx}.json`, new TextEncoder().encode(json));
   };
 
@@ -6034,23 +6231,7 @@
     if (!f) return;
     try {
       const obj = JSON.parse(await f.text());
-      if (!obj.p0 || obj.p0.length !== MAP_CELLS || !obj.p1 || obj.p1.length !== MAP_CELLS) {
-        throw new Error('JSON non valido (attesi array 4096 word p0/p1)');
-      }
-      pushUndo();
-      const m = curMap();
-      m.name = (obj.name || m.name).slice(0, 15);
-      m.p0.set(obj.p0);
-      m.p1.set(obj.p1);
-      if (obj.p2) m.p2.set(obj.p2);
-      if (obj.wtex && obj.wtex.length === MAP_CELLS) { if (!m.wtex) m.wtex = new Uint8Array(MAP_CELLS); m.wtex.set(obj.wtex); }
-      if (obj.vaultSlate && obj.vaultSlate.length === MAP_CELLS) { if (!m.vaultSlate) m.vaultSlate = new Uint8Array(MAP_CELLS); m.vaultSlate.set(obj.vaultSlate); }
-      m.lights = Array.isArray(obj.lights) ? obj.lights : [];
-      m.extSprites = Array.isArray(obj.extSprites) ? obj.extSprites : [];
-      m.doorTeleports = Array.isArray(obj.doorTeleports) ? obj.doorTeleports : [];
-      m.panelSprites = Array.isArray(obj.panelSprites) ? obj.panelSprites : [];
-      m.trapSwitches = Array.isArray(obj.trapSwitches) ? obj.trapSwitches : [];
-      syncAllUI();
+      applySerializedMapToSlot(obj, state.curMapIdx, true);
       setStatus('Importata mappa da JSON.');
     } catch (err) { alert(err.message); }
     e.target.value = '';
@@ -6711,7 +6892,7 @@
 
   // --- Non-Rectangular Prefab (.w3p v2) Mask, Export & Reload ---
   function isPrefabBoundaryGeomOid(oid) {
-    return (oid >= 389 && oid <= 392) || (oid >= 469 && oid <= 476) ||
+    return (oid >= 389 && oid <= 392) || (oid >= 469 && oid <= 483) ||
            oid === 261 || (oid >= 366 && oid <= 369) || (oid >= 411 && oid <= 434) ||
            oid === 372 || (oid >= 393 && oid <= 410) || (oid >= 457 && oid <= 468);
   }
@@ -6722,7 +6903,7 @@
     if (bp >= 90 && bp <= 105) return true;
     if (p1 & 0x8000) {
       const oid = p1 & 0x01FF;
-      if ((oid >= 389 && oid <= 392) || (oid >= 469 && oid <= 476) || (oid >= 411 && oid <= 434)) return true;
+      if ((oid >= 389 && oid <= 392) || (oid >= 469 && oid <= 483) || oid === 261 || (oid >= 411 && oid <= 434)) return true;
     }
     return false;
   }
@@ -6784,9 +6965,28 @@
       el.textContent = 'Maschera vuota. Usa "Auto da Stanza" o "Maschera Prefab".';
       return;
     }
+    const m = curMap();
     const socks = detectPrefabSockets(state.prefabMask);
     const bboxArea = b.w * b.h;
-    el.textContent = `Celle MASK=1: ${b.count}/${bboxArea} (${b.w}x${b.h}) | Socket: ${socks.length}`;
+    let monsters = 0, loot = 0, lights = 0;
+    if (m) {
+      for (let y = b.minY; y <= b.maxY; y++) {
+        for (let x = b.minX; x <= b.maxX; x++) {
+          const gi = y * W + x;
+          if (!state.prefabMask[gi]) continue;
+          const oid = m.p1[gi] & 0x01FF;
+          if (oid >= 108 && oid <= 259) monsters++;
+          else if (oid === 39 || (oid >= 43 && oid <= 56)) loot++;
+          else if (oid === 26 || oid === 27 || oid === 37) lights++;
+        }
+      }
+      for (const lt of (m.lights || [])) {
+        if (lt.x >= b.minX && lt.x <= b.maxX && lt.y >= b.minY && lt.y <= b.maxY && state.prefabMask[lt.y * W + lt.x]) {
+          lights++;
+        }
+      }
+    }
+    el.textContent = `MASK=1: ${b.count}/${bboxArea} (${b.w}x${b.h}) | Socket: ${socks.length} | Mostri: ${monsters} | Loot: ${loot} | Luci: ${lights}`;
   }
 
   function autoMaskFromRoom(sx, sy) {
@@ -7079,6 +7279,39 @@
     renderMap();
     setStatus('Maschera Prefab azzerata.');
   };
+  document.getElementById('btnPrefabClearEnts').onclick = () => {
+    const m = curMap();
+    const b = computePrefabBounds(state.prefabMask);
+    if (!m || !b) {
+      setStatus('Nessuna maschera Prefab attiva da ripulire.');
+      return;
+    }
+    pushUndo();
+    let removed = 0;
+    for (let y = b.minY; y <= b.maxY; y++) {
+      for (let x = b.minX; x <= b.maxX; x++) {
+        const gi = y * W + x;
+        if (!state.prefabMask[gi]) continue;
+        const p1 = m.p1[gi];
+        const oid = p1 & 0x01FF;
+        const isMonster = (oid >= 108 && oid <= 259);
+        const isLoot = (oid === 39 || (oid >= 43 && oid <= 56));
+        if (isMonster || isLoot) {
+          if (p1 & 0x8000) {
+            const keepTag = p1 & 0xFE00;
+            m.p1[gi] = (keepTag & 0x7E00) ? keepTag : 0;
+          } else {
+            m.p1[gi] = 0;
+          }
+          removed++;
+        }
+      }
+    }
+    updatePrefabStats();
+    runValidation();
+    renderMap();
+    setStatus(`Rimossi ${removed} mostri/loot nella maschera Prefab. Aggiungi nuove entità e clicca "Salva / Aggiorna Prefab".`);
+  };
   document.getElementById('btnPrefabSave').onclick = async () => {
     const nm = document.getElementById('inpPrefabName').value.trim();
     const role = document.getElementById('selPrefabRole').value || 'GENERIC';
@@ -7120,6 +7353,376 @@
     }
   };
   refreshPrefabList();
+
+  // --- Generatore Dungeon & Raccolta Mappe Salvate a Parte ---
+  const genState = {
+    maps: [],
+    rlewTag: RLEW_DEFAULT,
+    seed: '',
+    levelSeeds: [],
+    selectedSavedObj: null,
+    savedList: [],
+  };
+
+  function decodeBase64Bytes(b64) {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function drawMiniMapPreview(canvasEl, mapObj) {
+    const ctx = canvasEl.getContext('2d');
+    ctx.fillStyle = '#0c1017';
+    ctx.fillRect(0, 0, canvasEl.width, canvasEl.height);
+    if (!mapObj || !mapObj.p0) return;
+    const cellPx = 3;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const idx = y * W + x;
+        const bp = mapObj.p0[idx] & 0xFF;
+        const oid = mapObj.p1 ? (mapObj.p1[idx] & 0x01FF) : 0;
+        let col = '#1a2332';
+        if (bp >= 90 && bp <= 105) {
+          col = (oid === 405 || oid === 406) ? '#f59e0b' : '#38bdf8';
+        } else if (bp >= 1 && bp <= 63) {
+          col = (bp === 21) ? '#a855f7' : '#64748b';
+        }
+        ctx.fillStyle = col;
+        ctx.fillRect(x * cellPx, y * cellPx, cellPx, cellPx);
+        if (oid >= 19 && oid <= 22) {
+          ctx.fillStyle = '#22c55e';
+          ctx.fillRect(x * cellPx, y * cellPx, cellPx, cellPx);
+        } else if (oid === 43 || oid === 44) {
+          ctx.fillStyle = '#facc15';
+          ctx.fillRect(x * cellPx, y * cellPx, cellPx, cellPx);
+        } else if (oid >= 108 && oid <= 259) {
+          ctx.fillStyle = '#ef4444';
+          ctx.fillRect(x * cellPx + 1, y * cellPx + 1, 2, 2);
+        }
+      }
+    }
+  }
+
+  function updateGenPreviewUI() {
+    const sel = document.getElementById('selGenLevel');
+    const idx = Number(sel.value);
+    const m = (idx >= 0 && idx < genState.maps.length) ? genState.maps[idx] : null;
+    drawMiniMapPreview(document.getElementById('cvGenPreview'), m);
+    document.getElementById('btnGenApplySlot').disabled = !m;
+    document.getElementById('btnGenSaveFavorite').disabled = !m;
+    document.getElementById('btnGenApplyAll').disabled = !genState.maps.some(Boolean);
+    const metaEl = document.getElementById('lblGenLevelMeta');
+    if (m) {
+      const lseed = (genState.levelSeeds.find((x) => x.index === idx) || {}).seed || genState.seed;
+      metaEl.textContent = `Livello ${idx + 1}: "${m.name}" | Seed: ${lseed || '-'}`;
+    } else {
+      metaEl.textContent = 'Clicca "Rigenera (Casuale)" per generare un nuovo batch senza sovrascrivere il tuo lavoro.';
+    }
+  }
+
+  async function runProceduralGenerate(seedText) {
+    const btnR = document.getElementById('btnGenRandom');
+    const btnS = document.getElementById('btnGenWithSeed');
+    const logEl = document.getElementById('genLogBox');
+    btnR.disabled = true;
+    btnS.disabled = true;
+    logEl.textContent = 'Generazione in corso con w3d_gen...';
+    try {
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ seed: seedText }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Errore generazione');
+      const mhBytes = decodeBase64Bytes(data.mapheadB64);
+      const gmBytes = decodeBase64Bytes(data.gamemapsB64);
+      const wtBytes = data.wmtexB64 ? decodeBase64Bytes(data.wmtexB64) : null;
+      const decoded = decodeMapFiles(mhBytes, gmBytes);
+      if (wtBytes) parseWmtexBytes(wtBytes, decoded.loadedMaps);
+      genState.maps = decoded.loadedMaps;
+      genState.rlewTag = decoded.rlewTag;
+      genState.seed = data.seed || '';
+      genState.levelSeeds = data.levelSeeds || [];
+      document.getElementById('inpGenSeed').value = genState.seed;
+
+      const sel = document.getElementById('selGenLevel');
+      sel.innerHTML = '';
+      for (let i = 0; i < genState.maps.length; i++) {
+        const gm = genState.maps[i];
+        if (!gm) continue;
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = `MAP ${String(i + 1).padStart(2, '0')} - ${gm.name}`;
+        sel.appendChild(opt);
+      }
+      if (sel.options.length > 0) sel.value = sel.options[0].value;
+      logEl.textContent = (data.log || '').trim() || `Generato set con seed ${genState.seed}`;
+      updateGenPreviewUI();
+    } catch (err) {
+      logEl.textContent = 'Errore: ' + err.message;
+    } finally {
+      btnR.disabled = false;
+      btnS.disabled = false;
+    }
+  }
+
+  async function refreshSavedMapsList(selectId = '') {
+    const sel = document.getElementById('selSavedMap');
+    const lbl = document.getElementById('lblSavedMeta');
+    try {
+      const res = await fetch('/api/saved_maps', { cache: 'no-store' });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Errore lista');
+      genState.savedList = data.maps || [];
+      sel.innerHTML = '';
+      for (const item of genState.savedList) {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        opt.textContent = `${item.id} (${item.name}${item.seed ? ' · ' + item.seed : ''})`;
+        sel.appendChild(opt);
+      }
+      if (selectId && genState.savedList.some((x) => x.id === selectId)) {
+        sel.value = selectId;
+      } else if (sel.options.length > 0) {
+        sel.value = sel.options[0].value;
+      }
+      await loadSelectedSavedPreview();
+    } catch (err) {
+      lbl.textContent = 'Raccolta non disponibile: ' + err.message;
+    }
+  }
+
+  async function loadSelectedSavedPreview() {
+    const sel = document.getElementById('selSavedMap');
+    const mid = sel.value;
+    const lbl = document.getElementById('lblSavedMeta');
+    const cv = document.getElementById('cvSavedPreview');
+    const hasId = Boolean(mid);
+    document.getElementById('btnLoadSavedToSlot').disabled = !hasId;
+    document.getElementById('btnLoadSavedToFree').disabled = !hasId;
+    document.getElementById('btnDeleteSavedMap').disabled = !hasId;
+    if (!hasId) {
+      genState.selectedSavedObj = null;
+      drawMiniMapPreview(cv, null);
+      lbl.textContent = 'Nessuna mappa salvata a parte.';
+      return;
+    }
+    try {
+      const res = await fetch(`/api/saved_maps/load?name=${encodeURIComponent(mid)}`, { cache: 'no-store' });
+      const data = await res.json();
+      if (!res.ok || !data.ok || !data.map) throw new Error(data.error || 'Errore lettura');
+      genState.selectedSavedObj = data.map;
+      drawMiniMapPreview(cv, data.map);
+      lbl.textContent = `"${data.map.name || mid}" | Seed: ${data.map.seed || '-'} | Salvata: ${data.map.savedAt || '-'}`;
+    } catch (err) {
+      genState.selectedSavedObj = null;
+      drawMiniMapPreview(cv, null);
+      lbl.textContent = 'Errore lettura: ' + err.message;
+    }
+  }
+
+  async function saveMapObjectAside(mapObj, suggestedId, seedStr) {
+    const safeHint = (suggestedId || mapObj.name || `map_${Date.now()}`).trim();
+    const res = await fetch('/api/saved_maps/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: safeHint,
+        seed: seedStr || '',
+        map: serializeMapObject(mapObj),
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || 'Errore salvataggio raccolta');
+    await refreshSavedMapsList(data.id);
+    return data.id;
+  }
+
+  document.getElementById('btnOpenGenMenu').onclick = () => {
+    document.getElementById('genModalBackdrop').style.display = 'flex';
+    const cur = curMap();
+    const inpName = document.getElementById('inpSavedMapName');
+    if (cur && !inpName.value.trim()) {
+      inpName.value = `${cur.name || 'mappa'}_${state.curMapIdx + 1}`.toLowerCase().replace(/[^a-z0-9_-]+/g, '_');
+    }
+    refreshSavedMapsList();
+  };
+  document.getElementById('btnCloseGenModal').onclick = () => {
+    document.getElementById('genModalBackdrop').style.display = 'none';
+  };
+  document.getElementById('genModalBackdrop').onclick = (e) => {
+    if (e.target === e.currentTarget) e.currentTarget.style.display = 'none';
+  };
+  document.getElementById('btnGenRandom').onclick = () => runProceduralGenerate('');
+  document.getElementById('btnGenWithSeed').onclick = () => runProceduralGenerate(document.getElementById('inpGenSeed').value.trim());
+  document.getElementById('selGenLevel').onchange = updateGenPreviewUI;
+
+  document.getElementById('btnGenApplySlot').onclick = () => {
+    const idx = Number(document.getElementById('selGenLevel').value);
+    const gm = genState.maps[idx];
+    if (!gm) return;
+    applySerializedMapToSlot(serializeMapObject(gm), state.curMapIdx, true);
+    setStatus(`Inserita "${gm.name}" (seed ${genState.seed}) nello slot corrente MAP ${String(state.curMapIdx + 1).padStart(2, '0')}.`);
+  };
+  document.getElementById('btnGenApplyAll').onclick = () => {
+    if (!genState.maps.some(Boolean)) return;
+    if (state.dirty && !confirm('Ci sono modifiche non salvate nell\'editor. Sostituire tutte le mappe correnti con il set generato?')) return;
+    const cloned = genState.maps.map((gm) => gm ? applySerializedClone(gm) : null);
+    function applySerializedClone(src) {
+      const obj = serializeMapObject(src);
+      const m = createBlankMap(obj.name);
+      m.p0.set(obj.p0); m.p1.set(obj.p1); m.p2.set(obj.p2);
+      m.wtex = new Uint16Array(MAP_CELLS); m.ftex = new Uint16Array(MAP_CELLS); m.ctex = new Uint16Array(MAP_CELLS); m.vaultSlate = new Uint8Array(MAP_CELLS);
+      m.wtex.set(obj.wtex); m.ftex.set(obj.ftex); m.ctex.set(obj.ctex); m.vaultSlate.set(obj.vaultSlate);
+      m.lights = obj.lights; m.extSprites = obj.extSprites; m.doorTeleports = obj.doorTeleports; m.panelSprites = obj.panelSprites; m.trapSwitches = obj.trapSwitches;
+      return m;
+    }
+    state.maps = cloned;
+    state.rlewTag = genState.rlewTag || RLEW_DEFAULT;
+    state.curMapIdx = Math.max(0, state.maps.findIndex(Boolean));
+    state.undoStack = [];
+    state.redoStack = [];
+    state.dirty = true;
+    syncAllUI();
+    setStatus(`Caricato tutto il set generato (seed ${genState.seed}). Premi "Salva su PC" per scrivere su GAMEMAPS.WL6.`);
+  };
+  document.getElementById('btnGenSaveFavorite').onclick = async () => {
+    const idx = Number(document.getElementById('selGenLevel').value);
+    const gm = genState.maps[idx];
+    if (!gm) return;
+    const lseed = (genState.levelSeeds.find((x) => x.index === idx) || {}).seed || genState.seed;
+    const defId = `${gm.name || 'lvl'}_${(lseed || 'seed').replace(/^0x/i, '')}`.toLowerCase().replace(/[^a-z0-9_-]+/g, '_');
+    const chosen = prompt('Nome file per salvare questa mappa a parte:', defId);
+    if (!chosen) return;
+    try {
+      const savedId = await saveMapObjectAside(gm, chosen, lseed);
+      setStatus(`Mappa generata salvata nella raccolta come "${savedId}.json"!`);
+    } catch (err) { alert(err.message); }
+  };
+
+  document.getElementById('btnSaveCurrentAside').onclick = async () => {
+    const m = curMap();
+    const inp = document.getElementById('inpSavedMapName');
+    const nameVal = inp.value.trim() || `${m.name || 'mappa'}_${state.curMapIdx + 1}`;
+    try {
+      const savedId = await saveMapObjectAside(m, nameVal, '');
+      inp.value = '';
+      setStatus(`Mappa corrente salvata a parte come "${savedId}.json"!`);
+    } catch (err) { alert(err.message); }
+  };
+  document.getElementById('selSavedMap').onchange = loadSelectedSavedPreview;
+  document.getElementById('btnRefreshSavedMaps').onclick = () => refreshSavedMapsList(document.getElementById('selSavedMap').value);
+  document.getElementById('btnLoadSavedToSlot').onclick = () => {
+    if (!genState.selectedSavedObj) return;
+    applySerializedMapToSlot(genState.selectedSavedObj, state.curMapIdx, true);
+    setStatus(`Caricata mappa "${genState.selectedSavedObj.name || ''}" nello slot corrente MAP ${String(state.curMapIdx + 1).padStart(2, '0')}.`);
+  };
+  document.getElementById('btnLoadSavedToFree').onclick = () => {
+    if (!genState.selectedSavedObj) return;
+    const freeIdx = state.maps.findIndex((m) => m === null);
+    if (freeIdx < 0) { alert('Nessuno slot libero (tutti e 100 gli slot sono occupati).'); return; }
+    applySerializedMapToSlot(genState.selectedSavedObj, freeIdx, false);
+    setStatus(`Aggiunta mappa "${genState.selectedSavedObj.name || ''}" nel nuovo slot MAP ${String(freeIdx + 1).padStart(2, '0')}.`);
+  };
+  document.getElementById('btnDeleteSavedMap').onclick = async () => {
+    const mid = document.getElementById('selSavedMap').value;
+    if (!mid || !confirm(`Eliminare "${mid}.json" dalla raccolta?`)) return;
+    try {
+      const res = await fetch('/api/saved_maps/delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: mid }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Errore eliminazione');
+      await refreshSavedMapsList();
+      setStatus(`Eliminata "${mid}.json" dalla raccolta.`);
+    } catch (err) { alert(err.message); }
+  };
+
+  // --- Sfoglia Cartella WSL ---
+  const wslState = { current: '', parent: '', hasMaps: false };
+  async function browseWslDir(reqPath) {
+    const listEl = document.getElementById('wslDirList');
+    const lblEl = document.getElementById('lblWslCurInfo');
+    const btnSel = document.getElementById('btnWslSelectCur');
+    try {
+      const q = reqPath ? `?path=${encodeURIComponent(reqPath)}` : '';
+      const res = await fetch(`/api/wsl_browse${q}`, { cache: 'no-store' });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Errore lettura cartella WSL');
+      wslState.current = data.current;
+      wslState.parent = data.parent || '';
+      wslState.hasMaps = Boolean(data.hasMaps);
+      document.getElementById('inpWslPath').value = data.current;
+      document.getElementById('btnWslUp').disabled = !wslState.parent;
+      btnSel.disabled = !wslState.hasMaps;
+      lblEl.textContent = wslState.hasMaps
+        ? `Pronta: contiene MAPHEAD.WL6 e GAMEMAPS.WL6${data.hasExe ? ' + eseguibile gioco' : ''}.`
+        : 'Naviga in una sottocartella contenente MAPHEAD.WL6 e GAMEMAPS.WL6.';
+      listEl.innerHTML = '';
+      for (const d of (data.dirs || [])) {
+        const row = document.createElement('div');
+        row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-radius:4px;cursor:pointer;font-size:12px;';
+        row.onmouseenter = () => { row.style.background = '#1f2937'; };
+        row.onmouseleave = () => { row.style.background = 'transparent'; };
+        const left = document.createElement('span');
+        left.textContent = (d.hasMaps ? '📂 ' : '📁 ') + d.name;
+        const right = document.createElement('span');
+        right.className = 'mono';
+        right.style.fontSize = '10px';
+        right.style.color = d.hasMaps ? '#4ade80' : 'var(--muted)';
+        right.textContent = d.hasMaps ? (d.hasExe ? '[MAPPE + EXE]' : '[MAPPE]') : '';
+        row.appendChild(left);
+        row.appendChild(right);
+        row.onclick = () => browseWslDir(d.path);
+        listEl.appendChild(row);
+      }
+      if (!data.dirs || !data.dirs.length) {
+        listEl.innerHTML = '<div class="hint" style="padding:8px;">Nessuna sottocartella visibile.</div>';
+      }
+    } catch (err) {
+      lblEl.textContent = err.message;
+    }
+  }
+
+  async function selectWslFolder(dirPath) {
+    try {
+      const res = await fetch('/api/wsl_select', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ path: dirPath }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Errore selezione WSL');
+      populateServerSubdirsSelect(data.gameSubdirs, data.selectedName);
+      document.getElementById('wslModalBackdrop').style.display = 'none';
+      await loadFromServerSubdir(data.selectedName, false);
+    } catch (err) {
+      alert(err.message);
+    }
+  }
+
+  document.getElementById('btnOpenWslDir').onclick = () => {
+    document.getElementById('wslModalBackdrop').style.display = 'flex';
+    browseWslDir(wslState.current || '');
+  };
+  document.getElementById('btnCloseWslModal').onclick = () => {
+    document.getElementById('wslModalBackdrop').style.display = 'none';
+  };
+  document.getElementById('wslModalBackdrop').onclick = (e) => {
+    if (e.target === e.currentTarget) e.currentTarget.style.display = 'none';
+  };
+  document.getElementById('btnWslUp').onclick = () => {
+    if (wslState.parent) browseWslDir(wslState.parent);
+  };
+  document.getElementById('btnWslGo').onclick = () => browseWslDir(document.getElementById('inpWslPath').value.trim());
+  document.getElementById('inpWslPath').onkeydown = (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); browseWslDir(e.target.value.trim()); }
+  };
+  document.getElementById('btnWslSelectCur').onclick = () => selectWslFolder(document.getElementById('inpWslPath').value.trim() || wslState.current);
 
   window.addEventListener('resize', resizeCanvas);
   rebuildTagFromInspector(true);

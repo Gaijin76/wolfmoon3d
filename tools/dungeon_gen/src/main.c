@@ -102,9 +102,16 @@ int main(int argc, char **argv) {
     for (i = 0; i < cfg.num_levels; i++) {
         LevelPrefabs lp;
         char vmsg[256];
+        int ex_i;
+        memset(&lp, 0, sizeof(lp));
         lp.prefab_start = load_cached_prefab(pcache, &pcache_n, prefab_dir, cfg.levels[i].prefab_start);
         lp.prefab_mid   = load_cached_prefab(pcache, &pcache_n, prefab_dir, cfg.levels[i].prefab_mid);
         lp.prefab_exit  = load_cached_prefab(pcache, &pcache_n, prefab_dir, cfg.levels[i].prefab_exit);
+        lp.prefab_boss  = load_cached_prefab(pcache, &pcache_n, prefab_dir, cfg.levels[i].prefab_boss);
+        for (ex_i = 0; ex_i < cfg.levels[i].num_extra_prefabs && ex_i < MAX_EXTRA_PREFABS; ex_i++) {
+            const PrefabDef *ep = load_cached_prefab(pcache, &pcache_n, prefab_dir, cfg.levels[i].prefab_extra[ex_i]);
+            if (ep) lp.prefab_extra[lp.num_extra_prefabs++] = ep;
+        }
 
         if (!generator_build_level(&cfg.levels[i], &lp, &levels[i])) {
             fprintf(stderr, "Error: level %d (%s) failed generation constraints after retries.\n",

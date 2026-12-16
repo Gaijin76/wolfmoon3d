@@ -23,6 +23,7 @@ Questo documento raccoglie:
   3. Quando un livello ha un `seed = ...` esplicito nel `.cfg`, viene considerato **[pinned]**: anche rigenerando gli altri livelli con `--random` o `--seed`, quel livello resterà uguale finché non cambi o commenti la sua riga `seed`.
 
 ### Comandi Principali (da `/home/gaijin/wolf4gw/wolfmoon3d`)
+*(In alternativa ai comandi da terminale, nell'editor web su `http://localhost:8765/wolfmoon_editor.html` è presente il menu **`Genera Mappe`** per rigenerare con `w3d_gen`, vedere l'anteprima 2D dei livelli, salvare singole mappe preferite in `tools/saved_maps/*.json` e comporre gli slot dell'editor prima di salvare.)*
 1. **Compilare e rigenerare con i seed fissati in `dungeon_block.cfg` (output in `tools/dungeon_gen/out_test/`):**
    ```bash
    make -C tools/dungeon_gen test
@@ -46,8 +47,8 @@ Questo documento raccoglie:
 ## 2. Regole Già Implementate
 
 ### 2.1 Struttura, Stanze e Corridoi (`generator.c`, `pathfinder.c`)
-* **Griglia e Prefab:** mappe `64x64`; ancoraggio opzionale di prefab `start`, `mid`, `exit` (`prefab_start`, `prefab_mid`, `prefab_exit` via `.w3p`).
-* **Stanze Procedurali:** riempimento con 17 formati rettangolari (incluse stanze `2x2`, `4x4`, medie e grandi, max 2 enormi per piano), distanziate da almeno **2 celle di muro** per evitare pareti condivise tra stanze diverse.
+* **Griglia e Prefab Non Rettangolari (`.w3p` v2):** mappe `64x64`; ancoraggio di prefab con `MASK` non rettangolare (`prefab_start`, `prefab_mid`, `prefab_exit`, `prefab_boss` e lista/chiavi `prefab_extra` in `dungeon_block.cfg`), lasciando libere le celle `MASK == 0` esterne a pareti oblique/diag45 per stanze e corridoi esterni. Supporto multi-socket con priorità `required`, chiusura automatica di eventuali porte opzionali non collegate, fallback chiave per `ROLE KEY` e aggiornamento separato in editor (`Carica @Cursore`, `Pulisci Mostri & Loot in Mask`, `Salva / Aggiorna Prefab (.w3p v2)`).
+* **Stanze Procedurali e Composte (L / T / Croce):** riempimento con 17 formati rettangolari (incluse stanze `2x2`, `4x4`, medie e grandi, max 2 enormi per piano) più fusione controllata per sovrapposizione di ali `4x4..10x6` (`can_merge_rect_into_room`, max 3 parti per stanza, giunzioni `>= 2x2` senza spigoli/fessure da 1 tile), distanziate da almeno **2 celle di muro** da tutte le altre stanze/prefab. Portali, centroidi, porte a battente, pilastri, lampadari, nemici e loot rispettano i confini reali (`room_id`) delle stanze composte.
 * **Grafo Connesso:** albero ricoprente minimo (MST) tra tutte le stanze + fino a 3 loop extra (grado massimo per stanza `<= 3`).
 * **Corridoi `1`-tile con A*:** tutti i corridoi sono larghi 1 cella con **divieto assoluto di blocchi `2x2` di corridoio** e rapporto corridoi >= **25%** rispetto alle celle calpestabili (`expand_corridors_for_ratio`).
 
@@ -61,7 +62,7 @@ Questo documento raccoglie:
   * Ogni porta verticale deve avere muri solidi (`CELL_WALL`) a Nord e Sud e spazio aperto a Est e Ovest (e viceversa per le orizzontali).
   * Sia A* (`breaks_existing_door_jamb`) sia il piazzamento portali/dead-end/portici proteggono sempre gli stipiti; `wolf_validate_level` blocca qualsiasi mappa con stipiti mancanti (`bad_door_jambs > 0`).
 * **Porte a Battente (`swing`):**
-  * Ammesse (anche se chiuse a chiave, quando gestite) purché il battente si apra dentro una stanza (`>= 4x4`, cardine non bloccato da porte o corridoi) oppure su un corridoio **solo se** il corridoio non prosegue perpendicolarmente oltre l'asse della porta e il cardine poggia sul lato chiuso del corridoio.
+  * Ammesse **solo** aprendosi verso l'interno di una stanza con clearance libera almeno `2x2` (cardine non bloccato da porte o imbocchi corridoio; mai aprendosi in corridoi larghi `1`-tile o verso `CELL_CORRIDOR`/`CELL_ARCHWAY`, sia in `generator.c` sia in `IsSwingOpenSideSafe` di `WL_GAME.CPP`).
   * Le stanze servite da almeno una porta a battente in legno ricevono automaticamente muri interni in legno (`WALL_WOOD = 12`).
 
 ### 2.3 Geometria 2.5D, Volte e Colonne (`WL_GAME.CPP`, `WL_DRAW.CPP`)
@@ -101,8 +102,6 @@ Al fondo di ogni corridoio chiuso / vicolo cieco (celle di corridoio circondate 
    * Vasi, macerie, barili, scheletri inerti, mobili o decorazioni ambientali coerenti col tema del livello.
 
 ### 3.2 Altre Idee / Regole in Coda (da discutere e dettagliare)
-* **Stanze Composte (a L / a Croce):** permettere in fase di spawn la sovrapposizione controllata di alcuni rettangoli prima di generare porte e corridoi per ottenere naturalmente stanze a L, T o croce.
-* **Prefab Non Rettangolari & Aggiornabili:** formato/maschera prefab con bounding box non strettamente rettangolare (per permettere stanze esterne lungo pareti oblique/diag45) e salvataggio nominale aggiornabile separatamente con mostri, trappole e loot.
 * **Soglie Speciali (Sbarre, Porte Non Apribili e Trappole):**
   * Switch/flag per porte **mai apribili** e porte con **texture trasparenti a sbarre** (anche con cardine/scorrimento/split).
   * Porte/trappole a lance (es. da *Rise of the Triad* / *Blake Stone*) abbinate a trigger sulle celle pavimento vicine, con individuazione e disarmo variabile per classe (es. Ladro vs occhio fino).

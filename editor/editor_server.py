@@ -11,11 +11,15 @@ import functools
 import http.server
 import json
 import os
+import random
+import re
 import shutil
 import socketserver
 import struct
 import subprocess
 import sys
+import tempfile
+import time
 import urllib.parse
 import zlib
 
@@ -23,11 +27,14 @@ import zlib
 EDITOR_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_ROOT = os.path.dirname(EDITOR_DIR)
 TOOLS_DIR = os.path.join(PROJECT_ROOT, "tools")
+DUNGEON_GEN_DIR = os.path.join(TOOLS_DIR, "dungeon_gen")
+SAVED_MAPS_DIR = os.path.join(TOOLS_DIR, "saved_maps")
 if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
 
 RUNNING_DOSBOX_PROC = None
 ASSET_BANK = None
+CUSTOM_WSL_DIRS = {}
 
 
 def get_asset_bank():
@@ -63,9 +70,28 @@ def find_case_insensitive_file(directory, target_lower):
     return None, None
 
 
+def inspect_game_dir(dir_path, name, full_path_label=""):
+    mh_name, _ = find_case_insensitive_file(dir_path, "maphead.wl6")
+    gm_name, _ = find_case_insensitive_file(dir_path, "gamemaps.wl6")
+    vs_name, _ = find_case_insensitive_file(dir_path, "vswap.wl6")
+    exe_name, _ = find_case_insensitive_file(dir_path, "wolf3d.exe")
+    if not exe_name:
+        exe_name, _ = find_case_insensitive_file(dir_path, "wolf3da.exe")
+    dosbox_bin = shutil.which("dosbox")
+    return {
+        "name": name,
+        "path": dir_path,
+        "label": full_path_label or name,
+        "hasMaps": bool(mh_name and gm_name),
+        "hasVswap": bool(vs_name),
+        "hasExe": bool(exe_name),
+        "exeName": exe_name or "",
+        "canLaunch": bool(mh_name and gm_name and exe_name and dosbox_bin),
+    }
+
+
 def discover_game_subdirs():
     subdirs = []
-    dosbox_bin = shutil.which("dosbox")
     try:
         entries = sorted(os.listdir(PROJECT_ROOT))
     except OSError:
@@ -78,26 +104,28 @@ def discover_game_subdirs():
         full = os.path.join(PROJECT_ROOT, name)
         if not os.path.isdir(full) or name.startswith(".") or name in ("src", "obj", "editor", "tools"):
             continue
-        mh_name, _ = find_case_insensitive_file(full, "maphead.wl6")
-        gm_name, _ = find_case_insensitive_file(full, "gamemaps.wl6")
-        vs_name, _ = find_case_insensitive_file(full, "vswap.wl6")
-        exe_name, _ = find_case_insensitive_file(full, "wolf3d.exe")
-        if not exe_name:
-            exe_name, _ = find_case_insensitive_file(full, "wolf3da.exe")
-        if mh_name and gm_name:
-            subdirs.append({
-                "name": name,
-                "hasMaps": True,
-                "hasVswap": bool(vs_name),
-                "hasExe": bool(exe_name),
-                "exeName": exe_name or "",
-                "canLaunch": bool(exe_name and dosbox_bin),
-            })
+        info = inspect_game_dir(full, name)
+        if info["hasMaps"]:
+            subdirs.append(info)
+
+    for key, dir_path in CUSTOM_WSL_DIRS.items():
+        if os.path.isdir(dir_path):
+            info = inspect_game_dir(dir_path, key, dir_path)
+            if info["hasMaps"]:
+                subdirs.append(info)
     return subdirs
 
 
 def resolve_subdir(rel_name):
-    if not rel_name or "/" in rel_name or "\\" in rel_name or rel_name in (".", ".."):
+    if not rel_name:
+        return None
+    if rel_name in CUSTOM_WSL_DIRS:
+        dir_path = CUSTOM_WSL_DIRS[rel_name]
+        if os.path.isdir(dir_path):
+            info = inspect_game_dir(dir_path, rel_name, dir_path)
+            if info["hasMaps"]:
+                return info, dir_path
+    if "/" in rel_name or "\\" in rel_name or rel_name in (".", ".."):
         return None
     for info in discover_game_subdirs():
         if info["name"] == rel_name:
@@ -197,7 +225,6 @@ class EditorHandler(http.server.SimpleHTTPRequestHandler):
             return
 
         if parsed.path == "/api/prefabs/load":
-            import re
             qs = urllib.parse.parse_qs(parsed.query)
             pname = (qs.get("name") or [""])[0].strip()
             if not re.fullmatch(r"[A-Za-z0-9_-]+", pname):
@@ -209,6 +236,80 @@ class EditorHandler(http.server.SimpleHTTPRequestHandler):
                 return
             content = open(full, "r", encoding="utf-8", errors="ignore").read()
             self.send_json(200, {"ok": True, "name": pname, "content": content})
+            return
+
+        if parsed.path == "/api/saved_maps":
+            os.makedirs(SAVED_MAPS_DIR, exist_ok=True)
+            items = []
+            for fname in sorted(os.listdir(SAVED_MAPS_DIR), key=lambda s: s.lower()):
+                if not fname.lower().endswith(".json"):
+                    continue
+                full = os.path.join(SAVED_MAPS_DIR, fname)
+                if not os.path.isfile(full):
+                    continue
+                info = {"id": fname[:-5], "name": fname[:-5], "seed": "", "savedAt": ""}
+                try:
+                    obj = json.loads(open(full, "r", encoding="utf-8", errors="ignore").read())
+                    info["name"] = str(obj.get("name") or info["id"])
+                    info["seed"] = str(obj.get("seed") or "")
+                    info["savedAt"] = str(obj.get("savedAt") or "")
+                except Exception:
+                    pass
+                items.append(info)
+            self.send_json(200, {"ok": True, "dir": SAVED_MAPS_DIR, "maps": items})
+            return
+
+        if parsed.path == "/api/saved_maps/load":
+            qs = urllib.parse.parse_qs(parsed.query)
+            mid = (qs.get("name") or [""])[0].strip()
+            if not re.fullmatch(r"[A-Za-z0-9_-]+", mid):
+                self.send_json(400, {"ok": False, "error": "Nome mappa salvata non valido"})
+                return
+            full = os.path.join(SAVED_MAPS_DIR, mid + ".json")
+            if not os.path.isfile(full):
+                self.send_json(404, {"ok": False, "error": f"Mappa salvata non trovata: {mid}"})
+                return
+            try:
+                obj = json.loads(open(full, "r", encoding="utf-8", errors="ignore").read())
+            except Exception as exc:
+                self.send_json(500, {"ok": False, "error": f"JSON corrotto: {exc}"})
+                return
+            self.send_json(200, {"ok": True, "id": mid, "map": obj})
+            return
+
+        if parsed.path == "/api/wsl_browse":
+            qs = urllib.parse.parse_qs(parsed.query)
+            req_path = (qs.get("path") or [""])[0].strip()
+            cur = os.path.abspath(os.path.expanduser(req_path)) if req_path else os.path.dirname(PROJECT_ROOT)
+            if not os.path.isdir(cur):
+                cur = PROJECT_ROOT
+            parent = os.path.dirname(cur)
+            dirs = []
+            try:
+                for entry in sorted(os.listdir(cur), key=lambda s: s.lower()):
+                    if entry.startswith("."):
+                        continue
+                    fp = os.path.join(cur, entry)
+                    if os.path.isdir(fp):
+                        d_info = inspect_game_dir(fp, entry, fp)
+                        dirs.append({
+                            "name": entry,
+                            "path": fp,
+                            "hasMaps": d_info["hasMaps"],
+                            "hasExe": d_info["hasExe"],
+                        })
+            except OSError as exc:
+                self.send_json(403, {"ok": False, "error": f"Impossibile leggere {cur}: {exc}"})
+                return
+            cur_info = inspect_game_dir(cur, os.path.basename(cur) or cur, cur)
+            self.send_json(200, {
+                "ok": True,
+                "current": cur,
+                "parent": parent if parent != cur else "",
+                "hasMaps": cur_info["hasMaps"],
+                "hasExe": cur_info["hasExe"],
+                "dirs": dirs,
+            })
             return
 
         if parsed.path == "/api/assets/meta":
@@ -356,7 +457,6 @@ class EditorHandler(http.server.SimpleHTTPRequestHandler):
             return
 
         if parsed.path == "/api/assets/project":
-            import re
             import ambermoon_extract
             action = body.get("action")
             if action == "load_pack":
@@ -431,7 +531,6 @@ class EditorHandler(http.server.SimpleHTTPRequestHandler):
             return
 
         if parsed.path == "/api/prefabs/save":
-            import re
             raw_name = (body.get("name") or "").strip()
             safe = re.sub(r"[^A-Za-z0-9_-]+", "_", raw_name).strip("_")
             if not safe:
@@ -449,6 +548,136 @@ class EditorHandler(http.server.SimpleHTTPRequestHandler):
                 pf.write(content)
             os.replace(tmp, target)
             self.send_json(200, {"ok": True, "id": safe, "path": target})
+            return
+
+        if parsed.path == "/api/generate":
+            gen_bin = os.path.join(DUNGEON_GEN_DIR, "w3d_gen")
+            if not os.path.isfile(gen_bin):
+                self.send_json(500, {"ok": False, "error": "Eseguibile w3d_gen non trovato in tools/dungeon_gen/"})
+                return
+            raw_seed = body.get("seed")
+            seed_val = None
+            if raw_seed is not None and str(raw_seed).strip() != "":
+                try:
+                    seed_val = int(str(raw_seed).strip(), 0) & 0xFFFFFFFF
+                    if seed_val == 0:
+                        seed_val = 1
+                except ValueError:
+                    self.send_json(400, {"ok": False, "error": f"Seed non valido: {raw_seed}"})
+                    return
+            else:
+                seed_val = random.randint(1, 0xFFFFFFFF)
+
+            try:
+                with tempfile.TemporaryDirectory(prefix="wm_gen_") as tmpdir:
+                    cmd = [
+                        gen_bin,
+                        "--cfg", "data/dungeon_block.cfg",
+                        "--prefab-dir", "..",
+                        "--out", tmpdir,
+                        "--seed", str(seed_val),
+                    ]
+                    proc = subprocess.run(
+                        cmd,
+                        cwd=DUNGEON_GEN_DIR,
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.STDOUT,
+                        text=True,
+                        timeout=30,
+                    )
+                    if proc.returncode != 0:
+                        self.send_json(500, {"ok": False, "error": f"Generatore fallito (exit {proc.returncode}): {proc.stdout}"})
+                        return
+
+                    mh_bytes = open(os.path.join(tmpdir, "MAPHEAD.WL6"), "rb").read()
+                    gm_bytes = open(os.path.join(tmpdir, "GAMEMAPS.WL6"), "rb").read()
+                    wt_path = os.path.join(tmpdir, "WMTEX.WL6")
+                    wt_bytes = open(wt_path, "rb").read() if os.path.isfile(wt_path) else b""
+
+                    level_seeds = []
+                    for m in re.finditer(r"Level\s+(\d+)\s+\[([^\]]*)\]\s+seed=(0x[0-9A-Fa-f]+)", proc.stdout):
+                        level_seeds.append({
+                            "index": int(m.group(1)) - 1,
+                            "name": m.group(2),
+                            "seed": m.group(3),
+                        })
+
+                    self.send_json(200, {
+                        "ok": True,
+                        "seed": f"0x{seed_val:08X}",
+                        "seedDec": seed_val,
+                        "levelSeeds": level_seeds,
+                        "log": proc.stdout,
+                        "mapheadB64": base64.b64encode(mh_bytes).decode("ascii"),
+                        "gamemapsB64": base64.b64encode(gm_bytes).decode("ascii"),
+                        "wmtexB64": base64.b64encode(wt_bytes).decode("ascii") if wt_bytes else "",
+                    })
+            except Exception as exc:
+                self.send_json(500, {"ok": False, "error": f"Errore esecuzione w3d_gen: {exc}"})
+            return
+
+        if parsed.path == "/api/saved_maps/save":
+            raw_id = (body.get("id") or body.get("name") or "").strip()
+            safe = re.sub(r"[^A-Za-z0-9_-]+", "_", raw_id).strip("_")
+            if not safe:
+                safe = f"map_{int(time.time())}"
+            map_obj = body.get("map")
+            if not isinstance(map_obj, dict) or not isinstance(map_obj.get("p0"), list) or len(map_obj["p0"]) != 4096:
+                self.send_json(400, {"ok": False, "error": "Payload mappa non valido (attesi 4096 tile)"})
+                return
+            os.makedirs(SAVED_MAPS_DIR, exist_ok=True)
+            map_obj["savedAt"] = time.strftime("%Y-%m-%d %H:%M:%S")
+            if body.get("seed"):
+                map_obj["seed"] = str(body["seed"])
+            target = os.path.join(SAVED_MAPS_DIR, safe + ".json")
+            tmp = target + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as mf:
+                json.dump(map_obj, mf)
+            os.replace(tmp, target)
+            self.send_json(200, {"ok": True, "id": safe, "path": target})
+            return
+
+        if parsed.path == "/api/saved_maps/delete":
+            mid = (body.get("id") or "").strip()
+            if not re.fullmatch(r"[A-Za-z0-9_-]+", mid):
+                self.send_json(400, {"ok": False, "error": "ID mappa salvata non valido"})
+                return
+            target = os.path.join(SAVED_MAPS_DIR, mid + ".json")
+            if os.path.isfile(target):
+                os.remove(target)
+            self.send_json(200, {"ok": True, "id": mid})
+            return
+
+        if parsed.path == "/api/wsl_select":
+            raw_path = (body.get("path") or "").strip()
+            target_dir = os.path.abspath(os.path.expanduser(raw_path))
+            if not os.path.isdir(target_dir):
+                self.send_json(400, {"ok": False, "error": f"Cartella WSL inesistente: {target_dir}"})
+                return
+            probe = inspect_game_dir(target_dir, "custom", target_dir)
+            if not probe["hasMaps"]:
+                self.send_json(400, {"ok": False, "error": f"La cartella non contiene MAPHEAD.WL6 e GAMEMAPS.WL6: {target_dir}"})
+                return
+            existing_key = None
+            for k, v in CUSTOM_WSL_DIRS.items():
+                if os.path.abspath(v) == target_dir:
+                    existing_key = k
+                    break
+            if not existing_key:
+                base = re.sub(r"[^A-Za-z0-9_-]+", "_", os.path.basename(target_dir) or "wsl").strip("_") or "wsl"
+                existing_key = f"wsl_{base}"
+                suffix = 2
+                while existing_key in CUSTOM_WSL_DIRS:
+                    existing_key = f"wsl_{base}_{suffix}"
+                    suffix += 1
+                CUSTOM_WSL_DIRS[existing_key] = target_dir
+            subdirs = discover_game_subdirs()
+            self.send_json(200, {
+                "ok": True,
+                "selectedName": existing_key,
+                "path": target_dir,
+                "gameSubdirs": subdirs,
+            })
             return
 
         if parsed.path == "/api/launch":
@@ -486,8 +715,15 @@ class EditorHandler(http.server.SimpleHTTPRequestHandler):
                 cwd = PROJECT_ROOT
             else:
                 exe = info["exeName"] or "WOLF3D.EXE"
-                cmd = ["dosbox", "-c", f"mount w {dir_path}", "-c", "w:", "-c", exe]
+                if os.path.isfile(dosbox_conf):
+                    cmd = ["dosbox", "-conf", dosbox_conf, "-noautoexec", "-c", f"mount w {dir_path}", "-c", "w:", "-c", exe]
+                else:
+                    cmd = ["dosbox", "-c", f"mount w {dir_path}", "-c", "w:", "-c", exe]
                 cwd = PROJECT_ROOT
+
+            launch_env = os.environ.copy()
+            launch_env["vblank_mode"] = "0"
+            launch_env["__GL_SYNC_TO_VBLANK"] = "0"
 
             log_path = "/tmp/wolfmoon_dosbox.log"
             log_file = open(log_path, "wb")
@@ -495,6 +731,7 @@ class EditorHandler(http.server.SimpleHTTPRequestHandler):
                 RUNNING_DOSBOX_PROC = subprocess.Popen(
                     cmd,
                     cwd=cwd,
+                    env=launch_env,
                     stdout=log_file,
                     stderr=subprocess.STDOUT,
                     start_new_session=True,

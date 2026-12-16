@@ -12,4 +12,4 @@ if [ ! -f "$PROJECT_DIR/game/WOLF3DA.EXE" ]; then
 fi
 
 cd "$PROJECT_DIR"
-dosbox -conf "$PROJECT_DIR/dosbox.conf"
+vblank_mode=0 __GL_SYNC_TO_VBLANK=0 dosbox -conf "$PROJECT_DIR/dosbox.conf"

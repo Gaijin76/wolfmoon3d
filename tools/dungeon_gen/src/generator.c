@@ -101,7 +101,7 @@ static int can_place_prefab(const DungeonLevelIR *lvl, const PrefabDef *pf, int 
         if (!sk->required) continue;
         if (ox < 1 || ox >= MAPSIZE - 1 || oy < 1 || oy >= MAPSIZE - 1) return 0;
         if (ox2 < 1 || ox2 >= MAPSIZE - 1 || oy2 < 1 || oy2 >= MAPSIZE - 1) return 0;
-        if (lvl->cells[oy][ox].lock_mask) return 0;
+        if (lvl->cells[oy][ox].lock_mask || lvl->cells[oy2][ox2].lock_mask) return 0;
     }
 
     if (min_dist_to_start > 0 && start_cx >= 0) {
@@ -202,8 +202,31 @@ static int stamp_prefab(DungeonLevelIR *lvl, GenContext *ctx, const PrefabDef *p
     rn->floor_tiles = (u16)open_cnt;
     lvl->room_floor_tiles += open_cnt;
     if (open_cnt > 0) {
-        rn->cx = (s16)(sum_x / open_cnt);
-        rn->cy = (s16)(sum_y / open_cnt);
+        int avg_x = sum_x / open_cnt;
+        int avg_y = sum_y / open_cnt;
+        int best_x = avg_x, best_y = avg_y, best_d2 = 0x7FFFFFFF;
+        for (ly = 0; ly < pf->h; ly++) {
+            for (lx = 0; lx < pf->w; lx++) {
+                const MapCellIR *mc;
+                u16 bp, oid;
+                int d2;
+                wx = bx + lx;
+                wy = by + ly;
+                mc = &lvl->cells[wy][wx];
+                if (mc->room_id != rid || mc->cell_type != CELL_PREFAB) continue;
+                bp = mc->p0 & 0xFFu;
+                oid = (mc->p1 & TAG_HEIGHT_BIT) ? (u16)(mc->p1 & 0x01FFu) : 0;
+                if (bp < AREATILE || (oid >= OID_DIAG45_NW && oid <= OID_DIAG45_SE)) continue;
+                d2 = (wx - avg_x) * (wx - avg_x) + (wy - avg_y) * (wy - avg_y);
+                if (d2 < best_d2) {
+                    best_d2 = d2;
+                    best_x = wx;
+                    best_y = wy;
+                }
+            }
+        }
+        rn->cx = (s16)best_x;
+        rn->cy = (s16)best_y;
     } else {
         rn->cx = (s16)(bx + pf->w / 2);
         rn->cy = (s16)(by + pf->h / 2);
@@ -271,6 +294,7 @@ static int add_rect_room(DungeonLevelIR *lvl, int rx0, int ry0, int rw, int rh, 
     rn->role = ROLE_GENERIC;
     rn->is_prefab = 0;
     rn->is_huge = is_huge;
+    rn->part_count = 1;
     rn->x0 = (s16)rx0;
     rn->y0 = (s16)ry0;
     rn->w = (s16)rw;
@@ -293,13 +317,204 @@ static int add_rect_room(DungeonLevelIR *lvl, int rx0, int ry0, int rw, int rh, 
     return rid;
 }
 
+static int cell_would_belong_to_room(const DungeonLevelIR *lvl, int rid,
+                                     int rx0, int ry0, int rw, int rh, int x, int y) {
+    if (x >= rx0 && x < rx0 + rw && y >= ry0 && y < ry0 + rh) return 1;
+    if (x >= 0 && x < MAPSIZE && y >= 0 && y < MAPSIZE) {
+        if (lvl->cells[y][x].cell_type == CELL_ROOM_FLOOR && lvl->cells[y][x].room_id == rid) return 1;
+    }
+    return 0;
+}
+
+static int can_merge_rect_into_room(const DungeonLevelIR *lvl, int rid, int rx0, int ry0, int rw, int rh) {
+    const RoomNode *rn;
+    int x, y;
+    int new_cells = 0, overlap_cells = 0, has_2x2_overlap = 0;
+    int bx0, by0, bx1, by1;
+
+    if (rid < 0 || rid >= lvl->num_rooms) return 0;
+    rn = &lvl->rooms[rid];
+    if (rn->is_prefab || rn->is_huge || rn->part_count >= 3 || rn->w < 4 || rn->h < 4) return 0;
+    if (rn->floor_tiles >= 130) return 0;
+    if (rx0 < 2 || ry0 < 2 || rx0 + rw > MAPSIZE - 2 || ry0 + rh > MAPSIZE - 2) return 0;
+
+    /* For 2-part merges, enforce clean flush alignment (0) or >= 2-tile step so L/T/Cross faces stay crisp */
+    if (rn->part_count == 1) {
+        int dx0 = abs(rx0 - rn->x0);
+        int dx1 = abs((rx0 + rw) - (rn->x0 + rn->w));
+        int dy0 = abs(ry0 - rn->y0);
+        int dy1 = abs((ry0 + rh) - (rn->y0 + rn->h));
+        if (dx0 == 1 || dx1 == 1 || dy0 == 1 || dy1 == 1) return 0;
+    }
+
+    /* Must stay >= 2 wall tiles clear of all OTHER rooms and prefabs */
+    for (y = ry0 - 2; y <= ry0 + rh + 1; y++) {
+        if (y < 1 || y > MAPSIZE - 2) continue;
+        for (x = rx0 - 2; x <= rx0 + rw + 1; x++) {
+            const MapCellIR *c;
+            if (x < 1 || x > MAPSIZE - 2) continue;
+            c = &lvl->cells[y][x];
+            if (c->lock_mask) return 0;
+            if ((c->cell_type != CELL_WALL || c->room_id >= 0) && c->room_id != rid) return 0;
+        }
+    }
+
+    /* Count new floor vs overlap and require >= 2x2 continuous junction */
+    for (y = ry0; y < ry0 + rh; y++) {
+        for (x = rx0; x < rx0 + rw; x++) {
+            const MapCellIR *c = &lvl->cells[y][x];
+            if (c->cell_type == CELL_ROOM_FLOOR && c->room_id == rid) overlap_cells++;
+            else if (c->cell_type == CELL_WALL) new_cells++;
+            else return 0;
+        }
+    }
+    if (new_cells < 6 || overlap_cells < 4) return 0;
+
+    for (y = ry0; y < ry0 + rh - 1 && !has_2x2_overlap; y++) {
+        for (x = rx0; x < rx0 + rw - 1; x++) {
+            if (lvl->cells[y][x].cell_type == CELL_ROOM_FLOOR && lvl->cells[y][x].room_id == rid &&
+                lvl->cells[y][x + 1].cell_type == CELL_ROOM_FLOOR && lvl->cells[y][x + 1].room_id == rid &&
+                lvl->cells[y + 1][x].cell_type == CELL_ROOM_FLOOR && lvl->cells[y + 1][x].room_id == rid &&
+                lvl->cells[y + 1][x + 1].cell_type == CELL_ROOM_FLOOR && lvl->cells[y + 1][x + 1].room_id == rid) {
+                has_2x2_overlap = 1;
+                break;
+            }
+        }
+    }
+    if (!has_2x2_overlap) return 0;
+
+    /* Forbid 1-tile wall slivers/pockets or 1-tile floor juts inside merged bounding box */
+    bx0 = (rx0 < rn->x0) ? rx0 : rn->x0;
+    by0 = (ry0 < rn->y0) ? ry0 : rn->y0;
+    bx1 = ((rx0 + rw) > (rn->x0 + rn->w)) ? (rx0 + rw) : (rn->x0 + rn->w);
+    by1 = ((ry0 + rh) > (rn->y0 + rn->h)) ? (ry0 + rh) : (rn->y0 + rn->h);
+
+    for (y = by0 - 1; y <= by1; y++) {
+        for (x = bx0 - 1; x <= bx1; x++) {
+            int in_r = cell_would_belong_to_room(lvl, rid, rx0, ry0, rw, rh, x, y);
+            int n_in = cell_would_belong_to_room(lvl, rid, rx0, ry0, rw, rh, x, y - 1);
+            int s_in = cell_would_belong_to_room(lvl, rid, rx0, ry0, rw, rh, x, y + 1);
+            int w_in = cell_would_belong_to_room(lvl, rid, rx0, ry0, rw, rh, x - 1, y);
+            int e_in = cell_would_belong_to_room(lvl, rid, rx0, ry0, rw, rh, x + 1, y);
+            if (in_r) {
+                if ((!w_in && !e_in) || (!n_in && !s_in)) return 0;
+            } else {
+                if ((w_in && e_in) || (n_in && s_in)) return 0;
+            }
+        }
+    }
+    return 1;
+}
+
+static void merge_rect_into_room(DungeonLevelIR *lvl, int rid, int rx0, int ry0, int rw, int rh) {
+    RoomNode *rn = &lvl->rooms[rid];
+    int x, y, added = 0;
+    int min_x = MAPSIZE, min_y = MAPSIZE, max_x = -1, max_y = -1;
+    int sum_x = 0, sum_y = 0, cnt = 0;
+    int bx0, by0, bx1, by1;
+
+    for (y = ry0; y < ry0 + rh; y++) {
+        for (x = rx0; x < rx0 + rw; x++) {
+            MapCellIR *c = &lvl->cells[y][x];
+            if (c->cell_type != CELL_ROOM_FLOOR || c->room_id != rid) {
+                c->cell_type = CELL_ROOM_FLOOR;
+                c->room_id = (s16)rid;
+                c->p0 = AREATILE;
+                added++;
+            }
+        }
+    }
+    rn->part_count++;
+    rn->floor_tiles = (u16)(rn->floor_tiles + added);
+    lvl->room_floor_tiles += added;
+
+    bx0 = (rx0 < rn->x0) ? rx0 : rn->x0;
+    by0 = (ry0 < rn->y0) ? ry0 : rn->y0;
+    bx1 = ((rx0 + rw) > (rn->x0 + rn->w)) ? (rx0 + rw) : (rn->x0 + rn->w);
+    by1 = ((ry0 + rh) > (rn->y0 + rn->h)) ? (ry0 + rh) : (rn->y0 + rn->h);
+
+    for (y = by0; y < by1; y++) {
+        for (x = bx0; x < bx1; x++) {
+            if (lvl->cells[y][x].cell_type == CELL_ROOM_FLOOR && lvl->cells[y][x].room_id == rid) {
+                if (x < min_x) min_x = x;
+                if (x > max_x) max_x = x;
+                if (y < min_y) min_y = y;
+                if (y > max_y) max_y = y;
+                sum_x += x;
+                sum_y += y;
+                cnt++;
+            }
+        }
+    }
+    if (cnt > 0) {
+        int avg_x = sum_x / cnt, avg_y = sum_y / cnt;
+        int best_x = avg_x, best_y = avg_y, best_d2 = 0x7FFFFFFF;
+        rn->x0 = (s16)min_x;
+        rn->y0 = (s16)min_y;
+        rn->w = (s16)(max_x - min_x + 1);
+        rn->h = (s16)(max_y - min_y + 1);
+        for (y = min_y; y <= max_y; y++) {
+            for (x = min_x; x <= max_x; x++) {
+                if (lvl->cells[y][x].cell_type == CELL_ROOM_FLOOR && lvl->cells[y][x].room_id == rid) {
+                    int d2 = (x - avg_x) * (x - avg_x) + (y - avg_y) * (y - avg_y);
+                    if (d2 < best_d2) {
+                        best_d2 = d2;
+                        best_x = x;
+                        best_y = y;
+                    }
+                }
+            }
+        }
+        rn->cx = (s16)best_x;
+        rn->cy = (s16)best_y;
+    }
+}
+
 static void place_procedural_rooms(DungeonLevelIR *lvl, const LevelConfig *cfg, u32 *rng) {
     int target = cfg->target_room_area > 0 ? cfg->target_room_area : 1450;
     int fails = 0;
+    int composite_merges = 0;
 
     while (lvl->room_floor_tiles < target && lvl->num_rooms < MAX_ROOMS - 2 && fails < 450) {
         int idx, rw, rh, rx0, ry0;
         u8 huge;
+        int try_composite = 0;
+
+        if (fails <= 220 && composite_merges < 6 && lvl->num_rooms >= 2 && (rng_next(rng) % 100) < 35) {
+            try_composite = 1;
+        }
+
+        if (try_composite) {
+            /* Wing sizes (4x4..10x6) that overlap existing rooms cleanly into L, T, or Cross shapes */
+            static const int wing_pool[9] = { 1, 5, 6, 7, 8, 9, 10, 11, 12 };
+            int target_rid = rng_range(rng, 0, lvl->num_rooms - 1);
+            const RoomNode *trn = &lvl->rooms[target_rid];
+            if (!trn->is_prefab && !trn->is_huge && trn->w >= 4 && trn->h >= 4 && trn->part_count < 3) {
+                int lo_x, hi_x, lo_y, hi_y;
+                idx = wing_pool[rng_range(rng, 0, 8)];
+                rw = k_room_sizes[idx].w;
+                rh = k_room_sizes[idx].h;
+                lo_x = trn->x0 - rw + 2;
+                hi_x = trn->x0 + trn->w - 2;
+                lo_y = trn->y0 - rh + 2;
+                hi_y = trn->y0 + trn->h - 2;
+                if (lo_x < 2) lo_x = 2;
+                if (lo_y < 2) lo_y = 2;
+                if (hi_x > MAPSIZE - 2 - rw) hi_x = MAPSIZE - 2 - rw;
+                if (hi_y > MAPSIZE - 2 - rh) hi_y = MAPSIZE - 2 - rh;
+                if (lo_x <= hi_x && lo_y <= hi_y) {
+                    rx0 = rng_range(rng, lo_x, hi_x);
+                    ry0 = rng_range(rng, lo_y, hi_y);
+                    if (can_merge_rect_into_room(lvl, target_rid, rx0, ry0, rw, rh)) {
+                        merge_rect_into_room(lvl, target_rid, rx0, ry0, rw, rh);
+                        composite_merges++;
+                        fails = 0;
+                        continue;
+                    }
+                }
+            }
+        }
+
         if (fails > 220) {
             /* Late packing phase: bias toward small/medium rooms (2x2, 4x4, 4x6, 6x4, 4x8, 8x4, 6x8, 8x6) */
             static const int small_pool[8] = { 0, 1, 5, 6, 7, 8, 9, 10 };
@@ -440,6 +655,8 @@ typedef struct {
     int sock_idx;
 } PortalCandidate;
 
+static int door_too_close_on_wall(const DungeonLevelIR *lvl, int x, int y);
+
 static int would_break_neighbor_door_jamb(const DungeonLevelIR *lvl, int x, int y) {
     static const int dx[4] = { 0, 1, 0, -1 };
     static const int dy[4] = { -1, 0, 1, 0 };
@@ -458,15 +675,21 @@ static int would_break_neighbor_door_jamb(const DungeonLevelIR *lvl, int x, int 
     return 0;
 }
 
+static int cell_is_solid_wall(const MapCellIR *c) {
+    if (c->cell_type == CELL_WALL) return 1;
+    if (c->cell_type == CELL_PREFAB && (c->p0 & 0xFFu) >= 1 && (c->p0 & 0xFFu) <= 63) return 1;
+    return 0;
+}
+
 static int door_jambs_intact(const DungeonLevelIR *lvl, int x, int y, u16 door_p0) {
     int is_vert = ((door_p0 & 1) == 0);
     if (x < 1 || x >= MAPSIZE - 1 || y < 1 || y >= MAPSIZE - 1) return 0;
     if (is_vert) {
-        return (lvl->cells[y - 1][x].cell_type == CELL_WALL &&
-                lvl->cells[y + 1][x].cell_type == CELL_WALL);
+        return (cell_is_solid_wall(&lvl->cells[y - 1][x]) &&
+                cell_is_solid_wall(&lvl->cells[y + 1][x]));
     }
-    return (lvl->cells[y][x - 1].cell_type == CELL_WALL &&
-            lvl->cells[y][x + 1].cell_type == CELL_WALL);
+    return (cell_is_solid_wall(&lvl->cells[y][x - 1]) &&
+            cell_is_solid_wall(&lvl->cells[y][x + 1]));
 }
 
 static int pick_room_portals(const DungeonLevelIR *lvl, const GenContext *ctx, int u, int v,
@@ -480,109 +703,186 @@ static int pick_room_portals(const DungeonLevelIR *lvl, const GenContext *ctx, i
     if (ru->is_prefab && ctx->pinfo[u].def) {
         const PrefabDef *pf = ctx->pinfo[u].def;
         int bx = ctx->pinfo[u].bx, by = ctx->pinfo[u].by;
-        int i, pass;
-        for (pass = 0; pass < 2 && count < max_out; pass++) {
-            int best_i = -1, best_d = 0x7FFFFFFF;
-            for (i = 0; i < pf->num_sockets; i++) {
-                const PrefabSocket *sk = &pf->sockets[i];
-                int wx = bx + sk->lx;
-                int wy = by + sk->ly;
-                int ox = wx + dx[sk->dir];
-                int oy = wy + dy[sk->dir];
-                int d;
-                if (pass == 0 && ctx->pinfo[u].socket_used[i]) continue;
-                if (ox < 1 || ox >= MAPSIZE - 1 || oy < 1 || oy >= MAPSIZE - 1) continue;
-                if (lvl->cells[oy][ox].lock_mask) continue;
-                d = abs(ox - rv->cx) + abs(oy - rv->cy);
-                if (d < best_d) {
-                    best_d = d;
-                    best_i = i;
+        typedef struct { PortalCandidate pc; int tier; int dist; } PrefabCand;
+        PrefabCand cands[MAX_PREFAB_SOCKETS];
+        int nc = 0, i, j;
+
+        for (i = 0; i < pf->num_sockets; i++) {
+            const PrefabSocket *sk = &pf->sockets[i];
+            int wx = bx + sk->lx;
+            int wy = by + sk->ly;
+            int ox = wx + dx[sk->dir];
+            int oy = wy + dy[sk->dir];
+            int tier;
+            if (ox < 1 || ox >= MAPSIZE - 1 || oy < 1 || oy >= MAPSIZE - 1) continue;
+            if (lvl->cells[oy][ox].lock_mask) continue;
+            if (lvl->cells[oy][ox].cell_type == CELL_ROOM_FLOOR && lvl->cells[oy][ox].room_id != v) continue;
+            if (lvl->cells[wy][wx].cell_type == CELL_DOOR &&
+                !door_jambs_intact(lvl, wx, wy, lvl->cells[wy][wx].p0)) continue;
+            if (!ctx->pinfo[u].socket_used[i]) {
+                tier = sk->required ? 0 : 1;
+            } else {
+                tier = 2;
+            }
+            cands[nc].pc.wall_x = wx;
+            cands[nc].pc.wall_y = wy;
+            cands[nc].pc.out_x = ox;
+            cands[nc].pc.out_y = oy;
+            cands[nc].pc.dir = sk->dir;
+            cands[nc].pc.sock_idx = i;
+            cands[nc].tier = tier;
+            cands[nc].dist = abs(ox - rv->cx) + abs(oy - rv->cy);
+            nc++;
+        }
+        for (i = 0; i < nc - 1; i++) {
+            for (j = i + 1; j < nc; j++) {
+                if (cands[j].tier < cands[i].tier ||
+                    (cands[j].tier == cands[i].tier && cands[j].dist < cands[i].dist)) {
+                    PrefabCand tmp = cands[i];
+                    cands[i] = cands[j];
+                    cands[j] = tmp;
                 }
             }
-            if (best_i >= 0) {
-                const PrefabSocket *sk = &pf->sockets[best_i];
-                out_list[count].wall_x = bx + sk->lx;
-                out_list[count].wall_y = by + sk->ly;
-                out_list[count].out_x = out_list[count].wall_x + dx[sk->dir];
-                out_list[count].out_y = out_list[count].wall_y + dy[sk->dir];
-                out_list[count].dir = sk->dir;
-                out_list[count].sock_idx = best_i;
-                count++;
-                break;
-            }
+        }
+        for (i = 0; i < nc && count < max_out; i++) {
+            out_list[count++] = cands[i].pc;
         }
         return count;
     }
 
-    /* Procedural rectangular room: rank 4 faces toward target room, avoiding crowded doors on same wall */
+    /* Procedural room (rectangular or composite L/T/Cross): scan boundary wall segments */
     {
-        int ddx = rv->cx - ru->cx;
-        int ddy = rv->cy - ru->cy;
-        int order[4];
-        int i, pass;
-        if (abs(ddx) >= abs(ddy)) {
-            order[0] = (ddx >= 0) ? DIR_E : DIR_W;
-            order[1] = (ddy >= 0) ? DIR_S : DIR_N;
-            order[2] = (ddy >= 0) ? DIR_N : DIR_S;
-            order[3] = (ddx >= 0) ? DIR_W : DIR_E;
-        } else {
-            order[0] = (ddy >= 0) ? DIR_S : DIR_N;
-            order[1] = (ddx >= 0) ? DIR_E : DIR_W;
-            order[2] = (ddx >= 0) ? DIR_W : DIR_E;
-            order[3] = (ddy >= 0) ? DIR_N : DIR_S;
-        }
+        typedef struct { PortalCandidate pc; int score; } ProcCand;
+        static ProcCand cands[512];
+        int nc = 0;
+        int pass;
+        int x0 = (ru->x0 > 1) ? (ru->x0 - 1) : 1;
+        int y0 = (ru->y0 > 1) ? (ru->y0 - 1) : 1;
+        int x1 = (ru->x0 + ru->w < MAPSIZE - 1) ? (ru->x0 + ru->w) : (MAPSIZE - 2);
+        int y1 = (ru->y0 + ru->h < MAPSIZE - 1) ? (ru->y0 + ru->h) : (MAPSIZE - 2);
+
         for (pass = 0; pass < 2 && count < max_out; pass++) {
-            for (i = 0; i < 4 && count < max_out; i++) {
-                int dir = order[i];
-                int wx = ru->cx, wy = ru->cy;
-                int ox, oy, near_door = 0, k;
-                if (dir == DIR_N) { wx = ru->x0 + ru->w / 2; wy = ru->y0 - 1; }
-                else if (dir == DIR_S) { wx = ru->x0 + ru->w / 2; wy = ru->y0 + ru->h; }
-                else if (dir == DIR_W) { wx = ru->x0 - 1; wy = ru->y0 + ru->h / 2; }
-                else { wx = ru->x0 + ru->w; wy = ru->y0 + ru->h / 2; }
+            int wx, wy, i, j;
+            u8 dir_taken[4];
+            memset(dir_taken, 0, sizeof(dir_taken));
+            nc = 0;
 
-                ox = wx + dx[dir];
-                oy = wy + dy[dir];
-                if (wx < 1 || wx >= MAPSIZE - 1 || wy < 1 || wy >= MAPSIZE - 1) continue;
-                if (ox < 1 || ox >= MAPSIZE - 1 || oy < 1 || oy >= MAPSIZE - 1) continue;
-                if (lvl->cells[wy][wx].lock_mask || lvl->cells[oy][ox].lock_mask) continue;
-                if (lvl->cells[oy][ox].cell_type == CELL_ROOM_FLOOR && lvl->cells[oy][ox].room_id != v) continue;
-                if (!door_jambs_intact(lvl, wx, wy, (dir == DIR_E || dir == DIR_W) ? DOOR_VERT : DOOR_HORIZ)) continue;
-                if (lvl->cells[oy][ox].cell_type == CELL_WALL && would_break_neighbor_door_jamb(lvl, ox, oy)) continue;
+            for (wy = y0; wy <= y1; wy++) {
+                for (wx = x0; wx <= x1; wx++) {
+                    int d, ru_adj = 0, out_dir = -1, ox, oy;
+                    int same_ru_out_adj = 0, tx, ty, s_pos = 0, s_neg = 0, k;
+                    int near_door = 0;
+                    u16 dp0;
 
-                if (pass == 0) {
-                    /* Avoid placing a second door close by along the same room wall */
-                    int span = (dir == DIR_N || dir == DIR_S) ? ru->w : ru->h;
-                    int x0c = (dir == DIR_N || dir == DIR_S) ? (ru->x0) : wx;
-                    int x1c = (dir == DIR_N || dir == DIR_S) ? (ru->x0 + ru->w - 1) : wx;
-                    int y0c = (dir == DIR_W || dir == DIR_E) ? (ru->y0) : wy;
-                    int y1c = (dir == DIR_W || dir == DIR_E) ? (ru->y0 + ru->h - 1) : wy;
-                    int xx, yy;
-                    for (yy = y0c; yy <= y1c && !near_door; yy++) {
-                        for (xx = x0c; xx <= x1c; xx++) {
-                            u8 ct = lvl->cells[yy][xx].cell_type;
-                            if ((ct == CELL_DOOR || ct == CELL_ARCHWAY || ct == CELL_ELEVATOR) &&
-                                (span < 10 || (abs(xx - wx) + abs(yy - wy)) <= 3)) {
-                                near_door = 1;
-                                break;
-                            }
+                    if (lvl->cells[wy][wx].cell_type != CELL_WALL || lvl->cells[wy][wx].lock_mask) continue;
+
+                    for (d = 0; d < 4; d++) {
+                        int bx = wx - dx[d], by = wy - dy[d];
+                        if (bx >= 0 && bx < MAPSIZE && by >= 0 && by < MAPSIZE &&
+                            lvl->cells[by][bx].cell_type == CELL_ROOM_FLOOR &&
+                            lvl->cells[by][bx].room_id == u) {
+                            ru_adj++;
+                            out_dir = d;
                         }
                     }
+                    if (ru_adj != 1 || out_dir < 0) continue;
+
+                    ox = wx + dx[out_dir];
+                    oy = wy + dy[out_dir];
+                    if (ox < 1 || ox >= MAPSIZE - 1 || oy < 1 || oy >= MAPSIZE - 1) continue;
+                    if (lvl->cells[oy][ox].lock_mask) continue;
+                    if (lvl->cells[oy][ox].cell_type == CELL_ROOM_FLOOR) {
+                        if (lvl->cells[oy][ox].room_id != v) continue;
+                    }
+                    /* Ensure outside cell (ox, oy) does not touch another arm of room u */
+                    for (d = 0; d < 4; d++) {
+                        int nx = ox + dx[d], ny = oy + dy[d];
+                        if (nx == wx && ny == wy) continue;
+                        if (nx >= 0 && nx < MAPSIZE && ny >= 0 && ny < MAPSIZE &&
+                            lvl->cells[ny][nx].cell_type == CELL_ROOM_FLOOR &&
+                            lvl->cells[ny][nx].room_id == u) {
+                            same_ru_out_adj = 1;
+                            break;
+                        }
+                    }
+                    if (same_ru_out_adj) continue;
+
+                    dp0 = (out_dir == DIR_E || out_dir == DIR_W) ? DOOR_VERT : DOOR_HORIZ;
+                    if (!door_jambs_intact(lvl, wx, wy, dp0)) continue;
+                    if (lvl->cells[oy][ox].cell_type == CELL_WALL && would_break_neighbor_door_jamb(lvl, ox, oy)) continue;
+                    if (door_too_close_on_wall(lvl, wx, wy)) continue;
+
+                    tx = dy[out_dir];
+                    ty = -dx[out_dir];
+                    for (k = 1; k <= 10; k++) {
+                        int cx = wx + tx * k, cy = wy + ty * k;
+                        int fx = cx - dx[out_dir], fy = cy - dy[out_dir];
+                        if (cx < 1 || cx >= MAPSIZE - 1 || cy < 1 || cy >= MAPSIZE - 1) break;
+                        if (lvl->cells[cy][cx].cell_type != CELL_WALL &&
+                            lvl->cells[cy][cx].cell_type != CELL_DOOR &&
+                            lvl->cells[cy][cx].cell_type != CELL_ARCHWAY) break;
+                        if (lvl->cells[fy][fx].cell_type != CELL_ROOM_FLOOR || lvl->cells[fy][fx].room_id != u) break;
+                        if (pass == 0 && lvl->cells[cy][cx].cell_type != CELL_WALL && k <= 4) { near_door = 1; break; }
+                        s_pos++;
+                    }
+                    for (k = 1; k <= 10 && !near_door; k++) {
+                        int cx = wx - tx * k, cy = wy - ty * k;
+                        int fx = cx - dx[out_dir], fy = cy - dy[out_dir];
+                        if (cx < 1 || cx >= MAPSIZE - 1 || cy < 1 || cy >= MAPSIZE - 1) break;
+                        if (lvl->cells[cy][cx].cell_type != CELL_WALL &&
+                            lvl->cells[cy][cx].cell_type != CELL_DOOR &&
+                            lvl->cells[cy][cx].cell_type != CELL_ARCHWAY) break;
+                        if (lvl->cells[fy][fx].cell_type != CELL_ROOM_FLOOR || lvl->cells[fy][fx].room_id != u) break;
+                        if (pass == 0 && lvl->cells[cy][cx].cell_type != CELL_WALL && k <= 4) { near_door = 1; break; }
+                        s_neg++;
+                    }
                     if (near_door) continue;
-                }
 
-                for (k = 0; k < count; k++) {
-                    if (out_list[k].wall_x == wx && out_list[k].wall_y == wy) { near_door = 1; break; }
+                    if (nc < 512) {
+                        cands[nc].pc.wall_x = wx;
+                        cands[nc].pc.wall_y = wy;
+                        cands[nc].pc.out_x = ox;
+                        cands[nc].pc.out_y = oy;
+                        cands[nc].pc.dir = (u8)out_dir;
+                        cands[nc].pc.sock_idx = -1;
+                        cands[nc].score = abs(ox - rv->cx) + abs(oy - rv->cy) + abs(s_pos - s_neg) * 2;
+                        nc++;
+                    }
                 }
-                if (near_door) continue;
+            }
 
-                out_list[count].wall_x = wx;
-                out_list[count].wall_y = wy;
-                out_list[count].out_x = ox;
-                out_list[count].out_y = oy;
-                out_list[count].dir = (u8)dir;
-                out_list[count].sock_idx = -1;
-                count++;
+            for (i = 0; i < nc - 1; i++) {
+                for (j = i + 1; j < nc; j++) {
+                    if (cands[j].score < cands[i].score) {
+                        ProcCand tmp = cands[i];
+                        cands[i] = cands[j];
+                        cands[j] = tmp;
+                    }
+                }
+            }
+
+            /* Prefer distinct outward directions first, then best remaining spaced portals */
+            for (i = 0; i < nc && count < max_out; i++) {
+                int dup = 0;
+                if (dir_taken[cands[i].pc.dir]) continue;
+                for (j = 0; j < count; j++) {
+                    if (out_list[j].wall_x == cands[i].pc.wall_x && out_list[j].wall_y == cands[i].pc.wall_y) {
+                        dup = 1; break;
+                    }
+                }
+                if (dup) continue;
+                dir_taken[cands[i].pc.dir] = 1;
+                out_list[count++] = cands[i].pc;
+            }
+            for (i = 0; i < nc && count < max_out; i++) {
+                int too_close = 0;
+                for (j = 0; j < count; j++) {
+                    if (abs(out_list[j].wall_x - cands[i].pc.wall_x) +
+                        abs(out_list[j].wall_y - cands[i].pc.wall_y) <= 3) {
+                        too_close = 1; break;
+                    }
+                }
+                if (!too_close) out_list[count++] = cands[i].pc;
             }
         }
     }
@@ -672,7 +972,59 @@ static int route_all_corridors(DungeonLevelIR *lvl, GenContext *ctx) {
             }
         }
     }
-    return (qt == lvl->num_rooms) ? 1 : 0;
+    if (qt != lvl->num_rooms) return 0;
+
+    /* Verify required prefab sockets connected and seal unused optional door sockets facing solid wall */
+    {
+        static const int dx[4] = { 0, 1, 0, -1 };
+        static const int dy[4] = { -1, 0, 1, 0 };
+        int r;
+        for (r = 0; r < lvl->num_rooms; r++) {
+            const PrefabDef *pf;
+            int bx, by, si;
+            if (!lvl->rooms[r].is_prefab || !ctx->pinfo[r].def) continue;
+            pf = ctx->pinfo[r].def;
+            bx = ctx->pinfo[r].bx;
+            by = ctx->pinfo[r].by;
+            for (si = 0; si < pf->num_sockets; si++) {
+                const PrefabSocket *sk = &pf->sockets[si];
+                int wx = bx + sk->lx;
+                int wy = by + sk->ly;
+                int ox = wx + dx[sk->dir];
+                int oy = wy + dy[sk->dir];
+                int open_out = 0;
+                if (ox >= 1 && ox < MAPSIZE - 1 && oy >= 1 && oy < MAPSIZE - 1) {
+                    const MapCellIR *oc = &lvl->cells[oy][ox];
+                    if (oc->cell_type == CELL_CORRIDOR || oc->cell_type == CELL_ROOM_FLOOR ||
+                        oc->cell_type == CELL_ARCHWAY ||
+                        (oc->cell_type == CELL_PREFAB && (oc->p0 & 0xFFu) >= AREATILE)) {
+                        open_out = 1;
+                    }
+                }
+                if (sk->required && !open_out) return 0;
+                if (!open_out && lvl->cells[wy][wx].cell_type == CELL_DOOR) {
+                    u16 wt = 1;
+                    int d;
+                    for (d = 0; d < 4; d++) {
+                        int nx = wx + dx[d], ny = wy + dy[d];
+                        if (nx >= 0 && nx < MAPSIZE && ny >= 0 && ny < MAPSIZE &&
+                            lvl->cells[ny][nx].room_id == r &&
+                            lvl->cells[ny][nx].cell_type == CELL_PREFAB &&
+                            (lvl->cells[ny][nx].p0 & 0xFFu) >= 1 &&
+                            (lvl->cells[ny][nx].p0 & 0xFFu) <= 63) {
+                            wt = (u16)(lvl->cells[ny][nx].p0 & 0xFFu);
+                            break;
+                        }
+                    }
+                    lvl->cells[wy][wx].cell_type = CELL_PREFAB;
+                    lvl->cells[wy][wx].p0 = wt;
+                    lvl->cells[wy][wx].p1 = 0;
+                    lvl->cells[wy][wx].wall_tex = wt;
+                }
+            }
+        }
+    }
+    return 1;
 }
 
 static int cell_open_for_2x2(const MapCellIR *c) {
@@ -1254,16 +1606,23 @@ static int swing_side_is_safe(const DungeonLevelIR *lvl, int dx, int dy,
     oc = &lvl->cells[oy][ox];
     if (!cell_is_area_floor(oc)) return 0;
 
-    if (oc->cell_type == CELL_CORRIDOR || oc->cell_type == CELL_ARCHWAY) {
-        /* Corridor side: allow swing ONLY if corridor doesn't continue past door, goes strictly one way (ux,uy open), and closed wall sits on hinge side (hx,hy) */
-        if (fx < 0 || fx >= MAPSIZE || fy < 0 || fy >= MAPSIZE || lvl->cells[fy][fx].cell_type != CELL_WALL) return 0;
-        if (hx < 0 || hx >= MAPSIZE || hy < 0 || hy >= MAPSIZE || lvl->cells[hy][hx].cell_type != CELL_WALL) return 0;
-        if (ux < 0 || ux >= MAPSIZE || uy < 0 || uy >= MAPSIZE || lvl->cells[uy][ux].cell_type == CELL_WALL) return 0;
-        return 1;
-    }
     if (oc->cell_type == CELL_ROOM_FLOOR) {
         if (oc->room_id >= 0 && oc->room_id < lvl->num_rooms &&
             (lvl->rooms[oc->room_id].w < 4 || lvl->rooms[oc->room_id].h < 4)) {
+            return 0;
+        }
+        /* Ensure at least 2x2 room clearance forward and on free swing side */
+        if (fx < 1 || fx >= MAPSIZE - 1 || fy < 1 || fy >= MAPSIZE - 1 ||
+            lvl->cells[fy][fx].cell_type != CELL_ROOM_FLOOR) {
+            return 0;
+        }
+        if (ux < 1 || ux >= MAPSIZE - 1 || uy < 1 || uy >= MAPSIZE - 1 ||
+            lvl->cells[uy][ux].cell_type != CELL_ROOM_FLOOR) {
+            return 0;
+        }
+        if (fx - hinge_dx < 1 || fx - hinge_dx >= MAPSIZE - 1 ||
+            fy - hinge_dy < 1 || fy - hinge_dy >= MAPSIZE - 1 ||
+            lvl->cells[fy - hinge_dy][fx - hinge_dx].cell_type != CELL_ROOM_FLOOR) {
             return 0;
         }
         /* Swing safely inside room (hinge side not blocked by another door or corridor mouth) */
@@ -1490,12 +1849,21 @@ static void populate_architecture_and_entities(DungeonLevelIR *lvl, const LevelC
 
     if (!has_key && lvl->num_rooms >= 3) {
         int best_r = -1, best_d = -1;
-        for (r_idx = 1; r_idx < lvl->num_rooms; r_idx++) {
+        for (r_idx = 0; r_idx < lvl->num_rooms; r_idx++) {
             const RoomNode *rn = &lvl->rooms[r_idx];
-            int d;
-            if (rn->role == ROLE_EXIT || rn->is_prefab) continue;
-            d = abs(rn->cx - lvl->spawn_x) + abs(rn->cy - lvl->spawn_y);
-            if (d > best_d) { best_d = d; best_r = r_idx; }
+            if (rn->role == ROLE_KEY && cell_is_area_floor(&lvl->cells[rn->cy][rn->cx])) {
+                best_r = r_idx;
+                break;
+            }
+        }
+        if (best_r < 0) {
+            for (r_idx = 1; r_idx < lvl->num_rooms; r_idx++) {
+                const RoomNode *rn = &lvl->rooms[r_idx];
+                int d;
+                if (rn->role == ROLE_EXIT || rn->is_prefab) continue;
+                d = abs(rn->cx - lvl->spawn_x) + abs(rn->cy - lvl->spawn_y);
+                if (d > best_d) { best_d = d; best_r = r_idx; }
+            }
         }
         if (best_r >= 0) {
             lvl->cells[lvl->rooms[best_r].cy][lvl->rooms[best_r].cx].p1 = ir_make_height_tag(0, 2, OID_KEY_GOLD);
@@ -1509,7 +1877,7 @@ static void populate_architecture_and_entities(DungeonLevelIR *lvl, const LevelC
         if (rn->is_prefab) continue;
 
         /* Rule: Any 2x2 room (or small <=4x4 alcove) whose doors/openings come from <= 1 corridor/room gets loot + skeleton/debris */
-        if (rn->w <= 4 && rn->h <= 4 && r_idx != 0) {
+        if (rn->part_count <= 1 && rn->w <= 4 && rn->h <= 4 && r_idx != 0) {
             u16 ext_areas[16];
             int n_ext = 0, single_source = 1;
             int px, py;
@@ -1545,7 +1913,7 @@ static void populate_architecture_and_entities(DungeonLevelIR *lvl, const LevelC
 
         if (rn->w < 4 || rn->h < 4) continue;
 
-        /* Symmetric pillars in >= 10x10 rooms */
+        /* Symmetric pillars in >= 10x10 rooms (only on open 3x3 floor inside this room) */
         if (rn->w >= 10 && rn->h >= 10) {
             int px0 = rn->x0 + 2, px1 = rn->x0 + rn->w - 3;
             int py0 = rn->y0 + 2, py1 = rn->y0 + rn->h - 3;
@@ -1555,8 +1923,19 @@ static void populate_architecture_and_entities(DungeonLevelIR *lvl, const LevelC
             coords[2][0] = px0; coords[2][1] = py1;
             coords[3][0] = px1; coords[3][1] = py1;
             for (k = 0; k < 4; k++) {
-                MapCellIR *pc = &lvl->cells[coords[k][1]][coords[k][0]];
-                if (pc->p1 == 0) pc->p1 = ir_make_height_tag(0, 2, OID_PILLAR);
+                int cxp = coords[k][0], cyp = coords[k][1];
+                int ox, oy, clear8 = 1;
+                MapCellIR *pc = &lvl->cells[cyp][cxp];
+                if (pc->cell_type != CELL_ROOM_FLOOR || pc->room_id != r_idx || pc->p1 != 0) continue;
+                for (oy = -1; oy <= 1 && clear8; oy++) {
+                    for (ox = -1; ox <= 1; ox++) {
+                        const MapCellIR *nb = &lvl->cells[cyp + oy][cxp + ox];
+                        if (nb->cell_type != CELL_ROOM_FLOOR || nb->room_id != r_idx) {
+                            clear8 = 0; break;
+                        }
+                    }
+                }
+                if (clear8) pc->p1 = ir_make_height_tag(0, 2, OID_PILLAR);
             }
         }
 
@@ -1571,14 +1950,14 @@ static void populate_architecture_and_entities(DungeonLevelIR *lvl, const LevelC
                     int lx = sx + ix * 3;
                     int ly = sy + iy * 3;
                     MapCellIR *lc = &lvl->cells[ly][lx];
-                    if (lc->cell_type == CELL_ROOM_FLOOR && lc->p1 == 0) {
+                    if (lc->cell_type == CELL_ROOM_FLOOR && lc->room_id == r_idx && lc->p1 == 0) {
                         lc->p1 = ir_make_height_tag(0, 2, OID_CHANDELIER);
                     }
                 }
             }
         } else {
             MapCellIR *lc = &lvl->cells[rn->cy][rn->cx];
-            if (lc->cell_type == CELL_ROOM_FLOOR && lc->p1 == 0) {
+            if (lc->cell_type == CELL_ROOM_FLOOR && lc->room_id == r_idx && lc->p1 == 0) {
                 lc->p1 = ir_make_height_tag(0, 2, OID_CHANDELIER);
             }
         }
@@ -1590,11 +1969,13 @@ static void populate_architecture_and_entities(DungeonLevelIR *lvl, const LevelC
         if (n_en > 6) n_en = 6;
         for (k = 0; k < n_en; k++) {
             int try_c;
-            for (try_c = 0; try_c < 12; try_c++) {
+            for (try_c = 0; try_c < 24; try_c++) {
                 ex = rng_range(rng, rn->x0 + 1, rn->x0 + rn->w - 2);
                 ey = rng_range(rng, rn->y0 + 1, rn->y0 + rn->h - 2);
                 if (abs(ex - lvl->spawn_x) + abs(ey - lvl->spawn_y) < 7) continue;
-                if (lvl->cells[ey][ex].p1 == 0) {
+                if (lvl->cells[ey][ex].cell_type == CELL_ROOM_FLOOR &&
+                    lvl->cells[ey][ex].room_id == r_idx &&
+                    lvl->cells[ey][ex].p1 == 0) {
                     static const u16 pool[4] = { OID_GUARD_EASY, OID_GUARD_EASY, OID_OFFICER_EASY, OID_DOG_EASY };
                     u16 oid = pool[rng_range(rng, 0, 3)];
                     lvl->cells[ey][ex].p1 = ir_make_height_tag(0, 2, oid);
@@ -1608,10 +1989,12 @@ static void populate_architecture_and_entities(DungeonLevelIR *lvl, const LevelC
         if (n_lt > 4) n_lt = 4;
         for (k = 0; k < n_lt; k++) {
             int try_c;
-            for (try_c = 0; try_c < 10; try_c++) {
+            for (try_c = 0; try_c < 24; try_c++) {
                 ex = rng_range(rng, rn->x0, rn->x0 + rn->w - 1);
                 ey = rng_range(rng, rn->y0, rn->y0 + rn->h - 1);
-                if (lvl->cells[ey][ex].p1 == 0) {
+                if (lvl->cells[ey][ex].cell_type == CELL_ROOM_FLOOR &&
+                    lvl->cells[ey][ex].room_id == r_idx &&
+                    lvl->cells[ey][ex].p1 == 0) {
                     static const u16 lpool[5] = { OID_AMMO, OID_MEDKIT, OID_FOOD, OID_TREASURE_1, OID_TREASURE_2 };
                     u16 oid = lpool[rng_range(rng, 0, 4)];
                     lvl->cells[ey][ex].p1 = ir_make_height_tag(0, 2, oid);
@@ -1662,6 +2045,20 @@ int generator_build_level(const LevelConfig *cfg, const LevelPrefabs *prefabs, D
         }
         if (prefabs && prefabs->prefab_mid) {
             if (try_place_prefab_random(out_lvl, &ctx, prefabs->prefab_mid, &rng, 10, start_cx, start_cy) < 0) continue;
+        }
+        if (prefabs && prefabs->prefab_boss) {
+            if (try_place_prefab_random(out_lvl, &ctx, prefabs->prefab_boss, &rng, 18, start_cx, start_cy) < 0) continue;
+        }
+        if (prefabs && prefabs->num_extra_prefabs > 0) {
+            int ex_i, ex_ok = 1;
+            for (ex_i = 0; ex_i < prefabs->num_extra_prefabs; ex_i++) {
+                if (!prefabs->prefab_extra[ex_i]) continue;
+                if (try_place_prefab_random(out_lvl, &ctx, prefabs->prefab_extra[ex_i], &rng, 8, start_cx, start_cy) < 0) {
+                    ex_ok = 0;
+                    break;
+                }
+            }
+            if (!ex_ok) continue;
         }
 
         /* Stage 2: Fill remaining space with 17 procedural room sizes */
@@ -1777,6 +2174,23 @@ int generator_load_config(const char *path, DungeonBlockConfig *out_cfg) {
                 else if (strcmp(key, "prefab_start") == 0) { strncpy(lc->prefab_start, val, 127); lc->prefab_start[127] = '\0'; }
                 else if (strcmp(key, "prefab_mid") == 0) { strncpy(lc->prefab_mid, val, 127); lc->prefab_mid[127] = '\0'; }
                 else if (strcmp(key, "prefab_exit") == 0) { strncpy(lc->prefab_exit, val, 127); lc->prefab_exit[127] = '\0'; }
+                else if (strcmp(key, "prefab_boss") == 0) { strncpy(lc->prefab_boss, val, 127); lc->prefab_boss[127] = '\0'; }
+                else if (strcmp(key, "prefab_extra") == 0) {
+                    char buf[256];
+                    char *tok;
+                    strncpy(buf, val, sizeof(buf) - 1);
+                    buf[sizeof(buf) - 1] = '\0';
+                    tok = strtok(buf, ",");
+                    while (tok && lc->num_extra_prefabs < MAX_EXTRA_PREFABS) {
+                        trim_cfg(tok);
+                        if (tok[0]) {
+                            strncpy(lc->prefab_extra[lc->num_extra_prefabs], tok, 127);
+                            lc->prefab_extra[lc->num_extra_prefabs][127] = '\0';
+                            lc->num_extra_prefabs++;
+                        }
+                        tok = strtok(NULL, ",");
+                    }
+                }
                 else if (strcmp(key, "target_room_area") == 0) lc->target_room_area = atoi(val);
                 else if (strcmp(key, "enemy_density") == 0) lc->enemy_density = atoi(val);
                 else if (strcmp(key, "loot_density") == 0) lc->loot_density = atoi(val);

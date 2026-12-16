@@ -12,6 +12,7 @@
 #define MAX_EDGES        192
 #define MAX_PREFAB_EXT   128
 #define MAX_LEVELS       20
+#define MAX_EXTRA_PREFABS 8
 
 /* Wolf3D / Wolfmoon3D Plane 0 constants */
 #define DOOR_VERT        90
@@ -125,6 +126,7 @@ typedef struct {
     u8  is_prefab;
     u8  is_huge;
     u8  degree;
+    u8  part_count;
     s16 x0, y0, w, h;
     s16 cx, cy;
     u16 floor_tiles;
@@ -186,6 +188,9 @@ typedef struct {
     char prefab_start[128];
     char prefab_mid[128];
     char prefab_exit[128];
+    char prefab_boss[128];
+    char prefab_extra[MAX_EXTRA_PREFABS][128];
+    int  num_extra_prefabs;
     int target_room_area;
     int enemy_density;   /* 0..100 */
     int loot_density;    /* 0..100 */

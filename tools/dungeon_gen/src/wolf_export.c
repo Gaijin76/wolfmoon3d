@@ -217,8 +217,8 @@ void wolf_print_ascii(const DungeonLevelIR *lvl) {
                 else ch = '.';
             } else if (c->cell_type == CELL_PREFAB) {
                 u16 bp = c->p0 & 0xFFu;
-                if (bp < AREATILE) ch = '%';
-                else if ((c->p1 & TAG_HEIGHT_BIT) && (oid >= OID_DIAG45_NW && oid <= OID_DIAG45_SE)) ch = '/';
+                if ((c->p1 & TAG_HEIGHT_BIT) && (oid >= OID_DIAG45_NW && oid <= OID_DIAG45_SE)) ch = '/';
+                else if (bp < AREATILE) ch = '%';
                 else if (oid == OID_KEY_GOLD || oid == OID_KEY_SILVER) ch = 'K';
                 else ch = ',';
             }
