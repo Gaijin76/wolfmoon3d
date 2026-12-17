@@ -270,8 +270,13 @@
     <button id="btnNewMap" title="Crea una nuova mappa 64x64 nello slot vuoto o corrente">Nuova</button>
     <button id="btnRenameMap" title="Rinomina mappa corrente">Rinomina</button>
     <button id="btnOpenGenMenu" style="background:#5b21b6;border-color:#7c3aed;color:#ede9fe;font-weight:600;" title="Rigenera mappe procedurali, anteprima 2D e raccolta mappe salvate a parte">Genera Mappe</button>
+    <button id="btnOpenImportModal" style="background:#0e7490;border-color:#06b6d4;color:#cffafe;font-weight:600;" title="Importa una singola mappa da un'altra cartella (es. tools/backup_maps) o file .WL6 nello slot scelto">Importa Mappa...</button>
     <div class="sep"></div>
     <button id="btnSaveDirect" class="ok" title="Salva MAPHEAD.WL6 e GAMEMAPS.WL6 direttamente su disco">Salva su PC</button>
+    <select id="launchMapMode" style="display:none;min-width:130px;" title="Scegli da quale mappa avviare il gioco (Menu o TEDLEVEL specifico)">
+      <option value="">Avvio: Menu</option>
+      <option value="cur">Avvio: Mappa corrente</option>
+    </select>
     <button id="btnLaunchGame" style="display:none;background:#9a3412;border-color:#ea580c;color:#ffedd5;font-weight:600;" title="Salva nella sottocartella del gioco e avvia DOSBox">Salva &amp; Avvia Gioco</button>
     <button id="btnExportDownload" title="Scarica MAPHEAD.WL6 e GAMEMAPS.WL6">Scarica .WL6</button>
     <button id="btnExportJson" title="Esporta mappa corrente in JSON">Esporta JSON</button>
@@ -1001,6 +1006,40 @@
       <div class="gen-row" style="justify-content:space-between;">
         <span id="lblWslCurInfo" class="hint">Seleziona una cartella contenente MAPHEAD.WL6 e GAMEMAPS.WL6.</span>
         <button type="button" id="btnWslSelectCur" class="ok">Apri Questa Cartella</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="importMapModalBackdrop" class="modal-backdrop">
+  <div class="gen-modal" style="width:min(680px,95vw);" role="dialog" aria-label="Importa Singola Mappa">
+    <div class="gen-modal-head">
+      <span style="font-weight:700;font-size:14px;color:#67e8f9;">Importa Singola Mappa da Cartella / File .WL6</span>
+      <button type="button" id="btnCloseImportModal" style="padding:3px 9px;font-size:13px;">×</button>
+    </div>
+    <div style="padding:12px;display:flex;flex-direction:column;gap:10px;">
+      <div class="gen-row">
+        <label for="selImpSourceDir" class="hint">Origine server:</label>
+        <select id="selImpSourceDir" style="flex:1;min-width:160px;"></select>
+        <button type="button" id="btnImpLoadDir" class="primary">Carica Origine</button>
+        <button type="button" id="btnImpPickFiles" title="Scegli file MAPHEAD.WL6, GAMEMAPS.WL6 e opzionale WMTEX.WL6 dal PC">Da File .WL6...</button>
+        <input id="fileInputImpWl6" type="file" multiple hidden>
+      </div>
+      <div class="gen-row">
+        <label for="selImpMapIdx" class="hint">Mappa da copiare:</label>
+        <select id="selImpMapIdx" style="flex:1;min-width:200px;"></select>
+      </div>
+      <div class="gen-preview-wrap">
+        <canvas id="cvImpPreview" class="gen-preview-cv" width="192" height="192"></canvas>
+        <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
+          <div id="lblImpMeta" class="hint">Seleziona una cartella origine (es. tools/backup_maps) o file .WL6 per vedere le mappe disponibili.</div>
+          <div class="gen-row">
+            <label for="inpImpTargetSlot" class="hint">Slot destinazione:</label>
+            <input type="number" id="inpImpTargetSlot" min="0" max="99" value="0" style="width:70px;">
+            <button type="button" id="btnImpUseCurSlot" title="Imposta sullo slot attualmente aperto nell'editor">Slot corrente</button>
+          </div>
+          <button type="button" id="btnImpApply" class="ok" disabled>Importa Mappa nello Slot Scelto</button>
+        </div>
       </div>
     </div>
   </div>
@@ -5805,6 +5844,22 @@
       if (i === state.curMapIdx) opt.selected = true;
       sel.appendChild(opt);
     }
+    refreshLaunchMapOptions();
+  }
+
+  function refreshLaunchMapOptions() {
+    const lsel = document.getElementById('launchMapMode');
+    if (!lsel) return;
+    const prev = lsel.value;
+    lsel.innerHTML = '<option value="">Avvio: Menu</option><option value="cur">Avvio: Mappa corrente (#' + state.curMapIdx + ')</option>';
+    for (let i = 0; i < 100; i++) {
+      if (!state.maps[i]) continue;
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      opt.textContent = `Avvia Mappa #${i}: ${state.maps[i].name}`;
+      lsel.appendChild(opt);
+    }
+    if (Array.from(lsel.options).some((o) => o.value === prev)) lsel.value = prev;
   }
 
   function syncChannelButtons() {
@@ -5862,7 +5917,7 @@
         for await (const [name, handle] of dir.entries()) {
           if (handle.kind === 'file') {
             const lower = name.toLowerCase();
-            if (lower === 'maphead.wl6' || lower === 'gamemaps.wl6' || lower === 'vswap.wl6') {
+            if (lower === 'maphead.wl6' || lower === 'gamemaps.wl6' || lower === 'vswap.wl6' || lower === 'wmtex.wl6' || lower === 'wmpal.wl6') {
               byName[lower] = await handle.getFile();
             }
           }
@@ -5881,7 +5936,7 @@
     const byName = {};
     for (const f of e.target.files) {
       const lower = f.name.toLowerCase();
-      if (lower === 'maphead.wl6' || lower === 'gamemaps.wl6' || lower === 'vswap.wl6') byName[lower] = f;
+      if (lower === 'maphead.wl6' || lower === 'gamemaps.wl6' || lower === 'vswap.wl6' || lower === 'wmtex.wl6' || lower === 'wmpal.wl6') byName[lower] = f;
     }
     try { await loadFromFileMap(byName, null, {}); } catch (err) { alert(err.message); }
     e.target.value = '';
@@ -6035,11 +6090,13 @@
     const sel = document.getElementById('serverGameDir');
     const btnLoad = document.getElementById('btnLoadGameDir');
     const btnLaunch = document.getElementById('btnLaunchGame');
+    const lsel = document.getElementById('launchMapMode');
     const btnWsl = document.getElementById('btnOpenWslDir');
     if (!state.serverAvailable || !state.serverSubdirs.length) {
       if (sel) sel.style.display = 'none';
       if (btnLoad) btnLoad.style.display = 'none';
       if (btnLaunch) btnLaunch.style.display = 'none';
+      if (lsel) lsel.style.display = 'none';
       if (btnWsl) btnWsl.style.display = 'none';
       return;
     }
@@ -6048,7 +6105,9 @@
     btnLoad.style.display = 'inline-block';
     const subName = sel.value || state.serverSubdir || state.serverSubdirs[0].name;
     const subInfo = state.serverSubdirs.find((s) => s.name === subName);
-    btnLaunch.style.display = (subInfo && subInfo.canLaunch) ? 'inline-block' : 'none';
+    const canLaunch = Boolean(subInfo && subInfo.canLaunch);
+    btnLaunch.style.display = canLaunch ? 'inline-block' : 'none';
+    if (lsel) lsel.style.display = canLaunch ? 'inline-block' : 'none';
   }
 
   async function initServerBridge() {
@@ -6081,12 +6140,14 @@
   document.getElementById('btnLaunchGame').onclick = async () => {
     const sub = document.getElementById('serverGameDir').value || state.serverSubdir;
     if (!sub) return;
+    const modeVal = document.getElementById('launchMapMode') ? document.getElementById('launchMapMode').value : '';
+    const tedlevel = (modeVal === 'cur') ? state.curMapIdx : (modeVal !== '' ? Number(modeVal) : null);
     try {
       await saveToServerSubdir(sub);
       const res = await fetch(`/api/launch?dir=${encodeURIComponent(sub)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ dir: sub, force: false }),
+        body: JSON.stringify({ dir: sub, force: false, tedlevel }),
       });
       const data = await res.json();
       if (data.alreadyRunning) {
@@ -6094,16 +6155,16 @@
           const res2 = await fetch(`/api/launch?dir=${encodeURIComponent(sub)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ dir: sub, force: true }),
+            body: JSON.stringify({ dir: sub, force: true, tedlevel }),
           });
           const d2 = await res2.json();
           if (!d2.ok) throw new Error(d2.error || 'Errore riavvio gioco');
-          setStatus(`Mappe salvate in "${sub}/" e gioco riavviato (DOSBox PID ${d2.pid})!`);
+          setStatus(`Mappe salvate in "${sub}/" e gioco riavviato${tedlevel !== null ? ` su mappa #${tedlevel}` : ''} (DOSBox PID ${d2.pid})!`);
         }
         return;
       }
       if (!res.ok || !data.ok) throw new Error(data.error || 'Errore lancio gioco');
-      setStatus(`Mappe salvate in "${sub}/" e gioco avviato (DOSBox PID ${data.pid})!`);
+      setStatus(`Mappe salvate in "${sub}/" e gioco avviato${tedlevel !== null ? ` su mappa #${tedlevel}` : ''} (DOSBox PID ${data.pid})!`);
     } catch (err) {
       alert('Errore Salva & Avvia Gioco: ' + err.message);
     }
@@ -6136,9 +6197,14 @@
       if (state.fileHandles['maphead.wl6'] && state.fileHandles['gamemaps.wl6']) {
         const ok1 = await writeFileHandle(state.fileHandles['maphead.wl6'], mhOut);
         const ok2 = await writeFileHandle(state.fileHandles['gamemaps.wl6'], gmOut);
+        if (state.fileHandles['wmtex.wl6']) {
+          await writeFileHandle(state.fileHandles['wmtex.wl6'], wtOut);
+        }
         if (ok1 && ok2) {
           state.dirty = false;
-          setStatus('Salvati direttamente MAPHEAD.WL6 e GAMEMAPS.WL6 nei file aperti! (Assicurati siano nella cartella game/ del gioco)');
+          setStatus(state.fileHandles['wmtex.wl6']
+            ? 'Salvati direttamente MAPHEAD.WL6, GAMEMAPS.WL6 e WMTEX.WL6 nei file aperti!'
+            : 'Salvati direttamente MAPHEAD.WL6 e GAMEMAPS.WL6 nei file aperti! (Assicurati di copiare anche WMTEX.WL6 nella cartella game/)');
           return;
         }
       }
@@ -6147,10 +6213,13 @@
         await writeFileHandle(hMh, mhOut);
         const hGm = await window.showSaveFilePicker({ suggestedName: 'GAMEMAPS.WL6' });
         await writeFileHandle(hGm, gmOut);
+        const hWt = await window.showSaveFilePicker({ suggestedName: 'WMTEX.WL6' });
+        await writeFileHandle(hWt, wtOut);
         state.fileHandles['maphead.wl6'] = hMh;
         state.fileHandles['gamemaps.wl6'] = hGm;
+        state.fileHandles['wmtex.wl6'] = hWt;
         state.dirty = false;
-        setStatus('Salvati MAPHEAD.WL6 e GAMEMAPS.WL6! Per attivarli in game verifica di aver scelto la cartella wolfmoon3d/game/.');
+        setStatus('Salvati MAPHEAD.WL6, GAMEMAPS.WL6 e WMTEX.WL6! Per attivarli in game verifica di aver scelto la cartella wolfmoon3d/game/.');
         return;
       }
       downloadBlob('MAPHEAD.WL6', mhOut);
@@ -6201,6 +6270,7 @@
     target.name = (obj.name || target.name).slice(0, 15);
     target.p0.set(obj.p0);
     target.p1.set(obj.p1);
+    target.p2.fill(0);
     if (Array.isArray(obj.p2) && obj.p2.length === MAP_CELLS) target.p2.set(obj.p2);
     target.wtex = new Uint16Array(MAP_CELLS);
     target.ftex = new Uint16Array(MAP_CELLS);
@@ -6220,9 +6290,29 @@
     syncAllUI();
   }
 
+  function countMapStats(m) {
+    let sp1 = 0, p2nz = 0;
+    for (let i = 0; i < MAP_CELLS; i++) {
+      if (m.p1 && (m.p1[i] & 0x8000)) sp1++;
+      if (m.p2 && m.p2[i]) p2nz++;
+    }
+    return {
+      sp1,
+      p2nz,
+      lts: (m.lights || []).length,
+      esp: (m.extSprites || []).length,
+    };
+  }
+
   document.getElementById('btnExportJson').onclick = () => {
-    const json = JSON.stringify(serializeMapObject(curMap()));
-    downloadBlob(`map_${state.curMapIdx}.json`, new TextEncoder().encode(json));
+    const m = curMap();
+    const obj = serializeMapObject(m);
+    const json = JSON.stringify(obj);
+    const safe = (m.name || `map_${state.curMapIdx}`).toLowerCase().replace(/[^a-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '') || 'map';
+    const fn = `${safe}_slot${state.curMapIdx}.json`;
+    downloadBlob(fn, new TextEncoder().encode(json));
+    const st = countMapStats(m);
+    setStatus(`Esportata "${fn}" (celle P1 speciali: ${st.sp1}, P2: ${st.p2nz}, luci: ${st.lts}, extSprites: ${st.esp}).`);
   };
 
   document.getElementById('btnImportJson').onclick = () => document.getElementById('fileInputJson').click();
@@ -6230,9 +6320,11 @@
     const f = e.target.files[0];
     if (!f) return;
     try {
-      const obj = JSON.parse(await f.text());
+      let obj = JSON.parse(await f.text());
+      if (obj && !obj.p0 && obj.map && obj.map.p0) obj = obj.map;
       applySerializedMapToSlot(obj, state.curMapIdx, true);
-      setStatus('Importata mappa da JSON.');
+      const st = countMapStats(curMap());
+      setStatus(`Importata "${f.name}" in #${state.curMapIdx} (celle P1 speciali: ${st.sp1}, P2: ${st.p2nz}, luci: ${st.lts}, extSprites: ${st.esp}).`);
     } catch (err) { alert(err.message); }
     e.target.value = '';
   };
@@ -6240,6 +6332,7 @@
   // --- Wire Toolbar & Inspector Controls ---
   document.getElementById('mapSelect').onchange = (e) => {
     state.curMapIdx = Number(e.target.value);
+    refreshLaunchMapOptions();
     syncAllUI();
   };
   document.getElementById('btnNewMap').onclick = () => {
@@ -7723,6 +7816,126 @@
     if (e.key === 'Enter') { e.preventDefault(); browseWslDir(e.target.value.trim()); }
   };
   document.getElementById('btnWslSelectCur').onclick = () => selectWslFolder(document.getElementById('inpWslPath').value.trim() || wslState.current);
+
+  // --- Importa Singola Mappa da Cartella Server / File .WL6 ---
+  const impState = { maps: new Array(100).fill(null), label: '' };
+  function refreshImpSourceSelect() {
+    const sel = document.getElementById('selImpSourceDir');
+    if (!sel) return;
+    const prev = sel.value;
+    sel.innerHTML = '';
+    for (const s of (state.serverSubdirs || [])) {
+      const opt = document.createElement('option');
+      opt.value = s.name;
+      opt.textContent = s.label || s.name;
+      sel.appendChild(opt);
+    }
+    if (prev && Array.from(sel.options).some((o) => o.value === prev)) sel.value = prev;
+    else {
+      const bkp = (state.serverSubdirs || []).find((s) => s.name === 'tools/backup_maps');
+      if (bkp) sel.value = bkp.name;
+    }
+    document.getElementById('btnImpLoadDir').disabled = !(state.serverAvailable && sel.options.length > 0);
+  }
+  function updateImpMapPreview() {
+    const selIdx = document.getElementById('selImpMapIdx');
+    const cv = document.getElementById('cvImpPreview');
+    const lbl = document.getElementById('lblImpMeta');
+    const btn = document.getElementById('btnImpApply');
+    const idx = Number(selIdx.value);
+    const m = (Number.isFinite(idx) && idx >= 0 && idx < 100) ? impState.maps[idx] : null;
+    if (!m) {
+      drawMiniMapPreview(cv, null);
+      lbl.textContent = 'Nessuna mappa valida caricata dalla sorgente.';
+      btn.disabled = true;
+      return;
+    }
+    drawMiniMapPreview(cv, m);
+    const st = countMapStats(m);
+    lbl.textContent = `Origine: ${impState.label} | #${idx} "${m.name}" | Celle P1 speciali: ${st.sp1}, P2: ${st.p2nz}, Luci: ${st.lts}, ExtSprites: ${st.esp}`;
+    btn.disabled = false;
+  }
+  function populateImpMaps(loadedMaps, label) {
+    impState.maps = loadedMaps;
+    impState.label = label;
+    const sel = document.getElementById('selImpMapIdx');
+    sel.innerHTML = '';
+    for (let i = 0; i < 100; i++) {
+      const m = loadedMaps[i];
+      if (!m) continue;
+      const opt = document.createElement('option');
+      opt.value = String(i);
+      const st = countMapStats(m);
+      opt.textContent = `#${i} - ${m.name} [P1:${st.sp1} P2:${st.p2nz} L:${st.lts} E:${st.esp}]`;
+      sel.appendChild(opt);
+    }
+    updateImpMapPreview();
+  }
+  async function loadImpFromServerSubdir(subName) {
+    if (!subName) return;
+    const [mhRes, gmRes] = await Promise.all([
+      fetch(`/api/file?dir=${encodeURIComponent(subName)}&name=maphead.wl6`, { cache: 'no-store' }),
+      fetch(`/api/file?dir=${encodeURIComponent(subName)}&name=gamemaps.wl6`, { cache: 'no-store' }),
+    ]);
+    if (!mhRes.ok || !gmRes.ok) throw new Error(`Impossibile leggere MAPHEAD/GAMEMAPS da "${subName}"`);
+    const [mhBuf, gmBuf] = await Promise.all([mhRes.arrayBuffer(), gmRes.arrayBuffer()]);
+    const { loadedMaps } = decodeMapFiles(new Uint8Array(mhBuf), new Uint8Array(gmBuf));
+    try {
+      const wtRes = await fetch(`/api/file?dir=${encodeURIComponent(subName)}&name=wmtex.wl6`, { cache: 'no-store' });
+      if (wtRes.ok) parseWmtexBytes(new Uint8Array(await wtRes.arrayBuffer()), loadedMaps);
+    } catch (_) {}
+    populateImpMaps(loadedMaps, subName);
+  }
+  document.getElementById('btnOpenImportModal').onclick = async () => {
+    refreshImpSourceSelect();
+    document.getElementById('inpImpTargetSlot').value = String(state.curMapIdx);
+    document.getElementById('importMapModalBackdrop').style.display = 'flex';
+    const sub = document.getElementById('selImpSourceDir').value;
+    if (state.serverAvailable && sub && !impState.maps.some(Boolean)) {
+      try { await loadImpFromServerSubdir(sub); } catch (_) {}
+    }
+  };
+  document.getElementById('btnCloseImportModal').onclick = () => {
+    document.getElementById('importMapModalBackdrop').style.display = 'none';
+  };
+  document.getElementById('importMapModalBackdrop').onclick = (e) => {
+    if (e.target === e.currentTarget) e.currentTarget.style.display = 'none';
+  };
+  document.getElementById('btnImpLoadDir').onclick = async () => {
+    try { await loadImpFromServerSubdir(document.getElementById('selImpSourceDir').value); }
+    catch (err) { alert(err.message); }
+  };
+  document.getElementById('btnImpPickFiles').onclick = () => document.getElementById('fileInputImpWl6').click();
+  document.getElementById('fileInputImpWl6').onchange = async (e) => {
+    const byName = {};
+    for (const f of e.target.files) byName[f.name.toLowerCase()] = f;
+    e.target.value = '';
+    try {
+      if (!byName['maphead.wl6'] || !byName['gamemaps.wl6']) {
+        throw new Error('Seleziona almeno MAPHEAD.WL6 e GAMEMAPS.WL6 (opzionale WMTEX.WL6).');
+      }
+      const [mhBuf, gmBuf] = await Promise.all([byName['maphead.wl6'].arrayBuffer(), byName['gamemaps.wl6'].arrayBuffer()]);
+      const { loadedMaps } = decodeMapFiles(new Uint8Array(mhBuf), new Uint8Array(gmBuf));
+      if (byName['wmtex.wl6']) {
+        parseWmtexBytes(new Uint8Array(await byName['wmtex.wl6'].arrayBuffer()), loadedMaps);
+      }
+      populateImpMaps(loadedMaps, 'File PC');
+    } catch (err) { alert(err.message); }
+  };
+  document.getElementById('selImpMapIdx').onchange = updateImpMapPreview;
+  document.getElementById('btnImpUseCurSlot').onclick = () => {
+    document.getElementById('inpImpTargetSlot').value = String(state.curMapIdx);
+  };
+  document.getElementById('btnImpApply').onclick = () => {
+    const srcIdx = Number(document.getElementById('selImpMapIdx').value);
+    const dstSlot = Math.max(0, Math.min(99, Number(document.getElementById('inpImpTargetSlot').value) || 0));
+    const srcMap = impState.maps[srcIdx];
+    if (!srcMap) return;
+    applySerializedMapToSlot(serializeMapObject(srcMap), dstSlot, true);
+    document.getElementById('importMapModalBackdrop').style.display = 'none';
+    const st = countMapStats(state.maps[dstSlot]);
+    setStatus(`Importata mappa #${srcIdx} "${srcMap.name}" da "${impState.label}" nello slot #${dstSlot} (P1 speciali: ${st.sp1}, P2: ${st.p2nz}, luci: ${st.lts}, extSprites: ${st.esp}). Premi "Salva su PC" o "Salva & Avvia Gioco".`);
+  };
 
   window.addEventListener('resize', resizeCanvas);
   rebuildTagFromInspector(true);

@@ -113,12 +113,24 @@ def discover_game_subdirs():
             info = inspect_game_dir(dir_path, key, dir_path)
             if info["hasMaps"]:
                 subdirs.append(info)
+
+    backup_dir = os.path.join(TOOLS_DIR, "backup_maps")
+    if os.path.isdir(backup_dir):
+        binfo = inspect_game_dir(backup_dir, "tools/backup_maps", "tools/backup_maps")
+        if binfo["hasMaps"]:
+            subdirs.append(binfo)
     return subdirs
 
 
 def resolve_subdir(rel_name):
     if not rel_name:
         return None
+    if rel_name == "tools/backup_maps":
+        backup_dir = os.path.join(TOOLS_DIR, "backup_maps")
+        if os.path.isdir(backup_dir):
+            binfo = inspect_game_dir(backup_dir, "tools/backup_maps", "tools/backup_maps")
+            if binfo["hasMaps"]:
+                return binfo, backup_dir
     if rel_name in CUSTOM_WSL_DIRS:
         dir_path = CUSTOM_WSL_DIRS[rel_name]
         if os.path.isdir(dir_path):
@@ -709,16 +721,29 @@ class EditorHandler(http.server.SimpleHTTPRequestHandler):
                     })
                     return
 
+            raw_ted = body.get("tedlevel")
+            if raw_ted is None and "tedlevel" in qs:
+                raw_ted = qs["tedlevel"][0]
+            ted_level = None
+            if raw_ted is not None and str(raw_ted).strip() != "":
+                try:
+                    tl = int(str(raw_ted).strip())
+                    if 0 <= tl <= 99:
+                        ted_level = tl
+                except ValueError:
+                    pass
+
             dosbox_conf = os.path.join(PROJECT_ROOT, "dosbox.conf")
-            if sub_name == "game" and os.path.isfile(dosbox_conf):
+            exe = info["exeName"] or "WOLF3D.EXE"
+            exe_cmd = f"{exe} TEDLEVEL {ted_level} NOWAIT" if ted_level is not None else exe
+            if sub_name == "game" and ted_level is None and os.path.isfile(dosbox_conf):
                 cmd = ["dosbox", "-conf", dosbox_conf]
                 cwd = PROJECT_ROOT
             else:
-                exe = info["exeName"] or "WOLF3D.EXE"
                 if os.path.isfile(dosbox_conf):
-                    cmd = ["dosbox", "-conf", dosbox_conf, "-noautoexec", "-c", f"mount w {dir_path}", "-c", "w:", "-c", exe]
+                    cmd = ["dosbox", "-conf", dosbox_conf, "-noautoexec", "-c", f"mount w {dir_path}", "-c", "w:", "-c", exe_cmd]
                 else:
-                    cmd = ["dosbox", "-c", f"mount w {dir_path}", "-c", "w:", "-c", exe]
+                    cmd = ["dosbox", "-c", f"mount w {dir_path}", "-c", "w:", "-c", exe_cmd]
                 cwd = PROJECT_ROOT
 
             launch_env = os.environ.copy()
