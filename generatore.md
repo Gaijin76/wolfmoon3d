@@ -105,6 +105,10 @@ Al fondo di ogni corridoio chiuso / vicolo cieco (celle di corridoio circondate 
 * **Soglie Speciali (Sbarre, Porte Non Apribili e Trappole):**
   * Switch/flag per porte **mai apribili** e porte con **texture trasparenti a sbarre** (anche con cardine/scorrimento/split).
   * Porte/trappole a lance (es. da *Rise of the Triad* / *Blake Stone*) abbinate a trigger sulle celle pavimento vicine, con individuazione e disarmo variabile per classe (es. Ladro vs occhio fino).
+* **Gruppi di Texture Pseudo-Random per Corridoi (Livelli Generati):**
+  * Preparare gruppi di varianti per ogni famiglia di muro da corridoio (es. muro base + varianti con quadri, stendardi, muschio, feritoie a grata per l'acqua in basso).
+  * Delegare al motore/renderer (hash deterministico su `(mappa, tx, ty, lato)` al caricamento livello in `InitTileHeights` o in `ResolveSideWallTex`, senza costi random per-frame) la scelta pseudo-casuale della variante sulle pareti dei corridoi generati.
+  * Mantenere invariato il materiale superiore (`ResolveUpperWallIdx` / `vault_wpic_cache`) su tutte le varianti del gruppo in modo che le volte dei corridoi restino continue e compatibili col *corridor vault batching*.
 
 ---
 

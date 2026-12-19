@@ -1123,7 +1123,8 @@
         64
       ],
       "resize": "nearest",
-      "palOverride": null
+      "palOverride": null,
+      "isLight": true
     },
     {
       "slot": 6,
@@ -1136,7 +1137,8 @@
         64
       ],
       "resize": "nearest",
-      "palOverride": null
+      "palOverride": null,
+      "isLight": true
     },
     {
       "slot": 7,
@@ -1266,7 +1268,8 @@
         64
       ],
       "resize": "nearest",
-      "palOverride": null
+      "palOverride": null,
+      "isLight": true
     },
     {
       "slot": 17,
@@ -6912,9 +6915,9 @@
       "name": "2O117 (32x80)",
       "crop": [
         3,
-        4,
-        26,
-        69
+        13,
+        27,
+        64
       ],
       "resize": "nearest",
       "palOverride": null,
@@ -6932,7 +6935,7 @@
       "crop": [
         3,
         13,
-        26,
+        27,
         64
       ],
       "resize": "nearest",
@@ -7008,8 +7011,8 @@
       "crop": [
         0,
         0,
-        64,
-        64
+        128,
+        80
       ],
       "resize": "nearest",
       "palOverride": null
@@ -7245,9 +7248,69 @@
     {
       "slot": 465,
       "source": "2O141",
-      "name": "2O141 (48x29)",
+      "name": "2O141 F0",
       "crop": [
         0,
+        0,
+        48,
+        29
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        35,
+        48,
+        29
+      ],
+      "animFrames": 4,
+      "animTics": 6,
+      "isLight": true
+    },
+    {
+      "slot": 465,
+      "source": "2O141",
+      "name": "2O141 F1",
+      "crop": [
+        48,
+        0,
+        48,
+        29
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        35,
+        48,
+        29
+      ]
+    },
+    {
+      "slot": 465,
+      "source": "2O141",
+      "name": "2O141 F2",
+      "crop": [
+        96,
+        0,
+        48,
+        29
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        35,
+        48,
+        29
+      ]
+    },
+    {
+      "slot": 465,
+      "source": "2O141",
+      "name": "2O141 F3",
+      "crop": [
+        144,
         0,
         48,
         29
@@ -7264,9 +7327,68 @@
     {
       "slot": 466,
       "source": "2O142",
-      "name": "2O142 (16x86)",
+      "name": "2O142 F0",
       "crop": [
         0,
+        0,
+        16,
+        86
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ],
+      "animFrames": 4,
+      "animTics": 6
+    },
+    {
+      "slot": 466,
+      "source": "2O142",
+      "name": "2O142 F1",
+      "crop": [
+        16,
+        0,
+        16,
+        86
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 466,
+      "source": "2O142",
+      "name": "2O142 F2",
+      "crop": [
+        32,
+        0,
+        16,
+        86
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 466,
+      "source": "2O142",
+      "name": "2O142 F3",
+      "crop": [
+        48,
         0,
         16,
         86
@@ -7302,9 +7424,145 @@
     {
       "slot": 468,
       "source": "2O144",
-      "name": "2O144 (16x36)",
+      "name": "2O144 F0",
       "crop": [
         0,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ],
+      "animFrames": 8,
+      "animTics": 6,
+      "isLight": true
+    },
+    {
+      "slot": 468,
+      "source": "2O144",
+      "name": "2O144 F1",
+      "crop": [
+        16,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 468,
+      "source": "2O144",
+      "name": "2O144 F2",
+      "crop": [
+        32,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 468,
+      "source": "2O144",
+      "name": "2O144 F3",
+      "crop": [
+        48,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 468,
+      "source": "2O144",
+      "name": "2O144 F4",
+      "crop": [
+        64,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 468,
+      "source": "2O144",
+      "name": "2O144 F5",
+      "crop": [
+        80,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 468,
+      "source": "2O144",
+      "name": "2O144 F6",
+      "crop": [
+        96,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 468,
+      "source": "2O144",
+      "name": "2O144 F7",
+      "crop": [
+        112,
         0,
         16,
         36
@@ -7378,9 +7636,68 @@
     {
       "slot": 472,
       "source": "2O149",
-      "name": "2O149 (16x25)",
+      "name": "2O149 F0",
       "crop": [
         0,
+        0,
+        16,
+        25
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        39,
+        16,
+        25
+      ],
+      "animFrames": 4,
+      "animTics": 6
+    },
+    {
+      "slot": 472,
+      "source": "2O149",
+      "name": "2O149 F1",
+      "crop": [
+        16,
+        0,
+        16,
+        25
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        39,
+        16,
+        25
+      ]
+    },
+    {
+      "slot": 472,
+      "source": "2O149",
+      "name": "2O149 F2",
+      "crop": [
+        32,
+        0,
+        16,
+        25
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        39,
+        16,
+        25
+      ]
+    },
+    {
+      "slot": 472,
+      "source": "2O149",
+      "name": "2O149 F3",
+      "crop": [
+        48,
         0,
         16,
         25
@@ -7416,9 +7733,68 @@
     {
       "slot": 474,
       "source": "2O151",
-      "name": "2O151 (16x18)",
+      "name": "2O151 F0",
       "crop": [
         0,
+        0,
+        16,
+        18
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        23,
+        16,
+        18
+      ],
+      "animFrames": 4,
+      "animTics": 6
+    },
+    {
+      "slot": 474,
+      "source": "2O151",
+      "name": "2O151 F1",
+      "crop": [
+        16,
+        0,
+        16,
+        18
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        23,
+        16,
+        18
+      ]
+    },
+    {
+      "slot": 474,
+      "source": "2O151",
+      "name": "2O151 F2",
+      "crop": [
+        32,
+        0,
+        16,
+        18
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        23,
+        16,
+        18
+      ]
+    },
+    {
+      "slot": 474,
+      "source": "2O151",
+      "name": "2O151 F3",
+      "crop": [
+        48,
         0,
         16,
         18
@@ -8176,9 +8552,88 @@
     {
       "slot": 517,
       "source": "3O202",
-      "name": "3O202 (32x37)",
+      "name": "3O202 F0",
       "crop": [
         0,
+        0,
+        32,
+        37
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        27,
+        32,
+        37
+      ],
+      "animFrames": 5,
+      "animTics": 6,
+      "isLight": true
+    },
+    {
+      "slot": 517,
+      "source": "3O202",
+      "name": "3O202 F1",
+      "crop": [
+        32,
+        0,
+        32,
+        37
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        27,
+        32,
+        37
+      ]
+    },
+    {
+      "slot": 517,
+      "source": "3O202",
+      "name": "3O202 F2",
+      "crop": [
+        64,
+        0,
+        32,
+        37
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        27,
+        32,
+        37
+      ]
+    },
+    {
+      "slot": 517,
+      "source": "3O202",
+      "name": "3O202 F3",
+      "crop": [
+        96,
+        0,
+        32,
+        37
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        27,
+        32,
+        37
+      ]
+    },
+    {
+      "slot": 517,
+      "source": "3O202",
+      "name": "3O202 F4",
+      "crop": [
+        128,
         0,
         32,
         37
@@ -8195,9 +8650,50 @@
     {
       "slot": 518,
       "source": "3O203",
-      "name": "3O203 (16x72)",
+      "name": "3O203 F0",
       "crop": [
         0,
+        0,
+        16,
+        72
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ],
+      "animFrames": 3,
+      "animTics": 6,
+      "isLight": true
+    },
+    {
+      "slot": 518,
+      "source": "3O203",
+      "name": "3O203 F1",
+      "crop": [
+        16,
+        0,
+        16,
+        72
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 518,
+      "source": "3O203",
+      "name": "3O203 F2",
+      "crop": [
+        32,
         0,
         16,
         72
@@ -8981,9 +9477,50 @@
     {
       "slot": 560,
       "source": "3O276",
-      "name": "3O276 (48x48)",
+      "name": "3O276 F0",
       "crop": [
         0,
+        0,
+        48,
+        48
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        8,
+        48,
+        48
+      ],
+      "animFrames": 3,
+      "animTics": 6,
+      "isLight": true
+    },
+    {
+      "slot": 560,
+      "source": "3O276",
+      "name": "3O276 F1",
+      "crop": [
+        48,
+        0,
+        48,
+        48
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        8,
+        8,
+        48,
+        48
+      ]
+    },
+    {
+      "slot": 560,
+      "source": "3O276",
+      "name": "3O276 F2",
+      "crop": [
+        96,
         0,
         48,
         48
@@ -9380,9 +9917,49 @@
     {
       "slot": 581,
       "source": "3O346",
-      "name": "3O346 (32x52)",
+      "name": "3O346 F0",
       "crop": [
         0,
+        0,
+        32,
+        52
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        52
+      ],
+      "animFrames": 3,
+      "animTics": 6
+    },
+    {
+      "slot": 581,
+      "source": "3O346",
+      "name": "3O346 F1",
+      "crop": [
+        32,
+        0,
+        32,
+        52
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        16,
+        0,
+        32,
+        52
+      ]
+    },
+    {
+      "slot": 581,
+      "source": "3O346",
+      "name": "3O346 F2",
+      "crop": [
+        64,
         0,
         32,
         52
@@ -9456,9 +10033,69 @@
     {
       "slot": 585,
       "source": "3O356",
-      "name": "3O356 (16x61)",
+      "name": "3O356 F0",
       "crop": [
         0,
+        0,
+        16,
+        61
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ],
+      "animFrames": 4,
+      "animTics": 6,
+      "isLight": true
+    },
+    {
+      "slot": 585,
+      "source": "3O356",
+      "name": "3O356 F1",
+      "crop": [
+        16,
+        0,
+        16,
+        61
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 585,
+      "source": "3O356",
+      "name": "3O356 F2",
+      "crop": [
+        32,
+        0,
+        16,
+        61
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        64
+      ]
+    },
+    {
+      "slot": 585,
+      "source": "3O356",
+      "name": "3O356 F3",
+      "crop": [
+        48,
         0,
         16,
         61
@@ -9532,9 +10169,144 @@
     {
       "slot": 589,
       "source": "3O377",
-      "name": "3O377 (16x36)",
+      "name": "3O377 F0",
       "crop": [
         0,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ],
+      "animFrames": 8,
+      "animTics": 6
+    },
+    {
+      "slot": 589,
+      "source": "3O377",
+      "name": "3O377 F1",
+      "crop": [
+        16,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 589,
+      "source": "3O377",
+      "name": "3O377 F2",
+      "crop": [
+        32,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 589,
+      "source": "3O377",
+      "name": "3O377 F3",
+      "crop": [
+        48,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 589,
+      "source": "3O377",
+      "name": "3O377 F4",
+      "crop": [
+        64,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 589,
+      "source": "3O377",
+      "name": "3O377 F5",
+      "crop": [
+        80,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 589,
+      "source": "3O377",
+      "name": "3O377 F6",
+      "crop": [
+        96,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 589,
+      "source": "3O377",
+      "name": "3O377 F7",
+      "crop": [
+        112,
         0,
         16,
         36
@@ -9913,9 +10685,145 @@
     {
       "slot": 610,
       "source": "2O16",
-      "name": "2O16 (16x36)",
+      "name": "2O16 F0",
       "crop": [
         0,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ],
+      "animFrames": 8,
+      "animTics": 6,
+      "isLight": true
+    },
+    {
+      "slot": 610,
+      "source": "2O16",
+      "name": "2O16 F1",
+      "crop": [
+        16,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 610,
+      "source": "2O16",
+      "name": "2O16 F2",
+      "crop": [
+        32,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 610,
+      "source": "2O16",
+      "name": "2O16 F3",
+      "crop": [
+        48,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 610,
+      "source": "2O16",
+      "name": "2O16 F4",
+      "crop": [
+        64,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 610,
+      "source": "2O16",
+      "name": "2O16 F5",
+      "crop": [
+        80,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 610,
+      "source": "2O16",
+      "name": "2O16 F6",
+      "crop": [
+        96,
+        0,
+        16,
+        36
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "destRect": [
+        24,
+        0,
+        16,
+        36
+      ]
+    },
+    {
+      "slot": 610,
+      "source": "2O16",
+      "name": "2O16 F7",
+      "crop": [
+        112,
         0,
         16,
         36
@@ -10338,38 +11246,27 @@
     {
       "slot": 633,
       "source": "2O31",
-      "name": "2O31 (96x80)",
+      "name": "2O31 F0",
       "crop": [
-        3,
-        16,
-        64,
-        64
-      ],
-      "resize": "nearest",
-      "palOverride": null
-    },
-    {
-      "slot": 633,
-      "source": "2O31",
-      "name": "2O31 (96x80) (copia)",
-      "crop": [
-        32,
-        16,
-        64,
-        64
-      ],
-      "resize": "nearest",
-      "palOverride": null
-    },
-    {
-      "slot": 633,
-      "source": "2O31",
-      "name": "2O31 (96x80) (copia) (copia)",
-      "crop": [
-        3,
         0,
-        64,
-        64
+        0,
+        96,
+        80
+      ],
+      "resize": "nearest",
+      "palOverride": null,
+      "animFrames": 3,
+      "animTics": 6
+    },
+    {
+      "slot": 633,
+      "source": "2O31",
+      "name": "2O31 F1",
+      "crop": [
+        96,
+        0,
+        96,
+        80
       ],
       "resize": "nearest",
       "palOverride": null
@@ -10377,12 +11274,12 @@
     {
       "slot": 633,
       "source": "2O31",
-      "name": "2O31 (96x80) (copia) (copia) (copia)",
+      "name": "2O31 F2",
       "crop": [
-        32,
-        16,
-        64,
-        64
+        192,
+        0,
+        96,
+        80
       ],
       "resize": "nearest",
       "palOverride": null

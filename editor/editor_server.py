@@ -74,9 +74,9 @@ def inspect_game_dir(dir_path, name, full_path_label=""):
     mh_name, _ = find_case_insensitive_file(dir_path, "maphead.wl6")
     gm_name, _ = find_case_insensitive_file(dir_path, "gamemaps.wl6")
     vs_name, _ = find_case_insensitive_file(dir_path, "vswap.wl6")
-    exe_name, _ = find_case_insensitive_file(dir_path, "wolf3d.exe")
+    exe_name, _ = find_case_insensitive_file(dir_path, "wolf3da.exe")
     if not exe_name:
-        exe_name, _ = find_case_insensitive_file(dir_path, "wolf3da.exe")
+        exe_name, _ = find_case_insensitive_file(dir_path, "wolf3d.exe")
     dosbox_bin = shutil.which("dosbox")
     return {
         "name": name,
