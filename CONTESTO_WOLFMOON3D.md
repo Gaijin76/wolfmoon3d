@@ -15,8 +15,8 @@ Il progetto usa **due repository Git locali separati**:
 1. **`/home/gaijin/wolf4gw/wolfmoon3d/src`** (branch **`wolfmoon3d`**, ultimo commit consolidato pipeline 2.5D + fix volte/passerelle/finestre):
    - Contiene i sorgenti C++/ASM del motore 2.5D e i `Makefile` / `Makefile.asm`.
    - Gli header lowercase/symlink `H/` e i `.OBJ`/`.EXE`/`.map` non vanno committati (si aggiungono esplicitamente i file modificati come nei commit `6dded58` e `d367a9b`).
-2. **`/home/gaijin/wolf4gw/wolfmoon3d`** (branch **`main`**):
-   - Versiona generatore procedurale (`tools/dungeon_gen/`), editor (`editor/`), tool Python, `tools/prefabs/`, `tools/packs/`, script (`build.sh`, `build_asm.sh`, `run.sh`, `dosbox.conf`) e documentazione `.md`.
+2. **`/home/gaijin/wolf4gw/wolfmoon3d`** (branch **`ray64-opt`** / `main`):
+   - Versiona generatore procedurale (`tools/dungeon_gen/`), editor (`editor/`), tool Python, `tools/prefabs/`, `tools/packs/`, script (`build.sh`, `build_asm.sh`, `run.sh`, `dosbox.conf`), `README.md` e documentazione `.md`.
    - Il file `.gitignore` esclude `/src/` (gestito dal proprio repo), `game/`, `game_gen_test/`, `*.WL6`, `*.EXE`, `*.OBJ`, `*.o`, archivi/dump `Ambermoon.net-*` / `ambermoon_assets/`, `tools/dungeon_gen/w3d_gen` e `tools/dungeon_gen/out_test/`.
 
 ---
@@ -54,7 +54,7 @@ Il progetto usa **due repository Git locali separati**:
 ### 2.3 Editor Web & Runtime (`editor/`, `game/`, `game_gen_test/`)
 - `editor/` — [wolfmoon_editor.html](file:///home/gaijin/wolf4gw/wolfmoon3d/editor/wolfmoon_editor.html), [asset_studio.html](file:///home/gaijin/wolf4gw/wolfmoon3d/editor/asset_studio.html), [editor_server.py](file:///home/gaijin/wolf4gw/wolfmoon3d/editor/editor_server.py), [start_editor.sh](file:///home/gaijin/wolf4gw/wolfmoon3d/editor/start_editor.sh), cartella asset `custom_assets/`, raccolta mappe salvate a parte `tools/saved_maps/*.json`.
   - Aggiunto menu **`Genera Mappe`** (rigenerazione procedurale con `w3d_gen` casuale o da seed, anteprima 2D dei livelli, applicazione al singolo slot o a tutto il set, salvataggio/caricamento mappe preferite in `tools/saved_maps/*.json`) e pulsante **`Cartella WSL...`** per sfogliare e aprire qualsiasi cartella dati su WSL senza passare dal file picker Windows di Chrome.
-- `dosbox.conf` / `run.sh` — Ottimizzati per WSLg (`output=openglnb`, `windowresolution=640x400` 2x nearest-neighbor hardware, `cputype=pentium_slow`, `cycles=fixed 100000` target Pentium ~133 MHz senza time dilation, `priority=highest,normal`, `scaler=none`, `vblank_mode=0`). `editor_server.py` dà precedenza a `wolf3da.exe`.
+- `dosbox.conf` / `run.sh` — Ottimizzati per WSLg (`output=openglnb`, `windowresolution=640x400` 2x nearest-neighbor hardware, `cputype=pentium_slow`, `cycles=fixed 300000`, `priority=highest,normal`, `scaler=none`, `vblank_mode=0`). `editor_server.py` dà precedenza a `wolf3da.exe`.
 - `game/` & `game_gen_test/` — Runtime DOSBox (`W:\`): eseguibili `WOLF3D.EXE` e `WOLF3DA.EXE` aggiornati e allineati.
 
 ---
@@ -89,6 +89,11 @@ Il progetto usa **due repository Git locali separati**:
 ## 4. Dove Siamo e Prossime Fasi
 
 **Appena completato:**
+- **Ottimizzazioni `ray64-opt` (`WL_DRAW.CPP`, `WL_MENU.CPP`, `WL_PLAY.CPP`, `ID_US_1.CPP`, `id_vl.h`, `wl_def.h`):**
+  - **Column Doubling (`opt_half_cols`, `HALF`/`NOHALF`, menu `Graphics`)**: raddoppio colonne esteso a pareti piane, corridoi, bevel/fillet/quarter-col e zone illuminate, con `ProcessSparseInterval` misto (mergeable/non-mergeable).
+  - **Pano Reuse (`opt_pano`, `PANO`/`NOPANO`, menu `Graphics`)**: buffer lineare alto `PANO_H = 248` (`MAXSCANLINES = 248`) con **layout asimmetrico** (`PanoCalcTallLayout`, `pano_horiz_override`) che segue `horiz_y` anche guardando in su/giù, centratura simmetrica mezzo pixel (`src_fp0 = src_half_h ± (step_fp >> 1)`), camera nodale quando `cam_blend == 0`, e **salvataggio/scaling/ripristino completo delle occlusioni per colonna** (`col_socc`, `col_clip`, `col_topdoor_*`, `col_botdoor_*`) + aggiornamento basis camera nel ramo idle affinché sprite delle colonne in cortile e lampadari restino sempre correttamente nascosti da muri, colonne, archi e porte.
+  - **Debug `T` a 5 stati & Timer `rdtsc`**: ciclo `NoTex face` -> `NoTex avg` -> `HALF` (`0x2C`) -> `PANO` (`0x6C`) -> `Normal`; contatore FPS/ms `rdtsc` non cappato (calibrato su `TimeCount`, fallback `TimeCount` con `NOFPU`).
+  - **Volte originali preservate**: `ElbowRadialTex`/`DrawElbowVault` ripristinati all'orientamento texture originale con `ComputeRadialFilletAt` analitico, e rimossa la LUT `vault_lut_u` a 32 segmenti in `DrawArchVault`.
 - **Pipeline 2.5D Ottimizzata (5 Step da `Dungeon` + Tuning DOS/Pentium in `WL_DRAW.CPP`, `WL_DRAW_A.ASM`, `ID_VL.CPP`, `Makefile*`):**
   1. **Reverse Projection per sprite e nemici (`DrawScaleds`):** visibilità basata su `vis_area` (espansione BFS di `areabyplayer` su passaggi aperti/finestre `vis_area_adj` senza toccare l'IA) + frustum + occlusione `wallheight[x0..x1]` (zero popping anche con raycasting sparso, fissati anche `visptr->wx`/`wy` per le luci su nemici ed eroe).
   2. **Pass 2 Object-Space per celle speciali aperte full-height (`EnsurePass2SpecCatalog` / `RenderPass2OpenSpecials`):** sposta `CELL_OPEN_PILLAR`, `CELL_QUARTERBOX`, `CELL_SMALLBOX`, `CELL_QUARTERCOL`, `CELL_CONCAVE32` fuori dal loop DDA in Pass 2 front-to-back clippata su `wallheight`/`col_clip`/`col_socc` con controllo `vis_area` e invalidazione `p2_spec_cache_map`.
