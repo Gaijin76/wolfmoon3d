@@ -12,10 +12,10 @@
 ## 1. Stato Attuale dei Repository Git
 
 Il progetto usa **due repository Git locali separati**:
-1. **`/home/gaijin/wolf4gw/wolfmoon3d/src`** (branch **`wolfmoon3d`**, ultimo commit consolidato pipeline 2.5D + fix volte/passerelle/finestre):
+1. **`/home/gaijin/wolf4gw/wolfmoon3d/src`** (branch **`fx-exp`**, ultimo commit consolidato pipeline 2.5D + Pass 1/Pass 2 + tappi Pass 2 + ottimizzazioni hot-loop):
    - Contiene i sorgenti C++/ASM del motore 2.5D e i `Makefile` / `Makefile.asm`.
-   - Gli header lowercase/symlink `H/` e i `.OBJ`/`.EXE`/`.map` non vanno committati (si aggiungono esplicitamente i file modificati come nei commit `6dded58` e `d367a9b`).
-2. **`/home/gaijin/wolf4gw/wolfmoon3d`** (branch **`ray64-opt`** / `main`):
+   - Gli header lowercase/symlink `H/` e i `.OBJ`/`.EXE`/`.map` non vanno committati (si aggiungono esplicitamente i file modificati; **non pushare mai su `origin`**).
+2. **`/home/gaijin/wolf4gw/wolfmoon3d`** (branch **`fx-exp`**):
    - Versiona generatore procedurale (`tools/dungeon_gen/`), editor (`editor/`), tool Python, `tools/prefabs/`, `tools/packs/`, script (`build.sh`, `build_asm.sh`, `run.sh`, `dosbox.conf`), `README.md` e documentazione `.md`.
    - Il file `.gitignore` esclude `/src/` (gestito dal proprio repo), `game/`, `game_gen_test/`, `*.WL6`, `*.EXE`, `*.OBJ`, `*.o`, archivi/dump `Ambermoon.net-*` / `ambermoon_assets/`, `tools/dungeon_gen/w3d_gen` e `tools/dungeon_gen/out_test/`.
 
@@ -124,6 +124,11 @@ Il progetto usa **due repository Git locali separati**:
   - **Occlusione capitelli & `VR:HLF`:** sostituito `col_ceil_enter_wh` (rimossa variabile inutilizzata) con la profondità di uscita `wallh`/`wh_s` in `PushColSolidOcc()` su `CheckHeightTransitionVert`/`Horiz` e `SR_ReplayStep` (`kind == 2`), eliminando il taglio piatto del fondo capitello davanti ai cilindri `CELL_OPEN_PILLAR`. Aggiunto epsilon `+ 2` in `P2_CalcVisSegs()`, `PushColSolidOcc()` in `ProjectAndDrawVaultQuad()`/`DrawGroinVault()`/`DrawArchVault()`, copia di `col_clip`/`col_socc` su `CopyHalfColFromPrev()` e `do_pair`.
   - **Pass 2 pilastri piatti, archi finestra & raccordo volte:** interpolazione per-colonna `step_try = 4 -> 2` su facce piatte/oblique in `RenderPass2OpenSpecials()`; scansione all'indietro di `step_did_ceil` su stesso bordo in `SR_ReplayVaultGroup()`; ripristinato `<=` in `IsTallArchNeighborFrom()`; abilitati gli angoli convessi `nw_sol`/`ne_sol`/`sw_sol`/`se_sol` in `BuildVaultTileCache()` verso archi flush (`ceilz == ref_cz - 32`, non `CELL_WALL_NICHE`); escluso `vault_arch_cache[tx][ty] != 0` da `EnsurePass2VaultCatalog()`.
   - **Pulizia:** rimossa la diagnostica temporanea `D:`/`A` (`SR_MarkDirty`, `sr_dirty_*`, `sr_mid_*`) dalla barra alta di `MAPPA PIXEL (ESATTI)`.
+  - **Ottimizzazioni applicate (`fx-exp`, testato >= 20–25 FPS nelle aree più complesse):**
+    - `P2_DrawBridgeUndersideCol()` / `P2_DrawTopCapCol()`: **0 divisioni per pixel** tramite LUT `inv_dy_lut[MAXSCANLINES]` (`t = c0 + c1 * inv_dy_lut[dy]`), accumulatore fisso `dy_eq_fp` (`step_eq = (32L << 16) / dz`), pre-filtro fuori ciclo di `col_clip`/`col_socc` (con `wh` in `double` precalcolato e skip di `wh_y` se assenti) e guardia `dy >= MAXSCANLINES`.
+    - `EnsurePass2SpecCatalog()`: imposta direttamente `p2_skip_cell[tx][ty] = 1` per le 5 forme a terra (`CELL_QUARTERCOL`, `CELL_OPEN_PILLAR`, `CELL_QUARTERBOX`, `CELL_SMALLBOX`, `CELL_CONCAVE32` con `eb <= fz && !TH2_HANGING`) e per i `CELL_QUARTERCOL` voltati (`is_vq`), riducendo `P2_ShouldSkipInPass1()` a un singolo load di byte.
+    - `RenderPass2OpenSpecials()`: `max_iter = 1` quando `CELL_OPEN_PILLAR` o `qmask` a singolo bit (evita fino a 3 `QuarterShapeRayTest()` extra) + skip di `wh_exit`/`P2_DrawTopCapCol()` quando `y_cap_f < horiz_y` o `y_cap_b >= viewheight`.
+    - `RasterizeMergedWallSpan()`: hoist di `k_yx = rdy_r / rdx_r` e `k_xy = rdx_r / rdy_r` fuori dal ciclo `for (si = ...)`.
 - **Pipeline 2.5D Ottimizzata (5 Step da `Dungeon` + Tuning DOS/Pentium in `WL_DRAW.CPP`, `WL_DRAW_A.ASM`, `ID_VL.CPP`, `Makefile*`):**
   1. **Reverse Projection per sprite e nemici (`DrawScaleds`):** visibilità basata su `vis_area` (espansione BFS di `areabyplayer` su passaggi aperti/finestre `vis_area_adj` senza toccare l'IA) + frustum + occlusione `wallheight[x0..x1]` (zero popping anche con raycasting sparso, fissati anche `visptr->wx`/`wy` per le luci su nemici ed eroe).
   2. **Pass 2 Object-Space per celle speciali aperte full-height (`EnsurePass2SpecCatalog` / `RenderPass2OpenSpecials`):** sposta `CELL_OPEN_PILLAR`, `CELL_QUARTERBOX`, `CELL_SMALLBOX`, `CELL_QUARTERCOL`, `CELL_CONCAVE32` fuori dal loop DDA in Pass 2 front-to-back clippata su `wallheight`/`col_clip`/`col_socc` con controllo `vis_area` e invalidazione `p2_spec_cache_map`.
@@ -139,6 +144,8 @@ Il progetto usa **due repository Git locali separati**:
 - **Stanze Composte & Prefab Non Rettangolari:** in `generator.c` e `wolfmoon_editor.html`.
 
 **Prossimo blocco di lavoro (dettagli in [`generatore.md`](file:///home/gaijin/wolf4gw/wolfmoon3d/generatore.md)):**
-1. **Regole Vicoli Ciechi** in `generator.c` + supporto motore: 15% passaggio segreto verso stanza adiacente, 15% cadavere/scheletro che si rialza a `<= 2` celle, 15% bauli/librerie con loot ricercabile, 15% Mimic, ~40% decorazioni/debris.
-2. **Gruppi di Texture Pseudo-Random per Corridoi/Livelli Generati:** associare a ogni texture parete base un gruppo di varianti compatibili (quadri, stendardi, muschio, feritoie/grate per l'acqua in basso) scelte in modo pseudo-casuale deterministico al caricamento livello/rendering (`InitTileHeights` / `ResolveSideWallTex`), mantenendo uniforme il materiale superiore della volta così da preservare il corridor vault batching.
-3. **Gameplay Dungeon Crawler (Party, Classi, Trappole & Sbarre):** porte a sbarre trasparenti / non apribili, trappole a lance su celle pavimento adiacenti e meccaniche di individuazione/disarmo per classe (in attesa dell'`.md` delle classi dall'utente).
+1. **Ottimizzazione futura Pass 2 (`wh_exit` via `wh_lut`):** sostituire il secondo `CalcHeight()` (`wh_exit`) in `RenderPass2OpenSpecials()` con lookup su `wh_lut` (clamp vicino alla camera) per risparmiare 1 divisione intera per colonna visibile con tappo superiore.
+2. **Valutazione futura `(z_diff * wh) / 256L` → `>> 8`:** rischio medio-piccolo di off-by-1 sui negativi (`-1 / 256 == 0` vs `-1 >> 8 == -1`) e beneficio minimo (Watcom `-ot -5r` genera già shift + correzione segno, non `idiv`); da toccare solo se emerge in profiling.
+3. **Regole Vicoli Ciechi** in `generator.c` + supporto motore: 15% passaggio segreto verso stanza adiacente, 15% cadavere/scheletro che si rialza a `<= 2` celle, 15% bauli/librerie con loot ricercabile, 15% Mimic, ~40% decorazioni/debris.
+4. **Gruppi di Texture Pseudo-Random per Corridoi/Livelli Generati:** associare a ogni texture parete base un gruppo di varianti compatibili (quadri, stendardi, muschio, feritoie/grate per l'acqua in basso) scelte in modo pseudo-casuale deterministico al caricamento livello/rendering (`InitTileHeights` / `ResolveSideWallTex`), mantenendo uniforme il materiale superiore della volta così da preservare il corridor vault batching.
+5. **Gameplay Dungeon Crawler (Party, Classi, Trappole & Sbarre):** porte a sbarre trasparenti / non apribili, trappole a lance su celle pavimento adiacenti e meccaniche di individuazione/disarmo per classe (in attesa dell'`.md` delle classi dall'utente).
